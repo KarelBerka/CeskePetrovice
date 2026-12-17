@@ -87,7 +87,7 @@ const peopleData = [
     spouse: "Emilie roz. Krauseová (*30. 6. 1890 / 13. 6. 1890, sňatek 10. 6. 1919)",
     children: ["Martha Kothová (*1923)", "Lotte Kothová"],
     aliases: ["Koth Josef"],
-    linkedCensusIds: ["cen_26"],
+    linkedCensusIds: ["cen_1921_cp7_1"],
     biography: "Usedlost čp. 7 v západní části vsi ilustruje přechod z námezdního tkalcovství (1869) k samostatnému zemědělství. Původně kameník či klempíř Josef Koth (*22. 6. 1892 dle archu 1921, resp. 2. 6. 1892 dle oddací matriky) sňatkem 10. 6. 1919 s Emilií roz. Krauseovou převzal usedlost čp. 7. Zde vyrůstaly dcery Martha a Lotte.",
     events: [
       {
@@ -131,7 +131,7 @@ const peopleData = [
     spouse: "-",
     children: ["Emilie Umlaufová (*12. 5. 1886)"],
     aliases: ["Umlaufová Marie"],
-    linkedCensusIds: ["cen_6"],
+    linkedCensusIds: ["cen_1921_cp1_1"],
     biography: "Statek čp. 1 udržel stejné číslo popisné od zavedení číslování (1771, Antonius Schroller ‚Rusticus‘) přes přečíslování 1805/1806 až do současnosti (216 m² v RÚIAN). V r. 1869 na statku žila rodina Emanuela a Rosalie Umlaufových (včetně syna studujícího na Karmelitánské koleji v Praze a vloženého křestního listu Adolfa Umlaufa *1852), roku 1921 jej vedla Marie Umlaufová s dcerou Emilií, vnučkou Vileminou Schreiberovou a českým kočím Jaroslavem Tomanem.",
     events: [
       {
@@ -175,7 +175,7 @@ const peopleData = [
     spouse: "Anna Schrollerová (*27. 6. 1870)",
     children: ["Maximilian Schroller (*8. 2. 1909)"],
     aliases: ["Johann Schroller"],
-    linkedCensusIds: ["cen_70"],
+    linkedCensusIds: ["cen_1921_cp21_1"],
     biography: "Rod Schrollerů patří společně s Luxy, Umlaufy a Scholzy k nejdéle doloženým rodům Českých Petrovic od matriky 23-1 (1771) až do sčítání 1921. Na čp. 21 ilustruje Johan Schroller (*1864) přechod od domáckého tkalcovství (1914) k zemědělství (1921).",
     events: [
       {
@@ -209,7 +209,7 @@ const peopleData = [
     spouse: "Marie Scholzová (*12. 11. 1891, Bartošovice)",
     children: ["Adolf Scholz (*26. 10. 1919)", "Karel Scholz (*31. 10. 1920)"],
     aliases: ["Scholz Adolf"],
-    linkedCensusIds: ["cen_486"],
+    linkedCensusIds: ["cen_1921_cp152_1"],
     biography: "Vodní mlýn čp. 152 (staré čp. 119) představoval technické srdce dolní části obce. Roku 1869 byl přechodně neobydlen (majitel Alexander Lux), jinak jej držel mlynářský rod Scholzů (1771–1784 Scholtz, 1918 zemřel mlynář Pius Scholz, 1921 samostatný mlynář Adolf Scholz st.).",
     events: [
       {
@@ -321,7 +321,7 @@ const peopleData = [
     spouse: "-",
     children: [],
     aliases: ["Wenzel Sabata", "Wenzel Šabata (*1823 Kostelec n. O.)"],
-    linkedCensusIds: ["cen_80"],
+    linkedCensusIds: ["cen_1869_cp25_1"],
     biography: "Rodák z Kostelce nad Orlicí (*1823), římskokatolický farář v Českých Petrovicích v letech 1866–1876. Ve sčítání lidu 1869 (arch vyplněn 6. 1. 1870) bydlel na faře čp. 25 spolu s kuchařkou Marií Kaumann, děvečkou Annou Novotnou a čeledínem Johannem Faltusem.",
     events: [
       {
@@ -355,7 +355,7 @@ const peopleData = [
     spouse: "-",
     children: [],
     aliases: ["Chládek František (*29. 5. 1864 Rychnov n. Kn.)"],
-    linkedCensusIds: ["cen_84"],
+    linkedCensusIds: ["cen_1921_cp25_1"],
     biography: "Rodák z Rychnova nad Kněžnou (*29. 5. 1864), v roce 1914 působil jako nemocniční kněz, od října 1920 správce farnosti v Českých Petrovicích. Při sčítání lidu 15. 2. 1921 byl jediným zapsaným obyvatelem fary čp. 25 s českou národností.",
     events: [
       {
@@ -389,7 +389,7 @@ const peopleData = [
     spouse: "Josefa (*1815)",
     children: ["Arsenius (*1838)", "Adolf (*1843, podučitel)", "Marie (*1852)"],
     aliases: ["Ondřej Faltus"],
-    linkedCensusIds: ["cen_91"],
+    linkedCensusIds: ["cen_1869_cp27_1"],
     biography: "Ve školní budově čp. 27 naproti kostelu působil od roku 1821 učitel Ondřej (Andreas) Faltus (*1804 Vlčkovice) [ed][doc]. Jeho lidský a národnostně snášenlivý přístup vyzdvihl ve svých vzpomínkách někdejší žák MUDr. Josef Moravec (1935). Sčítací arch 1869 dokládá i běžnou pohraniční výměnu dětí ‚na handl‘ — bydlela zde jedenáctiletá Marie Chaloupka z Bělé ‚zur Erlernung der deutschen Sprache‘.",
     events: [
       {
@@ -423,7 +423,7 @@ const peopleData = [
     spouse: "-",
     children: [],
     aliases: ["Gruber Josef – Zählkommissär"],
-    linkedCensusIds: ["cen_529"],
+    linkedCensusIds: ["cen_1921_cp160_7"],
     biography: "Mladý český učitel bez vyznání pocházející z Luže (okr. Vysoké Mýto), bytem v čp. 160 (Byt 6). V únoru 1921 osobně jako úřední sčítací komisař obešel celou ves a česko-německy zapsal všech 467 obyvatel na 143 arších.",
     events: [
       {
@@ -457,7 +457,7 @@ const peopleData = [
     spouse: "-",
     children: [],
     aliases: ["Slesinger František"],
-    linkedCensusIds: ["cen_526"],
+    linkedCensusIds: ["cen_1921_cp160_4"],
     biography: "Rodák z Jamného nad Orlicí (*26. 3. 1882), legionář od Bachmače, roku 1921 velící jako vrchní strážmistr stanici Pohraniční finanční stráže v domě čp. 160 spolu s Josefem Pavlem, Rudolfem Štehoverem a Bohuslavem Prchlíkem. Koncem r. 1922 byl přeložen do Horní Lipky, což vzbudilo ostrý protest české menšiny v tisku Naše menšiny (30. 5. 1923).",
     events: [
       {
@@ -501,7 +501,7 @@ const peopleData = [
     spouse: "Annamarie Pacha (*2. 6. 1891)",
     children: ["Gertruda (*1913)", "Ferdinand (*1915)", "Herbert (*1920)"],
     aliases: ["Pácha Ferdinand"],
-    linkedCensusIds: ["cen_509"],
+    linkedCensusIds: ["cen_1921_cp156_1"],
     biography: "Hostinec čp. 156 v bezprostředním sousedství fary a školy byl společenským centrem jádra obce. Rodina Pacha/Pácha je v obci doložena již před r. 1734 a na přelomu 19. a 20. století držela více domů.",
     events: [
       {
@@ -535,7 +535,7 @@ const peopleData = [
     spouse: "Ferdinand Adler (*2. 11. 1870, zedník, německá národnost)",
     children: ["Marie (*1902)", "Filomena (*1908)", "Hedvika (*1913)", "Ferdinand (*1916)"],
     aliases: ["Adler Filomena"],
-    linkedCensusIds: ["cen_258"],
+    linkedCensusIds: ["cen_1921_cp83_2"],
     biography: "Samostatná porodní asistentka českého původu (*1. 8. 1877 v Jedlině) v česko-německé rodině zedníka Ferdinanda Adlera na čp. 83 (v domácnosti žila rovněž její sestra / švagrová majitele Matylda Vodičková *1860 z Jedliny; manžel a 4 děti uvedli ve sčítání 1921 národnost německou, Filomena a Matylda českou). Jako porodní bába je 7× zapsána v civilní matrice OÚ Žamberk sign. 6376 v Jedlině a Klášterci nad Orlicí.",
     events: [
       {

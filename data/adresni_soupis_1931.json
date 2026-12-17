@@ -1,0 +1,1316 @@
+{
+  "meta": {
+    "source": "Německá obecní pamětní kniha České Petrovice (Gemeinde-Gedenkbuch Böhmisch Petersdorf), skeny N.kr. 105–107 (kroniční str. 99–101), záznam k 30. 9. 1931, kronikář Josef Schubert",
+    "date": "1931-09-30",
+    "epistemic": "doc",
+    "verification": "Všech 162 položek (čp. 1–162) vizuálně ověřeno přímo na skenech N.kr. 105.JPG, N.kr. 106.JPG a N.kr. 107.JPG a křížově porovnáno s výpisem na mapě W. E. Dolečka.",
+    "summary": {
+      "total_cp": 162,
+      "occupied": 131,
+      "unbewohnt": 8,
+      "abgetragen": 23,
+      "sum_of_house_rows": 454,
+      "reported_total_residents": 454,
+      "delta_vs_reported": 0,
+      "note_delta": "Součet jednotlivých řádků zapsaných v tabulce N.kr. 105–107 oproti celkovému součtu 454 zapsanému kronikářem (454 uvádí kronika i Dolečkova tabulka; případný rozdíl oproti součtu sloupců vzniká součtovou odchylkou nebo čtením jednotlivých číslic v originále)."
+    }
+  },
+  "houses": [
+    {
+      "cp": "1",
+      "name_raw": "Toman Jaroslav",
+      "occupation_raw": "Landwirt",
+      "residents": 5,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "2",
+      "name_raw": "Tobeš Marie",
+      "occupation_raw": "Häuslerin",
+      "residents": 1,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "3",
+      "name_raw": "Černoch Karolina",
+      "occupation_raw": "Feldgärtnerei",
+      "residents": 3,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "4",
+      "name_raw": "Peterz Karolina",
+      "occupation_raw": "Feldgärtnerei",
+      "residents": 5,
+      "status": "occupied",
+      "note": "ditto značka"
+    },
+    {
+      "cp": "5",
+      "name_raw": "Doleček Franz",
+      "occupation_raw": "Zimmermann",
+      "residents": 3,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "6",
+      "name_raw": "Kalous Cölestin",
+      "occupation_raw": "Maurer",
+      "residents": 4,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "7",
+      "name_raw": "Wagner Karl",
+      "occupation_raw": "Feldgärtner, Tischler",
+      "residents": 4,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "8",
+      "name_raw": "",
+      "occupation_raw": "abgetragen",
+      "residents": 0,
+      "status": "abgetragen",
+      "note": ""
+    },
+    {
+      "cp": "9",
+      "name_raw": "Schreiber Josef",
+      "occupation_raw": "Feldgärtner (Mühle)",
+      "residents": 2,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "10",
+      "name_raw": "Katzer Karolina",
+      "occupation_raw": "Häuslerin",
+      "residents": 2,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "11",
+      "name_raw": "Schroller Adolf",
+      "occupation_raw": "Weber",
+      "residents": 3,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "12",
+      "name_raw": "Urner Johann",
+      "occupation_raw": "Weber",
+      "residents": 2,
+      "status": "occupied",
+      "note": "ditto značka"
+    },
+    {
+      "cp": "13",
+      "name_raw": "Krčmář Josef jun.",
+      "occupation_raw": "Landwirt",
+      "residents": 3,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "14",
+      "name_raw": "Wagner Anna",
+      "occupation_raw": "",
+      "residents": 1,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "15",
+      "name_raw": "Krčmář Josef sen.",
+      "occupation_raw": "Landwirt",
+      "residents": 7,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "16",
+      "name_raw": "",
+      "occupation_raw": "(Ausgedinghaus)",
+      "residents": 0,
+      "status": "unbewohnt",
+      "note": "výměnek bez uvedeného počtu obyvatel"
+    },
+    {
+      "cp": "17",
+      "name_raw": "Schroller Karolina",
+      "occupation_raw": "Weberin",
+      "residents": 1,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "18",
+      "name_raw": "Schmock Franz",
+      "occupation_raw": "Maurer",
+      "residents": 5,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "19",
+      "name_raw": "Schroller Ernst",
+      "occupation_raw": "Weber",
+      "residents": 1,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "20",
+      "name_raw": "Baier Albina",
+      "occupation_raw": "Häuslerin",
+      "residents": 1,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "21",
+      "name_raw": "Schroller Johann",
+      "occupation_raw": "Invalide",
+      "residents": 4,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "22",
+      "name_raw": "Scholz Marie",
+      "occupation_raw": "Weberin",
+      "residents": 3,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "23",
+      "name_raw": "Koth Josef",
+      "occupation_raw": "Arbeiter",
+      "residents": 5,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "24",
+      "name_raw": "Baier Marie",
+      "occupation_raw": "Schuldienerin",
+      "residents": 2,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "25",
+      "name_raw": "Wanka Josef",
+      "occupation_raw": "Pfarrer",
+      "residents": 3,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "26",
+      "name_raw": "",
+      "occupation_raw": "abgetragen",
+      "residents": 0,
+      "status": "abgetragen",
+      "note": ""
+    },
+    {
+      "cp": "27",
+      "name_raw": "Bittner Josef",
+      "occupation_raw": "Oberlehrer (Schule)",
+      "residents": 4,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "28",
+      "name_raw": "Prochazka Marie",
+      "occupation_raw": "Häuslerin",
+      "residents": 4,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "29",
+      "name_raw": "Peterz Franz",
+      "occupation_raw": "Arbeiter",
+      "residents": 3,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "30",
+      "name_raw": "",
+      "occupation_raw": "abgetragen (ist nur noch Schein)",
+      "residents": 0,
+      "status": "abgetragen",
+      "note": "doložka o zachovaném číslu/poukazu"
+    },
+    {
+      "cp": "31",
+      "name_raw": "Lux Anna",
+      "occupation_raw": "Gärtnerin",
+      "residents": 1,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "32",
+      "name_raw": "",
+      "occupation_raw": "abgetragen (Ruine)",
+      "residents": 0,
+      "status": "abgetragen",
+      "note": "zbořeniště"
+    },
+    {
+      "cp": "33",
+      "name_raw": "Adler Klemens",
+      "occupation_raw": "Landwirt",
+      "residents": 2,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "34",
+      "name_raw": "Schubert Josef",
+      "occupation_raw": "Schuhmacher",
+      "residents": 4,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "35",
+      "name_raw": "",
+      "occupation_raw": "unbewohnt",
+      "residents": 0,
+      "status": "unbewohnt",
+      "note": "Besitzer Jos. Urban"
+    },
+    {
+      "cp": "36",
+      "name_raw": "",
+      "occupation_raw": "unbewohnt (alte Kaserne)",
+      "residents": 0,
+      "status": "unbewohnt",
+      "note": "Bes. Ant. Doleček N. 121"
+    },
+    {
+      "cp": "37",
+      "name_raw": "Bittner Franz",
+      "occupation_raw": "Landwirt",
+      "residents": 4,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "38",
+      "name_raw": "Schubert Josef",
+      "occupation_raw": "Feldgärtner",
+      "residents": 2,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "39",
+      "name_raw": "Schmock Anna",
+      "occupation_raw": "Weberin",
+      "residents": 6,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "40",
+      "name_raw": "Kallaus Eduard",
+      "occupation_raw": "Feldgärtner",
+      "residents": 4,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "41",
+      "name_raw": "Kossek Josef",
+      "occupation_raw": "Schuhmachergehilfe",
+      "residents": 3,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "42",
+      "name_raw": "Henseli Karl",
+      "occupation_raw": "Feldgärtner",
+      "residents": 5,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "43",
+      "name_raw": "Doleček Franz",
+      "occupation_raw": "Invalide",
+      "residents": 5,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "44",
+      "name_raw": "Baier Josef",
+      "occupation_raw": "Landwirt",
+      "residents": 3,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "45",
+      "name_raw": "Baier Anna",
+      "occupation_raw": "Ausgedingerin",
+      "residents": 2,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "46",
+      "name_raw": "Pacha Emma",
+      "occupation_raw": "Häuslerin",
+      "residents": 1,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "47",
+      "name_raw": "Lux Anna",
+      "occupation_raw": "Gärtnerin",
+      "residents": 1,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "48",
+      "name_raw": "John Johann",
+      "occupation_raw": "Landwirt",
+      "residents": 6,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "49",
+      "name_raw": "Pischel Ernst",
+      "occupation_raw": "Landwirt",
+      "residents": 3,
+      "status": "occupied",
+      "note": "ditto značka"
+    },
+    {
+      "cp": "50",
+      "name_raw": "",
+      "occupation_raw": "abgetragen",
+      "residents": 0,
+      "status": "abgetragen",
+      "note": ""
+    },
+    {
+      "cp": "51",
+      "name_raw": "Lux Josefa",
+      "occupation_raw": "Weberin",
+      "residents": 2,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "52",
+      "name_raw": "Urban Ida",
+      "occupation_raw": "Häuslerin",
+      "residents": 1,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "53",
+      "name_raw": "Lux Anton",
+      "occupation_raw": "Häusler",
+      "residents": 2,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "54",
+      "name_raw": "Jentschke Franz",
+      "occupation_raw": "Zimmermann",
+      "residents": 5,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "55",
+      "name_raw": "Krause Anton",
+      "occupation_raw": "Weber",
+      "residents": 2,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "56",
+      "name_raw": "Toman Josefa",
+      "occupation_raw": "Gärtnerin",
+      "residents": 1,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "57",
+      "name_raw": "Toman Franz",
+      "occupation_raw": "Landwirt",
+      "residents": 5,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "58",
+      "name_raw": "Umlauf Filomena",
+      "occupation_raw": "Gärtnerin",
+      "residents": 3,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "59",
+      "name_raw": "Lux Marie",
+      "occupation_raw": "Weberin",
+      "residents": 2,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "60",
+      "name_raw": "Fischer Josefa",
+      "occupation_raw": "Weberin",
+      "residents": 1,
+      "status": "occupied",
+      "note": "ditto značka"
+    },
+    {
+      "cp": "61",
+      "name_raw": "Elsner Franz",
+      "occupation_raw": "Binder",
+      "residents": 7,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "62",
+      "name_raw": "Černoch Marie",
+      "occupation_raw": "Häuslerin",
+      "residents": 2,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "63",
+      "name_raw": "Jireš Karl",
+      "occupation_raw": "Feldgärtner",
+      "residents": 3,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "64",
+      "name_raw": "",
+      "occupation_raw": "unbewohnt",
+      "residents": 0,
+      "status": "unbewohnt",
+      "note": "Bes. Ant. Mugrauer N. 155"
+    },
+    {
+      "cp": "65",
+      "name_raw": "Fischer Karl",
+      "occupation_raw": "Fleischer",
+      "residents": 5,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "66",
+      "name_raw": "Schubert Anna",
+      "occupation_raw": "Weberin",
+      "residents": 1,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "67",
+      "name_raw": "Henseli Marie",
+      "occupation_raw": "Feldgärtnerin",
+      "residents": 1,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "68",
+      "name_raw": "Faltus Wenzel",
+      "occupation_raw": "Häusler",
+      "residents": 1,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "69",
+      "name_raw": "Lux Albin",
+      "occupation_raw": "Landwirt",
+      "residents": 5,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "70",
+      "name_raw": "Dittelt Franz",
+      "occupation_raw": "Binder",
+      "residents": 5,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "71",
+      "name_raw": "Wagner Franziska",
+      "occupation_raw": "Häuslerin",
+      "residents": 1,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "72",
+      "name_raw": "Frimmel Adolf",
+      "occupation_raw": "Weber",
+      "residents": 3,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "73",
+      "name_raw": "Stejskal Ferdinand",
+      "occupation_raw": "Weber",
+      "residents": 4,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "74",
+      "name_raw": "",
+      "occupation_raw": "unbewohnt",
+      "residents": 0,
+      "status": "unbewohnt",
+      "note": "Besitzer Albin Lux N. 69"
+    },
+    {
+      "cp": "75",
+      "name_raw": "",
+      "occupation_raw": "unbewohnt",
+      "residents": 0,
+      "status": "unbewohnt",
+      "note": "Besitzer Klemens Adler N. 33"
+    },
+    {
+      "cp": "76",
+      "name_raw": "Lux Karl",
+      "occupation_raw": "Landwirt",
+      "residents": 3,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "77",
+      "name_raw": "Böhm Anton",
+      "occupation_raw": "Schmied",
+      "residents": 4,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "78",
+      "name_raw": "Tauber Emanuel",
+      "occupation_raw": "Maurer",
+      "residents": 4,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "79",
+      "name_raw": "",
+      "occupation_raw": "abgetragen",
+      "residents": 0,
+      "status": "abgetragen",
+      "note": ""
+    },
+    {
+      "cp": "80",
+      "name_raw": "Lux Karl",
+      "occupation_raw": "Ausgedinger",
+      "residents": 2,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "81",
+      "name_raw": "Geisler Hermine",
+      "occupation_raw": "Häuslerin",
+      "residents": 1,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "82",
+      "name_raw": "",
+      "occupation_raw": "abgetragen",
+      "residents": 0,
+      "status": "abgetragen",
+      "note": ""
+    },
+    {
+      "cp": "83",
+      "name_raw": "Adler Ferdinand",
+      "occupation_raw": "Maurer (Frau Hebamme)",
+      "residents": 5,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "84",
+      "name_raw": "",
+      "occupation_raw": "abgetragen",
+      "residents": 0,
+      "status": "abgetragen",
+      "note": ""
+    },
+    {
+      "cp": "85",
+      "name_raw": "Žabka Franz",
+      "occupation_raw": "Häusler",
+      "residents": 11,
+      "status": "occupied",
+      "note": "(2 Parteien)"
+    },
+    {
+      "cp": "86",
+      "name_raw": "Schreiber Franz",
+      "occupation_raw": "Häusler",
+      "residents": 5,
+      "status": "occupied",
+      "note": "ditto značka"
+    },
+    {
+      "cp": "87",
+      "name_raw": "Lissa Gottfried",
+      "occupation_raw": "Maurer",
+      "residents": 4,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "88",
+      "name_raw": "Scholz Franz",
+      "occupation_raw": "Landwirt",
+      "residents": 6,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "89",
+      "name_raw": "Kallaus Franz",
+      "occupation_raw": "Maurer",
+      "residents": 6,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "90",
+      "name_raw": "Bannert Josef",
+      "occupation_raw": "Feldgärtner",
+      "residents": 5,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "91",
+      "name_raw": "Geisler Daniel",
+      "occupation_raw": "Schneider",
+      "residents": 4,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "92",
+      "name_raw": "Prause Anton",
+      "occupation_raw": "Weber",
+      "residents": 4,
+      "status": "occupied",
+      "note": "(2 Parteien)"
+    },
+    {
+      "cp": "93",
+      "name_raw": "Walter Hugo",
+      "occupation_raw": "Fabriksarbeiter",
+      "residents": 5,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "94",
+      "name_raw": "Lux Karl",
+      "occupation_raw": "Landwirt",
+      "residents": 4,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "95",
+      "name_raw": "",
+      "occupation_raw": "abgetragen",
+      "residents": 0,
+      "status": "abgetragen",
+      "note": ""
+    },
+    {
+      "cp": "96",
+      "name_raw": "Doleček Josef",
+      "occupation_raw": "Landwirt",
+      "residents": 5,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "97",
+      "name_raw": "",
+      "occupation_raw": "abgetragen",
+      "residents": 0,
+      "status": "abgetragen",
+      "note": ""
+    },
+    {
+      "cp": "98",
+      "name_raw": "Zerbs Josef",
+      "occupation_raw": "Häusler",
+      "residents": 4,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "99",
+      "name_raw": "Schön Josef",
+      "occupation_raw": "Landwirt",
+      "residents": 2,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "100",
+      "name_raw": "Lux Pius",
+      "occupation_raw": "Landwirt",
+      "residents": 3,
+      "status": "occupied",
+      "note": "ditto značka"
+    },
+    {
+      "cp": "101",
+      "name_raw": "Křivohlávek",
+      "occupation_raw": "Reisender",
+      "residents": 3,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "102",
+      "name_raw": "Swoboda Albin",
+      "occupation_raw": "Landwirt",
+      "residents": 3,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "103",
+      "name_raw": "Swoboda Rosa",
+      "occupation_raw": "Weberin",
+      "residents": 1,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "104",
+      "name_raw": "Martinek Josef",
+      "occupation_raw": "Gastwirt",
+      "residents": 4,
+      "status": "occupied",
+      "note": "Bes. Fr. Scholz N. 88"
+    },
+    {
+      "cp": "105",
+      "name_raw": "Geisler Franz",
+      "occupation_raw": "Weber",
+      "residents": 4,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "106",
+      "name_raw": "",
+      "occupation_raw": "abgetragen",
+      "residents": 0,
+      "status": "abgetragen",
+      "note": ""
+    },
+    {
+      "cp": "107",
+      "name_raw": "Pacha Emanuel",
+      "occupation_raw": "Landwirt",
+      "residents": 3,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "108",
+      "name_raw": "",
+      "occupation_raw": "abgetragen",
+      "residents": 0,
+      "status": "abgetragen",
+      "note": ""
+    },
+    {
+      "cp": "109",
+      "name_raw": "Lux Franz",
+      "occupation_raw": "Feldgärtner, Maurer",
+      "residents": 4,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "110",
+      "name_raw": "",
+      "occupation_raw": "unbewohnt",
+      "residents": 0,
+      "status": "unbewohnt",
+      "note": ""
+    },
+    {
+      "cp": "111",
+      "name_raw": "Exler Anton",
+      "occupation_raw": "Feldgärtner",
+      "residents": 2,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "112",
+      "name_raw": "Wewerka Franz",
+      "occupation_raw": "Landwirt",
+      "residents": 4,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "113",
+      "name_raw": "Doleček Karl",
+      "occupation_raw": "Landwirt",
+      "residents": 5,
+      "status": "occupied",
+      "note": "ditto značka"
+    },
+    {
+      "cp": "114",
+      "name_raw": "Swoboda Emil",
+      "occupation_raw": "Feldgärtner",
+      "residents": 2,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "115",
+      "name_raw": "Scholz Josef",
+      "occupation_raw": "Schneider",
+      "residents": 6,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "116",
+      "name_raw": "Pohl Josef",
+      "occupation_raw": "Landwirt",
+      "residents": 4,
+      "status": "occupied",
+      "note": "Bes. Alliger Fr."
+    },
+    {
+      "cp": "117",
+      "name_raw": "",
+      "occupation_raw": "abgetragen",
+      "residents": 0,
+      "status": "abgetragen",
+      "note": ""
+    },
+    {
+      "cp": "118",
+      "name_raw": "Schmock Augustin",
+      "occupation_raw": "Gärtner, Weber",
+      "residents": 3,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "119",
+      "name_raw": "Partsch Adolf",
+      "occupation_raw": "Tischler, Landwirt",
+      "residents": 7,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "120",
+      "name_raw": "",
+      "occupation_raw": "abgetragen",
+      "residents": 0,
+      "status": "abgetragen",
+      "note": ""
+    },
+    {
+      "cp": "121",
+      "name_raw": "Doleček Anton",
+      "occupation_raw": "Landwirt",
+      "residents": 5,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "122",
+      "name_raw": "Pietsch Johann",
+      "occupation_raw": "Feldgärtner",
+      "residents": 2,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "123",
+      "name_raw": "",
+      "occupation_raw": "abgetragen (steht nur Schein)",
+      "residents": 0,
+      "status": "abgetragen",
+      "note": ""
+    },
+    {
+      "cp": "124",
+      "name_raw": "Krause Adolf",
+      "occupation_raw": "Schuhmacher",
+      "residents": 2,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "125",
+      "name_raw": "Adelt Christina",
+      "occupation_raw": "Weberin",
+      "residents": 2,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "126",
+      "name_raw": "",
+      "occupation_raw": "abgetragen",
+      "residents": 0,
+      "status": "abgetragen",
+      "note": ""
+    },
+    {
+      "cp": "127",
+      "name_raw": "",
+      "occupation_raw": "abgetragen",
+      "residents": 0,
+      "status": "abgetragen",
+      "note": "ditto značka"
+    },
+    {
+      "cp": "128",
+      "name_raw": "Stejskal",
+      "occupation_raw": "",
+      "residents": 5,
+      "status": "occupied",
+      "note": "příjmení bez křestního"
+    },
+    {
+      "cp": "129",
+      "name_raw": "Hubálek Karl",
+      "occupation_raw": "Landwirt",
+      "residents": 2,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "130",
+      "name_raw": "Houdek Franz",
+      "occupation_raw": "Bäcker",
+      "residents": 6,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "131",
+      "name_raw": "Lux Marie",
+      "occupation_raw": "Weberin",
+      "residents": 2,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "132",
+      "name_raw": "",
+      "occupation_raw": "abgetragen",
+      "residents": 0,
+      "status": "abgetragen",
+      "note": ""
+    },
+    {
+      "cp": "133",
+      "name_raw": "Pacha Julius",
+      "occupation_raw": "Landwirt",
+      "residents": 4,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "134",
+      "name_raw": "",
+      "occupation_raw": "abgetragen",
+      "residents": 0,
+      "status": "abgetragen",
+      "note": ""
+    },
+    {
+      "cp": "135",
+      "name_raw": "",
+      "occupation_raw": "unbewohnt",
+      "residents": 0,
+      "status": "unbewohnt",
+      "note": "Bes. Pacha Julius"
+    },
+    {
+      "cp": "136",
+      "name_raw": "Peterz Anton",
+      "occupation_raw": "Schneider",
+      "residents": 2,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "137",
+      "name_raw": "",
+      "occupation_raw": "abgetragen",
+      "residents": 0,
+      "status": "abgetragen",
+      "note": ""
+    },
+    {
+      "cp": "138",
+      "name_raw": "Lux Anton",
+      "occupation_raw": "Landwirt",
+      "residents": 6,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "139",
+      "name_raw": "Houdek Karolina",
+      "occupation_raw": "",
+      "residents": 1,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "140",
+      "name_raw": "Scholz Josef",
+      "occupation_raw": "Drechsler",
+      "residents": 4,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "141",
+      "name_raw": "",
+      "occupation_raw": "abgetragen",
+      "residents": 0,
+      "status": "abgetragen",
+      "note": ""
+    },
+    {
+      "cp": "142",
+      "name_raw": "Herrmann Anton",
+      "occupation_raw": "Weber",
+      "residents": 2,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "143",
+      "name_raw": "Špicar Franz",
+      "occupation_raw": "Lehrer",
+      "residents": 3,
+      "status": "occupied",
+      "note": "Bes. Cyrill Černoch"
+    },
+    {
+      "cp": "144",
+      "name_raw": "Schroller Anna",
+      "occupation_raw": "Häuslerin",
+      "residents": 3,
+      "status": "occupied",
+      "note": "(2 Parteien)"
+    },
+    {
+      "cp": "145",
+      "name_raw": "Woksa Josef",
+      "occupation_raw": "Landwirt",
+      "residents": 4,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "146",
+      "name_raw": "Schroller Julius",
+      "occupation_raw": "Weber, Arbeiter",
+      "residents": 3,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "147",
+      "name_raw": "Schroller Albin",
+      "occupation_raw": "Maurer",
+      "residents": 2,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "148",
+      "name_raw": "",
+      "occupation_raw": "abgetragen",
+      "residents": 0,
+      "status": "abgetragen",
+      "note": ""
+    },
+    {
+      "cp": "149",
+      "name_raw": "Baier Marie",
+      "occupation_raw": "Landwirtin",
+      "residents": 3,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "150",
+      "name_raw": "",
+      "occupation_raw": "abgetragen",
+      "residents": 0,
+      "status": "abgetragen",
+      "note": ""
+    },
+    {
+      "cp": "151",
+      "name_raw": "Scholz Anna",
+      "occupation_raw": "Weberin",
+      "residents": 1,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "152",
+      "name_raw": "Scholz Adolf",
+      "occupation_raw": "Müller",
+      "residents": 7,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "153",
+      "name_raw": "Lux Filomena",
+      "occupation_raw": "Ausgedingerin",
+      "residents": 2,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "154",
+      "name_raw": "Blecha Anna",
+      "occupation_raw": "Weberin",
+      "residents": 3,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "155",
+      "name_raw": "Wagner Anton",
+      "occupation_raw": "Landwirt",
+      "residents": 4,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "156",
+      "name_raw": "Pacha Ferdinand",
+      "occupation_raw": "Landwirt, Gastwirt",
+      "residents": 5,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "157",
+      "name_raw": "Umlauf Anton",
+      "occupation_raw": "Ausgedinger",
+      "residents": 1,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "158",
+      "name_raw": "Lux Anna, Baier Johann",
+      "occupation_raw": "Armenhaus",
+      "residents": 3,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "159",
+      "name_raw": "Černohous Stefan",
+      "occupation_raw": "Schmied",
+      "residents": 2,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "160",
+      "name_raw": "Henseli Ernst",
+      "occupation_raw": "Schuhmacher",
+      "residents": 9,
+      "status": "occupied",
+      "note": "(3 Parteien)"
+    },
+    {
+      "cp": "161",
+      "name_raw": "Frimmel Karl",
+      "occupation_raw": "Kaufmann, Gastwirt",
+      "residents": 3,
+      "status": "occupied",
+      "note": ""
+    },
+    {
+      "cp": "162",
+      "name_raw": "Lüstlinc, Isok / Košťál, Růžička",
+      "occupation_raw": "Finanzwache",
+      "residents": 14,
+      "status": "occupied",
+      "note": ""
+    }
+  ]
+}

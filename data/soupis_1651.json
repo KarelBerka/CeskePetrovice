@@ -1,0 +1,4160 @@
+{
+  "meta": {
+    "source": "Soupis poddaných podle víry z roku 1651 – Hradecko-Bydžovsko, díl I., edice Státní ústřední archiv v Praze",
+    "pdf_file": "Soupis poddaných podle víry z roku 1651 - Hradecko - Bydžovsko 1 - Petrovice český strana 538 - 542.pdf",
+    "estate": "Panství Kyšperk (Geyersberg)",
+    "locality": "PETROVICE ČESKÝ [České Petrovice]",
+    "folio_range": "21v–26r",
+    "book_pages": "538–542",
+    "archive_sequence_markers": "[79]–[212]",
+    "epistemic": "ed",
+    "verification": "Opravená textová vrstva edice (Windows-1250 -> UTF-8) vizuálně ověřená proti 300 DPI PNG snímkům soupis1651_0539.png až soupis1651_0543.png.",
+    "summary": {
+      "total_persons": 212,
+      "households_count": 86,
+      "confessions": {
+        "k": 212
+      },
+      "head_roles": {
+        "rychtář": 1,
+        "konšel": 6,
+        "sedlák": 22,
+        "zahradník": 4,
+        "mlynář": 2,
+        "řezník": 1,
+        "zádušník": 2,
+        "podruh": 22,
+        "hajný": 1,
+        "vdova [!]": 1,
+        "hrobař": 1,
+        "rektor": 1,
+        "vdova": 22
+      },
+      "member_roles": {
+        "rychtář": 1,
+        "žena": 56,
+        "pacholek": 3,
+        "pohonič": 2,
+        "děvka": 10,
+        "děvka, sirotek": 1,
+        "děvče": 4,
+        "konšel": 6,
+        "syn": 21,
+        "dcera": 18,
+        "pachole": 3,
+        "sedlák": 22,
+        "syn jejich": 1,
+        "sirotek": 2,
+        "zahradník": 4,
+        "mlynář": 2,
+        "řezník": 1,
+        "zádušník": 2,
+        "podruh": 22,
+        "dcera, vdova": 1,
+        "hajný": 1,
+        "vdova [!]": 1,
+        "dcera, sirotek": 1,
+        "sestra, sirotek": 1,
+        "hrobař": 1,
+        "rektor": 1,
+        "osoba bez uvedeného poměru (v domácnosti M. Haßlera)": 1,
+        "vdova": 22,
+        "dcera její, sirotek": 1
+      },
+      "age_stats": {
+        "known_count": 211,
+        "unknown_count": 1,
+        "min": 11,
+        "max": 75,
+        "mean": 31.1,
+        "brackets": {
+          "0_14": 21,
+          "15_29": 88,
+          "30_44": 63,
+          "45_59": 23,
+          "60_plus": 16
+        }
+      }
+    },
+    "surname_continuity_1591_1784": [
+      {
+        "surname": "Adler",
+        "count_1651": 21,
+        "matriky_hits": 144,
+        "pre1624_bartosovice": true,
+        "lukavice_1646_1702": true,
+        "nekor_petr_1705_1784": true,
+        "year_min": 1591,
+        "year_max": 1769,
+        "signs": [
+          "109-1",
+          "109-2",
+          "2-8336",
+          "83-1",
+          "83-2"
+        ],
+        "houses_1921": [
+          "čp. 33",
+          "čp. 45",
+          "čp. 83"
+        ]
+      },
+      {
+        "surname": "Blümel",
+        "count_1651": 3,
+        "matriky_hits": 32,
+        "pre1624_bartosovice": true,
+        "lukavice_1646_1702": true,
+        "nekor_petr_1705_1784": true,
+        "year_min": 1592,
+        "year_max": 1752,
+        "signs": [
+          "109-1",
+          "2-8336",
+          "83-1",
+          "83-2"
+        ],
+        "houses_1921": [
+          "čp. 22"
+        ]
+      },
+      {
+        "surname": "Eppel",
+        "count_1651": 1,
+        "matriky_hits": 48,
+        "pre1624_bartosovice": false,
+        "lukavice_1646_1702": true,
+        "nekor_petr_1705_1784": true,
+        "year_min": 1653,
+        "year_max": 1769,
+        "signs": [
+          "109-1",
+          "109-2",
+          "83-1",
+          "83-2"
+        ],
+        "houses_1921": []
+      },
+      {
+        "surname": "Exler / Esler",
+        "count_1651": 15,
+        "matriky_hits": 222,
+        "pre1624_bartosovice": false,
+        "lukavice_1646_1702": true,
+        "nekor_petr_1705_1784": true,
+        "year_min": 1654,
+        "year_max": 1769,
+        "signs": [
+          "109-1",
+          "109-2",
+          "83-1",
+          "83-2"
+        ],
+        "houses_1921": [
+          "čp. 110",
+          "čp. 111"
+        ]
+      },
+      {
+        "surname": "Exner / Echsner",
+        "count_1651": 2,
+        "matriky_hits": 1,
+        "pre1624_bartosovice": false,
+        "lukavice_1646_1702": false,
+        "nekor_petr_1705_1784": true,
+        "year_min": 1766,
+        "year_max": 1766,
+        "signs": [
+          "109-2"
+        ],
+        "houses_1921": []
+      },
+      {
+        "surname": "Haier / Hauer",
+        "count_1651": 1,
+        "matriky_hits": 0,
+        "pre1624_bartosovice": false,
+        "lukavice_1646_1702": false,
+        "nekor_petr_1705_1784": false,
+        "year_min": null,
+        "year_max": null,
+        "signs": [],
+        "houses_1921": []
+      },
+      {
+        "surname": "Hajný",
+        "count_1651": 2,
+        "matriky_hits": 0,
+        "pre1624_bartosovice": false,
+        "lukavice_1646_1702": false,
+        "nekor_petr_1705_1784": false,
+        "year_min": null,
+        "year_max": null,
+        "signs": [],
+        "houses_1921": []
+      },
+      {
+        "surname": "Hanik / Hanig",
+        "count_1651": 3,
+        "matriky_hits": 10,
+        "pre1624_bartosovice": true,
+        "lukavice_1646_1702": true,
+        "nekor_petr_1705_1784": true,
+        "year_min": 1598,
+        "year_max": 1767,
+        "signs": [
+          "109-1",
+          "109-2",
+          "2-8336",
+          "83-1",
+          "83-2"
+        ],
+        "houses_1921": []
+      },
+      {
+        "surname": "Hassler",
+        "count_1651": 2,
+        "matriky_hits": 0,
+        "pre1624_bartosovice": false,
+        "lukavice_1646_1702": false,
+        "nekor_petr_1705_1784": false,
+        "year_min": null,
+        "year_max": null,
+        "signs": [],
+        "houses_1921": []
+      },
+      {
+        "surname": "Hendrych / Heinrich",
+        "count_1651": 2,
+        "matriky_hits": 42,
+        "pre1624_bartosovice": false,
+        "lukavice_1646_1702": true,
+        "nekor_petr_1705_1784": true,
+        "year_min": 1656,
+        "year_max": 1765,
+        "signs": [
+          "109-1",
+          "109-2",
+          "83-1",
+          "83-2"
+        ],
+        "houses_1921": []
+      },
+      {
+        "surname": "Herrmann",
+        "count_1651": 5,
+        "matriky_hits": 101,
+        "pre1624_bartosovice": false,
+        "lukavice_1646_1702": true,
+        "nekor_petr_1705_1784": true,
+        "year_min": 1654,
+        "year_max": 1769,
+        "signs": [
+          "109-1",
+          "109-2",
+          "83-1",
+          "83-2"
+        ],
+        "houses_1921": [
+          "čp. 142"
+        ]
+      },
+      {
+        "surname": "Hoffman",
+        "count_1651": 8,
+        "matriky_hits": 58,
+        "pre1624_bartosovice": true,
+        "lukavice_1646_1702": true,
+        "nekor_petr_1705_1784": true,
+        "year_min": 1597,
+        "year_max": 1765,
+        "signs": [
+          "109-1",
+          "109-2",
+          "2-8336",
+          "83-1",
+          "83-2"
+        ],
+        "houses_1921": []
+      },
+      {
+        "surname": "Jirchář",
+        "count_1651": 1,
+        "matriky_hits": 0,
+        "pre1624_bartosovice": false,
+        "lukavice_1646_1702": false,
+        "nekor_petr_1705_1784": false,
+        "year_min": null,
+        "year_max": null,
+        "signs": [],
+        "houses_1921": []
+      },
+      {
+        "surname": "Kebl",
+        "count_1651": 1,
+        "matriky_hits": 0,
+        "pre1624_bartosovice": false,
+        "lukavice_1646_1702": false,
+        "nekor_petr_1705_1784": false,
+        "year_min": null,
+        "year_max": null,
+        "signs": [],
+        "houses_1921": []
+      },
+      {
+        "surname": "Klapper / Klaper",
+        "count_1651": 4,
+        "matriky_hits": 12,
+        "pre1624_bartosovice": false,
+        "lukavice_1646_1702": true,
+        "nekor_petr_1705_1784": true,
+        "year_min": 1670,
+        "year_max": 1742,
+        "signs": [
+          "109-1",
+          "83-1",
+          "83-2"
+        ],
+        "houses_1921": []
+      },
+      {
+        "surname": "Kolář / Koler",
+        "count_1651": 1,
+        "matriky_hits": 4,
+        "pre1624_bartosovice": false,
+        "lukavice_1646_1702": false,
+        "nekor_petr_1705_1784": true,
+        "year_min": 1761,
+        "year_max": 1762,
+        "signs": [
+          "109-2"
+        ],
+        "houses_1921": []
+      },
+      {
+        "surname": "Krejčí / Schneider",
+        "count_1651": 3,
+        "matriky_hits": 1,
+        "pre1624_bartosovice": true,
+        "lukavice_1646_1702": false,
+        "nekor_petr_1705_1784": false,
+        "year_min": 1602,
+        "year_max": 1602,
+        "signs": [
+          "2-8336"
+        ],
+        "houses_1921": []
+      },
+      {
+        "surname": "Langer",
+        "count_1651": 5,
+        "matriky_hits": 113,
+        "pre1624_bartosovice": false,
+        "lukavice_1646_1702": true,
+        "nekor_petr_1705_1784": true,
+        "year_min": 1657,
+        "year_max": 1769,
+        "signs": [
+          "109-1",
+          "109-2",
+          "83-1",
+          "83-2"
+        ],
+        "houses_1921": []
+      },
+      {
+        "surname": "Lux",
+        "count_1651": 13,
+        "matriky_hits": 232,
+        "pre1624_bartosovice": true,
+        "lukavice_1646_1702": true,
+        "nekor_petr_1705_1784": true,
+        "year_min": 1598,
+        "year_max": 1769,
+        "signs": [
+          "109-1",
+          "109-2",
+          "2-8336",
+          "83-1",
+          "83-2"
+        ],
+        "houses_1921": [
+          "čp. 5",
+          "čp. 29",
+          "čp. 31",
+          "čp. 59",
+          "čp. 69",
+          "čp. 74",
+          "čp. 76",
+          "čp. 80",
+          "čp. 94",
+          "čp. 100",
+          "čp. 108",
+          "čp. 128",
+          "čp. 138",
+          "čp. 153"
+        ]
+      },
+      {
+        "surname": "Mlynář / Müller",
+        "count_1651": 1,
+        "matriky_hits": 2,
+        "pre1624_bartosovice": false,
+        "lukavice_1646_1702": true,
+        "nekor_petr_1705_1784": false,
+        "year_min": 1678,
+        "year_max": 1689,
+        "signs": [
+          "83-2"
+        ],
+        "houses_1921": []
+      },
+      {
+        "surname": "Morávek",
+        "count_1651": 1,
+        "matriky_hits": 0,
+        "pre1624_bartosovice": false,
+        "lukavice_1646_1702": false,
+        "nekor_petr_1705_1784": false,
+        "year_min": null,
+        "year_max": null,
+        "signs": [],
+        "houses_1921": []
+      },
+      {
+        "surname": "Pacha",
+        "count_1651": 4,
+        "matriky_hits": 47,
+        "pre1624_bartosovice": false,
+        "lukavice_1646_1702": true,
+        "nekor_petr_1705_1784": true,
+        "year_min": 1654,
+        "year_max": 1769,
+        "signs": [
+          "109-1",
+          "109-2",
+          "83-1",
+          "83-2"
+        ],
+        "houses_1921": [
+          "čp. 107",
+          "čp. 133",
+          "čp. 135",
+          "čp. 156",
+          "čp. 159"
+        ]
+      },
+      {
+        "surname": "Payer / Beier",
+        "count_1651": 4,
+        "matriky_hits": 37,
+        "pre1624_bartosovice": false,
+        "lukavice_1646_1702": true,
+        "nekor_petr_1705_1784": true,
+        "year_min": 1666,
+        "year_max": 1769,
+        "signs": [
+          "109-1",
+          "109-2",
+          "83-1",
+          "83-2"
+        ],
+        "houses_1921": [
+          "čp. 20",
+          "čp. 24",
+          "čp. 44",
+          "čp. 149",
+          "čp. 150"
+        ]
+      },
+      {
+        "surname": "Peiker",
+        "count_1651": 1,
+        "matriky_hits": 0,
+        "pre1624_bartosovice": false,
+        "lukavice_1646_1702": false,
+        "nekor_petr_1705_1784": false,
+        "year_min": null,
+        "year_max": null,
+        "signs": [],
+        "houses_1921": []
+      },
+      {
+        "surname": "Postler",
+        "count_1651": 2,
+        "matriky_hits": 13,
+        "pre1624_bartosovice": false,
+        "lukavice_1646_1702": true,
+        "nekor_petr_1705_1784": true,
+        "year_min": 1657,
+        "year_max": 1768,
+        "signs": [
+          "109-1",
+          "109-2",
+          "83-1",
+          "83-2"
+        ],
+        "houses_1921": []
+      },
+      {
+        "surname": "Provazník",
+        "count_1651": 1,
+        "matriky_hits": 0,
+        "pre1624_bartosovice": false,
+        "lukavice_1646_1702": false,
+        "nekor_petr_1705_1784": false,
+        "year_min": null,
+        "year_max": null,
+        "signs": [],
+        "houses_1921": []
+      },
+      {
+        "surname": "Rapuda",
+        "count_1651": 5,
+        "matriky_hits": 0,
+        "pre1624_bartosovice": false,
+        "lukavice_1646_1702": false,
+        "nekor_petr_1705_1784": false,
+        "year_min": null,
+        "year_max": null,
+        "signs": [],
+        "houses_1921": []
+      },
+      {
+        "surname": "Reinelt / Raiinolt",
+        "count_1651": 3,
+        "matriky_hits": 79,
+        "pre1624_bartosovice": true,
+        "lukavice_1646_1702": true,
+        "nekor_petr_1705_1784": true,
+        "year_min": 1611,
+        "year_max": 1769,
+        "signs": [
+          "109-1",
+          "109-2",
+          "2-8336",
+          "83-1",
+          "83-2"
+        ],
+        "houses_1921": [
+          "čp. 10"
+        ]
+      },
+      {
+        "surname": "Rittner",
+        "count_1651": 2,
+        "matriky_hits": 23,
+        "pre1624_bartosovice": false,
+        "lukavice_1646_1702": true,
+        "nekor_petr_1705_1784": false,
+        "year_min": 1656,
+        "year_max": 1700,
+        "signs": [
+          "83-1",
+          "83-2"
+        ],
+        "houses_1921": []
+      },
+      {
+        "surname": "Rohrbach / Rorbach",
+        "count_1651": 1,
+        "matriky_hits": 1,
+        "pre1624_bartosovice": true,
+        "lukavice_1646_1702": false,
+        "nekor_petr_1705_1784": false,
+        "year_min": 1619,
+        "year_max": 1619,
+        "signs": [
+          "2-8336"
+        ],
+        "houses_1921": []
+      },
+      {
+        "surname": "Schindler",
+        "count_1651": 2,
+        "matriky_hits": 4,
+        "pre1624_bartosovice": true,
+        "lukavice_1646_1702": true,
+        "nekor_petr_1705_1784": false,
+        "year_min": 1611,
+        "year_max": 1681,
+        "signs": [
+          "2-8336",
+          "83-2"
+        ],
+        "houses_1921": []
+      },
+      {
+        "surname": "Schroller",
+        "count_1651": 6,
+        "matriky_hits": 121,
+        "pre1624_bartosovice": true,
+        "lukavice_1646_1702": true,
+        "nekor_petr_1705_1784": true,
+        "year_min": 1597,
+        "year_max": 1769,
+        "signs": [
+          "109-1",
+          "109-2",
+          "2-8336",
+          "83-1",
+          "83-2"
+        ],
+        "houses_1921": [
+          "čp. 11",
+          "čp. 14",
+          "čp. 17",
+          "čp. 19",
+          "čp. 21",
+          "čp. 146",
+          "čp. 147"
+        ]
+      },
+      {
+        "surname": "Schön",
+        "count_1651": 4,
+        "matriky_hits": 48,
+        "pre1624_bartosovice": false,
+        "lukavice_1646_1702": true,
+        "nekor_petr_1705_1784": true,
+        "year_min": 1656,
+        "year_max": 1769,
+        "signs": [
+          "109-1",
+          "109-2",
+          "83-1",
+          "83-2"
+        ],
+        "houses_1921": [
+          "čp. 99",
+          "čp. 101"
+        ]
+      },
+      {
+        "surname": "Steiner",
+        "count_1651": 5,
+        "matriky_hits": 45,
+        "pre1624_bartosovice": false,
+        "lukavice_1646_1702": true,
+        "nekor_petr_1705_1784": true,
+        "year_min": 1654,
+        "year_max": 1769,
+        "signs": [
+          "109-1",
+          "109-2",
+          "83-1",
+          "83-2"
+        ],
+        "houses_1921": []
+      },
+      {
+        "surname": "Tauber",
+        "count_1651": 1,
+        "matriky_hits": 4,
+        "pre1624_bartosovice": false,
+        "lukavice_1646_1702": true,
+        "nekor_petr_1705_1784": false,
+        "year_min": 1657,
+        "year_max": 1685,
+        "signs": [
+          "83-1",
+          "83-2"
+        ],
+        "houses_1921": []
+      },
+      {
+        "surname": "Urban",
+        "count_1651": 4,
+        "matriky_hits": 83,
+        "pre1624_bartosovice": false,
+        "lukavice_1646_1702": true,
+        "nekor_petr_1705_1784": true,
+        "year_min": 1653,
+        "year_max": 1767,
+        "signs": [
+          "109-1",
+          "109-2",
+          "83-1",
+          "83-2"
+        ],
+        "houses_1921": [
+          "čp. 35",
+          "čp. 52",
+          "čp. 53"
+        ]
+      },
+      {
+        "surname": "Vogel",
+        "count_1651": 3,
+        "matriky_hits": 46,
+        "pre1624_bartosovice": true,
+        "lukavice_1646_1702": true,
+        "nekor_petr_1705_1784": true,
+        "year_min": 1594,
+        "year_max": 1769,
+        "signs": [
+          "109-1",
+          "109-2",
+          "2-8336",
+          "83-1",
+          "83-2"
+        ],
+        "houses_1921": [
+          "čp. 113"
+        ]
+      },
+      {
+        "surname": "Vogt",
+        "count_1651": 2,
+        "matriky_hits": 12,
+        "pre1624_bartosovice": true,
+        "lukavice_1646_1702": false,
+        "nekor_petr_1705_1784": false,
+        "year_min": 1591,
+        "year_max": 1612,
+        "signs": [
+          "2-8336"
+        ],
+        "houses_1921": []
+      },
+      {
+        "surname": "Volkner / Fölkner",
+        "count_1651": 1,
+        "matriky_hits": 0,
+        "pre1624_bartosovice": false,
+        "lukavice_1646_1702": false,
+        "nekor_petr_1705_1784": false,
+        "year_min": null,
+        "year_max": null,
+        "signs": [],
+        "houses_1921": []
+      },
+      {
+        "surname": "Vícha",
+        "count_1651": 1,
+        "matriky_hits": 0,
+        "pre1624_bartosovice": false,
+        "lukavice_1646_1702": false,
+        "nekor_petr_1705_1784": false,
+        "year_min": null,
+        "year_max": null,
+        "signs": [],
+        "houses_1921": []
+      },
+      {
+        "surname": "Wachsmann",
+        "count_1651": 3,
+        "matriky_hits": 7,
+        "pre1624_bartosovice": true,
+        "lukavice_1646_1702": true,
+        "nekor_petr_1705_1784": false,
+        "year_min": 1597,
+        "year_max": 1677,
+        "signs": [
+          "2-8336",
+          "83-2"
+        ],
+        "houses_1921": []
+      },
+      {
+        "surname": "Wagner",
+        "count_1651": 12,
+        "matriky_hits": 252,
+        "pre1624_bartosovice": true,
+        "lukavice_1646_1702": true,
+        "nekor_petr_1705_1784": true,
+        "year_min": 1593,
+        "year_max": 1769,
+        "signs": [
+          "109-1",
+          "109-2",
+          "2-8336",
+          "83-1",
+          "83-2"
+        ],
+        "houses_1921": [
+          "čp. 23",
+          "čp. 64",
+          "čp. 71",
+          "čp. 155"
+        ]
+      },
+      {
+        "surname": "Weber",
+        "count_1651": 14,
+        "matriky_hits": 44,
+        "pre1624_bartosovice": true,
+        "lukavice_1646_1702": true,
+        "nekor_petr_1705_1784": true,
+        "year_min": 1592,
+        "year_max": 1765,
+        "signs": [
+          "109-1",
+          "109-2",
+          "2-8336",
+          "83-1",
+          "83-2"
+        ],
+        "houses_1921": []
+      },
+      {
+        "surname": "Wolf / Wolff",
+        "count_1651": 2,
+        "matriky_hits": 0,
+        "pre1624_bartosovice": false,
+        "lukavice_1646_1702": false,
+        "nekor_petr_1705_1784": false,
+        "year_min": null,
+        "year_max": null,
+        "signs": [],
+        "houses_1921": []
+      },
+      {
+        "surname": "Šolc / Scholz",
+        "count_1651": 6,
+        "matriky_hits": 106,
+        "pre1624_bartosovice": true,
+        "lukavice_1646_1702": true,
+        "nekor_petr_1705_1784": true,
+        "year_min": 1601,
+        "year_max": 1769,
+        "signs": [
+          "109-1",
+          "109-2",
+          "2-8336",
+          "83-1",
+          "83-2"
+        ],
+        "houses_1921": [
+          "čp. 61",
+          "čp. 88",
+          "čp. 89",
+          "čp. 104",
+          "čp. 140",
+          "čp. 151",
+          "čp. 152"
+        ]
+      }
+    ]
+  },
+  "households": [
+    {
+      "household_no": 1,
+      "head_raw": "Adam Wagner",
+      "head_surname": "Wagner",
+      "head_role": "rychtář",
+      "book_page": 538,
+      "members": [
+        {
+          "book_page": 538,
+          "pdf_page": 539,
+          "indented": false,
+          "raw_name": "Adam Wagner",
+          "role": "rychtář",
+          "age": 36,
+          "confession": "k",
+          "note": "",
+          "seq": 1,
+          "surname_norm": "Wagner"
+        },
+        {
+          "book_page": 538,
+          "pdf_page": 539,
+          "indented": true,
+          "raw_name": "Marjána",
+          "role": "žena",
+          "age": 28,
+          "confession": "k",
+          "note": "",
+          "seq": 2,
+          "surname_norm": "Wagner"
+        },
+        {
+          "book_page": 538,
+          "pdf_page": 539,
+          "indented": true,
+          "raw_name": "Jan N.",
+          "role": "pacholek",
+          "age": 18,
+          "confession": "k",
+          "note": "",
+          "seq": 3,
+          "surname_norm": "N"
+        },
+        {
+          "book_page": 538,
+          "pdf_page": 539,
+          "indented": true,
+          "raw_name": "Jan N.",
+          "role": "pohonič",
+          "age": 16,
+          "confession": "k",
+          "note": "",
+          "seq": 4,
+          "surname_norm": "N"
+        },
+        {
+          "book_page": 538,
+          "pdf_page": 539,
+          "indented": true,
+          "raw_name": "Kateřina N.",
+          "role": "děvka",
+          "age": 16,
+          "confession": "k",
+          "note": "",
+          "seq": 5,
+          "surname_norm": "N"
+        },
+        {
+          "book_page": 538,
+          "pdf_page": 539,
+          "indented": true,
+          "raw_name": "Barbora N.",
+          "role": "děvka, sirotek",
+          "age": 15,
+          "confession": "k",
+          "note": "",
+          "seq": 6,
+          "surname_norm": "N"
+        },
+        {
+          "book_page": 538,
+          "pdf_page": 539,
+          "indented": true,
+          "raw_name": "Barbora N.",
+          "role": "děvče",
+          "age": 13,
+          "confession": "k",
+          "note": "",
+          "seq": 7,
+          "surname_norm": "N"
+        }
+      ]
+    },
+    {
+      "household_no": 2,
+      "head_raw": "Kryštof Šolc",
+      "head_surname": "Šolc / Scholz",
+      "head_role": "konšel",
+      "book_page": 538,
+      "members": [
+        {
+          "book_page": 538,
+          "pdf_page": 539,
+          "indented": false,
+          "raw_name": "Kryštof Šolc",
+          "role": "konšel",
+          "age": 60,
+          "confession": "k",
+          "note": "",
+          "seq": 8,
+          "surname_norm": "Šolc / Scholz"
+        },
+        {
+          "book_page": 538,
+          "pdf_page": 539,
+          "indented": true,
+          "raw_name": "Anna",
+          "role": "žena",
+          "age": 50,
+          "confession": "k",
+          "note": "",
+          "seq": 9,
+          "surname_norm": "Šolc / Scholz"
+        },
+        {
+          "book_page": 538,
+          "pdf_page": 539,
+          "indented": true,
+          "raw_name": "Fridrich",
+          "role": "syn",
+          "age": 18,
+          "confession": "k",
+          "note": "",
+          "seq": 10,
+          "surname_norm": "Šolc / Scholz"
+        },
+        {
+          "book_page": 538,
+          "pdf_page": 539,
+          "indented": true,
+          "raw_name": "Dorota",
+          "role": "dcera",
+          "age": 16,
+          "confession": "k",
+          "note": "",
+          "seq": 11,
+          "surname_norm": "Šolc / Scholz"
+        }
+      ]
+    },
+    {
+      "household_no": 3,
+      "head_raw": "Matouš Hoffman",
+      "head_surname": "Hoffman",
+      "head_role": "konšel",
+      "book_page": 538,
+      "members": [
+        {
+          "book_page": 538,
+          "pdf_page": 539,
+          "indented": false,
+          "raw_name": "Matouš Hoffman",
+          "role": "konšel",
+          "age": 38,
+          "confession": "k",
+          "note": "",
+          "seq": 12,
+          "surname_norm": "Hoffman"
+        },
+        {
+          "book_page": 538,
+          "pdf_page": 539,
+          "indented": true,
+          "raw_name": "Anna",
+          "role": "žena",
+          "age": 24,
+          "confession": "k",
+          "note": "",
+          "seq": 13,
+          "surname_norm": "Hoffman"
+        },
+        {
+          "book_page": 538,
+          "pdf_page": 539,
+          "indented": true,
+          "raw_name": "Dorota",
+          "role": "dcera",
+          "age": 16,
+          "confession": "k",
+          "note": "",
+          "seq": 14,
+          "surname_norm": "Hoffman"
+        }
+      ]
+    },
+    {
+      "household_no": 4,
+      "head_raw": "Michal Štaiiner",
+      "head_surname": "Steiner",
+      "head_role": "konšel",
+      "book_page": 538,
+      "members": [
+        {
+          "book_page": 538,
+          "pdf_page": 539,
+          "indented": false,
+          "raw_name": "Michal Štaiiner",
+          "role": "konšel",
+          "age": 30,
+          "confession": "k",
+          "note": "",
+          "seq": 15,
+          "surname_norm": "Steiner"
+        },
+        {
+          "book_page": 538,
+          "pdf_page": 539,
+          "indented": true,
+          "raw_name": "Zuzana",
+          "role": "žena",
+          "age": 28,
+          "confession": "k",
+          "note": "",
+          "seq": 16,
+          "surname_norm": "Steiner"
+        }
+      ]
+    },
+    {
+      "household_no": 5,
+      "head_raw": "Václav Adler",
+      "head_surname": "Adler",
+      "head_role": "konšel",
+      "book_page": 538,
+      "members": [
+        {
+          "book_page": 538,
+          "pdf_page": 539,
+          "indented": false,
+          "raw_name": "Václav Adler",
+          "role": "konšel",
+          "age": 30,
+          "confession": "k",
+          "note": "",
+          "seq": 17,
+          "surname_norm": "Adler"
+        },
+        {
+          "book_page": 538,
+          "pdf_page": 539,
+          "indented": true,
+          "raw_name": "Kristýna",
+          "role": "žena",
+          "age": 29,
+          "confession": "k",
+          "note": "",
+          "seq": 18,
+          "surname_norm": "Adler"
+        },
+        {
+          "book_page": 538,
+          "pdf_page": 539,
+          "indented": true,
+          "raw_name": "Jiřík N.",
+          "role": "pachole",
+          "age": 13,
+          "confession": "k",
+          "note": "",
+          "seq": 19,
+          "surname_norm": "N"
+        }
+      ]
+    },
+    {
+      "household_no": 6,
+      "head_raw": "Matouš Adler",
+      "head_surname": "Adler",
+      "head_role": "konšel",
+      "book_page": 538,
+      "members": [
+        {
+          "book_page": 538,
+          "pdf_page": 539,
+          "indented": false,
+          "raw_name": "Matouš Adler",
+          "role": "konšel",
+          "age": 36,
+          "confession": "k",
+          "note": "",
+          "seq": 20,
+          "surname_norm": "Adler"
+        },
+        {
+          "book_page": 538,
+          "pdf_page": 539,
+          "indented": true,
+          "raw_name": "Salomena",
+          "role": "žena",
+          "age": 35,
+          "confession": "k",
+          "note": "",
+          "seq": 21,
+          "surname_norm": "Adler"
+        }
+      ]
+    },
+    {
+      "household_no": 7,
+      "head_raw": "Jan Hendrych",
+      "head_surname": "Hendrych / Heinrich",
+      "head_role": "konšel",
+      "book_page": 538,
+      "members": [
+        {
+          "book_page": 538,
+          "pdf_page": 539,
+          "indented": false,
+          "raw_name": "Jan Hendrych",
+          "role": "konšel",
+          "age": 26,
+          "confession": "k",
+          "note": "",
+          "seq": 22,
+          "surname_norm": "Hendrych / Heinrich"
+        },
+        {
+          "book_page": 538,
+          "pdf_page": 539,
+          "indented": true,
+          "raw_name": "Anna",
+          "role": "žena",
+          "age": 26,
+          "confession": "k",
+          "note": "",
+          "seq": 23,
+          "surname_norm": "Hendrych / Heinrich"
+        },
+        {
+          "book_page": 538,
+          "pdf_page": 539,
+          "indented": true,
+          "raw_name": "Jan N.",
+          "role": "pachole",
+          "age": 15,
+          "confession": "k",
+          "note": "",
+          "seq": 24,
+          "surname_norm": "N"
+        }
+      ]
+    },
+    {
+      "household_no": 8,
+      "head_raw": "Valentin Fogel",
+      "head_surname": "Vogel",
+      "head_role": "sedlák",
+      "book_page": 538,
+      "members": [
+        {
+          "book_page": 538,
+          "pdf_page": 539,
+          "indented": false,
+          "raw_name": "Valentin Fogel",
+          "role": "sedlák",
+          "age": 70,
+          "confession": "k",
+          "note": "",
+          "seq": 25,
+          "surname_norm": "Vogel"
+        },
+        {
+          "book_page": 538,
+          "pdf_page": 539,
+          "indented": true,
+          "raw_name": "Rozina",
+          "role": "žena",
+          "age": 32,
+          "confession": "k",
+          "note": "",
+          "seq": 26,
+          "surname_norm": "Vogel"
+        },
+        {
+          "book_page": 538,
+          "pdf_page": 539,
+          "indented": true,
+          "raw_name": "Anna",
+          "role": "dcera",
+          "age": 18,
+          "confession": "k",
+          "note": "",
+          "seq": 27,
+          "surname_norm": "Vogel"
+        }
+      ]
+    },
+    {
+      "household_no": 9,
+      "head_raw": "Tomáš Wagner",
+      "head_surname": "Wagner",
+      "head_role": "sedlák",
+      "book_page": 538,
+      "members": [
+        {
+          "book_page": 538,
+          "pdf_page": 539,
+          "indented": false,
+          "raw_name": "Tomáš Wagner",
+          "role": "sedlák",
+          "age": 40,
+          "confession": "k",
+          "note": "",
+          "seq": 28,
+          "surname_norm": "Wagner"
+        },
+        {
+          "book_page": 538,
+          "pdf_page": 539,
+          "indented": true,
+          "raw_name": "Anna",
+          "role": "žena",
+          "age": 18,
+          "confession": "k",
+          "note": "",
+          "seq": 29,
+          "surname_norm": "Wagner"
+        },
+        {
+          "book_page": 538,
+          "pdf_page": 539,
+          "indented": true,
+          "raw_name": "Matěj N.",
+          "role": "pacholek",
+          "age": 16,
+          "confession": "k",
+          "note": "",
+          "seq": 30,
+          "surname_norm": "N"
+        },
+        {
+          "book_page": 538,
+          "pdf_page": 539,
+          "indented": true,
+          "raw_name": "Anna N.",
+          "role": "děvka",
+          "age": 20,
+          "confession": "k",
+          "note": "",
+          "seq": 31,
+          "surname_norm": "N"
+        },
+        {
+          "book_page": 538,
+          "pdf_page": 539,
+          "indented": true,
+          "raw_name": "Marjána N.",
+          "role": "děvče",
+          "age": 14,
+          "confession": "k",
+          "note": "",
+          "seq": 32,
+          "surname_norm": "N"
+        }
+      ]
+    },
+    {
+      "household_no": 10,
+      "head_raw": "Lorencz Ssroller",
+      "head_surname": "Schroller",
+      "head_role": "sedlák",
+      "book_page": 538,
+      "members": [
+        {
+          "book_page": 538,
+          "pdf_page": 539,
+          "indented": false,
+          "raw_name": "Lorencz Ssroller",
+          "role": "sedlák",
+          "age": 50,
+          "confession": "k",
+          "note": "",
+          "seq": 33,
+          "surname_norm": "Schroller"
+        },
+        {
+          "book_page": 538,
+          "pdf_page": 539,
+          "indented": true,
+          "raw_name": "Markéta",
+          "role": "žena",
+          "age": 45,
+          "confession": "k",
+          "note": "",
+          "seq": 34,
+          "surname_norm": "Schroller"
+        },
+        {
+          "book_page": 538,
+          "pdf_page": 539,
+          "indented": true,
+          "raw_name": "Eva N.",
+          "role": "děvka",
+          "age": 15,
+          "confession": "k",
+          "note": "",
+          "seq": 35,
+          "surname_norm": "N"
+        },
+        {
+          "book_page": 538,
+          "pdf_page": 539,
+          "indented": true,
+          "raw_name": "Anna N.",
+          "role": "děvče",
+          "age": 12,
+          "confession": "k",
+          "note": "",
+          "seq": 36,
+          "surname_norm": "N"
+        }
+      ]
+    },
+    {
+      "household_no": 11,
+      "head_raw": "Jan Adler",
+      "head_surname": "Adler",
+      "head_role": "sedlák",
+      "book_page": 539,
+      "members": [
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": false,
+          "raw_name": "Jan Adler",
+          "role": "sedlák",
+          "age": 70,
+          "confession": "k",
+          "note": "",
+          "seq": 37,
+          "surname_norm": "Adler"
+        },
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": true,
+          "raw_name": "Eva",
+          "role": "žena",
+          "age": 60,
+          "confession": "k",
+          "note": "",
+          "seq": 38,
+          "surname_norm": "Adler"
+        },
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": true,
+          "raw_name": "Eva",
+          "role": "dcera",
+          "age": 18,
+          "confession": "k",
+          "note": "",
+          "seq": 39,
+          "surname_norm": "Adler"
+        },
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": true,
+          "raw_name": "Barbora",
+          "role": "dcera",
+          "age": 15,
+          "confession": "k",
+          "note": "",
+          "seq": 40,
+          "surname_norm": "Adler"
+        }
+      ]
+    },
+    {
+      "household_no": 12,
+      "head_raw": "Kryštof Lux",
+      "head_surname": "Lux",
+      "head_role": "sedlák",
+      "book_page": 539,
+      "members": [
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": false,
+          "raw_name": "Kryštof Lux",
+          "role": "sedlák",
+          "age": 50,
+          "confession": "k",
+          "note": "",
+          "seq": 41,
+          "surname_norm": "Lux"
+        },
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": true,
+          "raw_name": "Eva",
+          "role": "žena",
+          "age": 38,
+          "confession": "k",
+          "note": "",
+          "seq": 42,
+          "surname_norm": "Lux"
+        },
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": true,
+          "raw_name": "Jan",
+          "role": "syn",
+          "age": 15,
+          "confession": "k",
+          "note": "",
+          "seq": 43,
+          "surname_norm": "Lux"
+        }
+      ]
+    },
+    {
+      "household_no": 13,
+      "head_raw": "Adam Paiier",
+      "head_surname": "Payer / Beier",
+      "head_role": "sedlák",
+      "book_page": 539,
+      "members": [
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": false,
+          "raw_name": "Adam Paiier",
+          "role": "sedlák",
+          "age": 40,
+          "confession": "k",
+          "note": "",
+          "seq": 44,
+          "surname_norm": "Payer / Beier"
+        },
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": true,
+          "raw_name": "Dorota",
+          "role": "žena",
+          "age": 40,
+          "confession": "k",
+          "note": "",
+          "seq": 45,
+          "surname_norm": "Payer / Beier"
+        },
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": true,
+          "raw_name": "Zuzana",
+          "role": "dcera",
+          "age": 16,
+          "confession": "k",
+          "note": "",
+          "seq": 46,
+          "surname_norm": "Payer / Beier"
+        },
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": true,
+          "raw_name": "Anna",
+          "role": "dcera",
+          "age": 14,
+          "confession": "k",
+          "note": "",
+          "seq": 47,
+          "surname_norm": "Payer / Beier"
+        }
+      ]
+    },
+    {
+      "household_no": 14,
+      "head_raw": "Valentin Lux",
+      "head_surname": "Lux",
+      "head_role": "sedlák",
+      "book_page": 539,
+      "members": [
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": false,
+          "raw_name": "Valentin Lux",
+          "role": "sedlák",
+          "age": 32,
+          "confession": "k",
+          "note": "",
+          "seq": 48,
+          "surname_norm": "Lux"
+        },
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": true,
+          "raw_name": "Anna",
+          "role": "žena",
+          "age": 30,
+          "confession": "k",
+          "note": "",
+          "seq": 49,
+          "surname_norm": "Lux"
+        },
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": true,
+          "raw_name": "Anna",
+          "role": "dcera",
+          "age": 12,
+          "confession": "k",
+          "note": "",
+          "seq": 50,
+          "surname_norm": "Lux"
+        }
+      ]
+    },
+    {
+      "household_no": 15,
+      "head_raw": "Jan Adler",
+      "head_surname": "Adler",
+      "head_role": "sedlák",
+      "book_page": 539,
+      "members": [
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": false,
+          "raw_name": "Jan Adler",
+          "role": "sedlák",
+          "age": 30,
+          "confession": "k",
+          "note": "",
+          "seq": 51,
+          "surname_norm": "Adler"
+        },
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": true,
+          "raw_name": "Salomena",
+          "role": "žena",
+          "age": 29,
+          "confession": "k",
+          "note": "",
+          "seq": 52,
+          "surname_norm": "Adler"
+        },
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": true,
+          "raw_name": "Marjána N.",
+          "role": "děvka",
+          "age": 18,
+          "confession": "k",
+          "note": "",
+          "seq": 53,
+          "surname_norm": "N"
+        }
+      ]
+    },
+    {
+      "household_no": 16,
+      "head_raw": "Matouš Heřman",
+      "head_surname": "Herrmann",
+      "head_role": "sedlák",
+      "book_page": 539,
+      "members": [
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": false,
+          "raw_name": "Matouš Heřman",
+          "role": "sedlák",
+          "age": 32,
+          "confession": "k",
+          "note": "",
+          "seq": 54,
+          "surname_norm": "Herrmann"
+        },
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": true,
+          "raw_name": "Eva",
+          "role": "žena",
+          "age": 26,
+          "confession": "k",
+          "note": "",
+          "seq": 55,
+          "surname_norm": "Herrmann"
+        },
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": true,
+          "raw_name": "Marjána",
+          "role": "dcera",
+          "age": 12,
+          "confession": "k",
+          "note": "",
+          "seq": 56,
+          "surname_norm": "Herrmann"
+        }
+      ]
+    },
+    {
+      "household_no": 17,
+      "head_raw": "Jan Postler",
+      "head_surname": "Postler",
+      "head_role": "sedlák",
+      "book_page": 539,
+      "members": [
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": false,
+          "raw_name": "Jan Postler",
+          "role": "sedlák",
+          "age": 28,
+          "confession": "k",
+          "note": "",
+          "seq": 57,
+          "surname_norm": "Postler"
+        },
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": true,
+          "raw_name": "Anna",
+          "role": "žena",
+          "age": 24,
+          "confession": "k",
+          "note": "",
+          "seq": 58,
+          "surname_norm": "Postler"
+        },
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": true,
+          "raw_name": "Anna N.",
+          "role": "děvka",
+          "age": 17,
+          "confession": "k",
+          "note": "",
+          "seq": 59,
+          "surname_norm": "N"
+        }
+      ]
+    },
+    {
+      "household_no": 18,
+      "head_raw": "Matouš Weber",
+      "head_surname": "Weber",
+      "head_role": "sedlák",
+      "book_page": 539,
+      "members": [
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": false,
+          "raw_name": "Matouš Weber",
+          "role": "sedlák",
+          "age": 50,
+          "confession": "k",
+          "note": "",
+          "seq": 60,
+          "surname_norm": "Weber"
+        },
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": true,
+          "raw_name": "Kristýna",
+          "role": "žena",
+          "age": 40,
+          "confession": "k",
+          "note": "",
+          "seq": 61,
+          "surname_norm": "Weber"
+        },
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": true,
+          "raw_name": "N.",
+          "role": "syn jejich",
+          "age": null,
+          "confession": "k",
+          "note": "jest němý (věk neuveden; konfese k ověřena na soupis1651_0540.png)",
+          "seq": 62,
+          "surname_norm": "Weber"
+        }
+      ]
+    },
+    {
+      "household_no": 19,
+      "head_raw": "Jiřík Adler",
+      "head_surname": "Adler",
+      "head_role": "sedlák",
+      "book_page": 539,
+      "members": [
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": false,
+          "raw_name": "Jiřík Adler",
+          "role": "sedlák",
+          "age": 36,
+          "confession": "k",
+          "note": "",
+          "seq": 63,
+          "surname_norm": "Adler"
+        },
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": true,
+          "raw_name": "Zuzana",
+          "role": "žena",
+          "age": 30,
+          "confession": "k",
+          "note": "",
+          "seq": 64,
+          "surname_norm": "Adler"
+        },
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": true,
+          "raw_name": "Anna",
+          "role": "dcera",
+          "age": 14,
+          "confession": "k",
+          "note": "",
+          "seq": 65,
+          "surname_norm": "Adler"
+        }
+      ]
+    },
+    {
+      "household_no": 20,
+      "head_raw": "Matouš Lux",
+      "head_surname": "Lux",
+      "head_role": "sedlák",
+      "book_page": 539,
+      "members": [
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": false,
+          "raw_name": "Matouš Lux",
+          "role": "sedlák",
+          "age": 34,
+          "confession": "k",
+          "note": "",
+          "seq": 66,
+          "surname_norm": "Lux"
+        },
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": true,
+          "raw_name": "Zuzana",
+          "role": "žena",
+          "age": 27,
+          "confession": "k",
+          "note": "",
+          "seq": 67,
+          "surname_norm": "Lux"
+        }
+      ]
+    },
+    {
+      "household_no": 21,
+      "head_raw": "Matouš Urban",
+      "head_surname": "Urban",
+      "head_role": "sedlák",
+      "book_page": 539,
+      "members": [
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": false,
+          "raw_name": "Matouš Urban",
+          "role": "sedlák",
+          "age": 50,
+          "confession": "k",
+          "note": "",
+          "seq": 68,
+          "surname_norm": "Urban"
+        },
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": true,
+          "raw_name": "Kristýna",
+          "role": "žena",
+          "age": 40,
+          "confession": "k",
+          "note": "",
+          "seq": 69,
+          "surname_norm": "Urban"
+        },
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": true,
+          "raw_name": "Jan",
+          "role": "syn",
+          "age": 18,
+          "confession": "k",
+          "note": "",
+          "seq": 70,
+          "surname_norm": "Urban"
+        },
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": true,
+          "raw_name": "Marjána",
+          "role": "dcera",
+          "age": 16,
+          "confession": "k",
+          "note": "",
+          "seq": 71,
+          "surname_norm": "Urban"
+        }
+      ]
+    },
+    {
+      "household_no": 22,
+      "head_raw": "Jiřík Lux",
+      "head_surname": "Lux",
+      "head_role": "sedlák",
+      "book_page": 539,
+      "members": [
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": false,
+          "raw_name": "Jiřík Lux",
+          "role": "sedlák",
+          "age": 30,
+          "confession": "k",
+          "note": "",
+          "seq": 72,
+          "surname_norm": "Lux"
+        },
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": true,
+          "raw_name": "Justýna",
+          "role": "žena",
+          "age": 27,
+          "confession": "k",
+          "note": "",
+          "seq": 73,
+          "surname_norm": "Lux"
+        },
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": true,
+          "raw_name": "Eva N.",
+          "role": "děvka",
+          "age": 15,
+          "confession": "k",
+          "note": "",
+          "seq": 74,
+          "surname_norm": "N"
+        }
+      ]
+    },
+    {
+      "household_no": 23,
+      "head_raw": "Kryštof Eßler",
+      "head_surname": "Exler / Esler",
+      "head_role": "sedlák",
+      "book_page": 539,
+      "members": [
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": false,
+          "raw_name": "Kryštof Eßler",
+          "role": "sedlák",
+          "age": 45,
+          "confession": "k",
+          "note": "",
+          "seq": 75,
+          "surname_norm": "Exler / Esler"
+        },
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": true,
+          "raw_name": "Salomena",
+          "role": "žena",
+          "age": 36,
+          "confession": "k",
+          "note": "",
+          "seq": 76,
+          "surname_norm": "Exler / Esler"
+        },
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": true,
+          "raw_name": "Matěj",
+          "role": "syn",
+          "age": 18,
+          "confession": "k",
+          "note": "",
+          "seq": 77,
+          "surname_norm": "Exler / Esler"
+        },
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": true,
+          "raw_name": "Anna",
+          "role": "dcera",
+          "age": 16,
+          "confession": "k",
+          "note": "",
+          "seq": 78,
+          "surname_norm": "Exler / Esler"
+        },
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": true,
+          "raw_name": "Kryštof",
+          "role": "syn",
+          "age": 14,
+          "confession": "k",
+          "note": "",
+          "seq": 79,
+          "surname_norm": "Exler / Esler"
+        }
+      ]
+    },
+    {
+      "household_no": 24,
+      "head_raw": "Jiřík Eßler",
+      "head_surname": "Exler / Esler",
+      "head_role": "sedlák",
+      "book_page": 539,
+      "members": [
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": false,
+          "raw_name": "Jiřík Eßler",
+          "role": "sedlák",
+          "age": 50,
+          "confession": "k",
+          "note": "",
+          "seq": 80,
+          "surname_norm": "Exler / Esler"
+        },
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": true,
+          "raw_name": "Matouš",
+          "role": "syn",
+          "age": 20,
+          "confession": "k",
+          "note": "",
+          "seq": 81,
+          "surname_norm": "Exler / Esler"
+        },
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": true,
+          "raw_name": "Michal",
+          "role": "syn",
+          "age": 17,
+          "confession": "k",
+          "note": "",
+          "seq": 82,
+          "surname_norm": "Exler / Esler"
+        },
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": true,
+          "raw_name": "Kryštof",
+          "role": "syn",
+          "age": 14,
+          "confession": "k",
+          "note": "",
+          "seq": 83,
+          "surname_norm": "Exler / Esler"
+        },
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": true,
+          "raw_name": "Anna N.",
+          "role": "děvka",
+          "age": 20,
+          "confession": "k",
+          "note": "",
+          "seq": 84,
+          "surname_norm": "N"
+        }
+      ]
+    },
+    {
+      "household_no": 25,
+      "head_raw": "Matouš Eßler",
+      "head_surname": "Exler / Esler",
+      "head_role": "sedlák",
+      "book_page": 539,
+      "members": [
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": false,
+          "raw_name": "Matouš Eßler",
+          "role": "sedlák",
+          "age": 35,
+          "confession": "k",
+          "note": "",
+          "seq": 85,
+          "surname_norm": "Exler / Esler"
+        },
+        {
+          "book_page": 539,
+          "pdf_page": 540,
+          "indented": true,
+          "raw_name": "Anna",
+          "role": "žena",
+          "age": 30,
+          "confession": "k",
+          "note": "",
+          "seq": 86,
+          "surname_norm": "Exler / Esler"
+        },
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": true,
+          "raw_name": "Jiřík N.",
+          "role": "pohonič",
+          "age": 17,
+          "confession": "k",
+          "note": "",
+          "seq": 87,
+          "surname_norm": "N"
+        }
+      ]
+    },
+    {
+      "household_no": 26,
+      "head_raw": "Balczar Hoffman",
+      "head_surname": "Hoffman",
+      "head_role": "sedlák",
+      "book_page": 540,
+      "members": [
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": false,
+          "raw_name": "Balczar Hoffman",
+          "role": "sedlák",
+          "age": 45,
+          "confession": "k",
+          "note": "",
+          "seq": 88,
+          "surname_norm": "Hoffman"
+        },
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": true,
+          "raw_name": "Marjána",
+          "role": "žena",
+          "age": 30,
+          "confession": "k",
+          "note": "",
+          "seq": 89,
+          "surname_norm": "Hoffman"
+        },
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": true,
+          "raw_name": "Michal",
+          "role": "syn",
+          "age": 20,
+          "confession": "k",
+          "note": "",
+          "seq": 90,
+          "surname_norm": "Hoffman"
+        },
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": true,
+          "raw_name": "Fridrich",
+          "role": "syn",
+          "age": 14,
+          "confession": "k",
+          "note": "",
+          "seq": 91,
+          "surname_norm": "Hoffman"
+        }
+      ]
+    },
+    {
+      "household_no": 27,
+      "head_raw": "Michal Wagner",
+      "head_surname": "Wagner",
+      "head_role": "sedlák",
+      "book_page": 540,
+      "members": [
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": false,
+          "raw_name": "Michal Wagner",
+          "role": "sedlák",
+          "age": 46,
+          "confession": "k",
+          "note": "",
+          "seq": 92,
+          "surname_norm": "Wagner"
+        },
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": true,
+          "raw_name": "Barbora",
+          "role": "žena",
+          "age": 40,
+          "confession": "k",
+          "note": "",
+          "seq": 93,
+          "surname_norm": "Wagner"
+        },
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": true,
+          "raw_name": "Markéta",
+          "role": "dcera",
+          "age": 18,
+          "confession": "k",
+          "note": "",
+          "seq": 94,
+          "surname_norm": "Wagner"
+        },
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": true,
+          "raw_name": "Marjána",
+          "role": "dcera",
+          "age": 16,
+          "confession": "k",
+          "note": "",
+          "seq": 95,
+          "surname_norm": "Wagner"
+        },
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": true,
+          "raw_name": "Jiřík",
+          "role": "syn",
+          "age": 14,
+          "confession": "k",
+          "note": "",
+          "seq": 96,
+          "surname_norm": "Wagner"
+        }
+      ]
+    },
+    {
+      "household_no": 28,
+      "head_raw": "Jan Eppel",
+      "head_surname": "Eppel",
+      "head_role": "sedlák",
+      "book_page": 540,
+      "members": [
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": false,
+          "raw_name": "Jan Eppel",
+          "role": "sedlák",
+          "age": 28,
+          "confession": "k",
+          "note": "",
+          "seq": 97,
+          "surname_norm": "Eppel"
+        },
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": true,
+          "raw_name": "Kristýna N.",
+          "role": "sirotek",
+          "age": 25,
+          "confession": "k",
+          "note": "",
+          "seq": 98,
+          "surname_norm": "N"
+        },
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": true,
+          "raw_name": "Eva N.",
+          "role": "sirotek",
+          "age": 14,
+          "confession": "k",
+          "note": "",
+          "seq": 99,
+          "surname_norm": "N"
+        },
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": true,
+          "raw_name": "Kryštof N.",
+          "role": "pachole",
+          "age": 12,
+          "confession": "k",
+          "note": "",
+          "seq": 100,
+          "surname_norm": "N"
+        }
+      ]
+    },
+    {
+      "household_no": 29,
+      "head_raw": "Michal Raiinolt",
+      "head_surname": "Reinelt / Raiinolt",
+      "head_role": "sedlák",
+      "book_page": 540,
+      "members": [
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": false,
+          "raw_name": "Michal Raiinolt",
+          "role": "sedlák",
+          "age": 36,
+          "confession": "k",
+          "note": "",
+          "seq": 101,
+          "surname_norm": "Reinelt / Raiinolt"
+        },
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": true,
+          "raw_name": "Kateřina",
+          "role": "žena",
+          "age": 26,
+          "confession": "k",
+          "note": "",
+          "seq": 102,
+          "surname_norm": "Reinelt / Raiinolt"
+        },
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": true,
+          "raw_name": "Jiřík",
+          "role": "syn",
+          "age": 14,
+          "confession": "k",
+          "note": "",
+          "seq": 103,
+          "surname_norm": "Reinelt / Raiinolt"
+        }
+      ]
+    },
+    {
+      "household_no": 30,
+      "head_raw": "Jiřík Pacha",
+      "head_surname": "Pacha",
+      "head_role": "zahradník",
+      "book_page": 540,
+      "members": [
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": false,
+          "raw_name": "Jiřík Pacha",
+          "role": "zahradník",
+          "age": 20,
+          "confession": "k",
+          "note": "",
+          "seq": 104,
+          "surname_norm": "Pacha"
+        },
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": true,
+          "raw_name": "Marjána",
+          "role": "žena",
+          "age": 19,
+          "confession": "k",
+          "note": "",
+          "seq": 105,
+          "surname_norm": "Pacha"
+        }
+      ]
+    },
+    {
+      "household_no": 31,
+      "head_raw": "Michal Krejčí",
+      "head_surname": "Krejčí / Schneider",
+      "head_role": "mlynář",
+      "book_page": 540,
+      "members": [
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": false,
+          "raw_name": "Michal Krejčí",
+          "role": "mlynář",
+          "age": 40,
+          "confession": "k",
+          "note": "",
+          "seq": 106,
+          "surname_norm": "Krejčí / Schneider"
+        },
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": true,
+          "raw_name": "Eva",
+          "role": "žena",
+          "age": 20,
+          "confession": "k",
+          "note": "",
+          "seq": 107,
+          "surname_norm": "Krejčí / Schneider"
+        },
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": true,
+          "raw_name": "Benyamin",
+          "role": "syn",
+          "age": 12,
+          "confession": "k",
+          "note": "",
+          "seq": 108,
+          "surname_norm": "Krejčí / Schneider"
+        },
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": true,
+          "raw_name": "Šimon N.",
+          "role": "pacholek",
+          "age": 17,
+          "confession": "k",
+          "note": "",
+          "seq": 109,
+          "surname_norm": "N"
+        },
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": true,
+          "raw_name": "Eva N.",
+          "role": "děvka",
+          "age": 20,
+          "confession": "k",
+          "note": "",
+          "seq": 110,
+          "surname_norm": "N"
+        },
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": true,
+          "raw_name": "Anna N.",
+          "role": "děvče",
+          "age": 14,
+          "confession": "k",
+          "note": "",
+          "seq": 111,
+          "surname_norm": "N"
+        }
+      ]
+    },
+    {
+      "household_no": 32,
+      "head_raw": "Jiřík Hanyk",
+      "head_surname": "Hanik / Hanig",
+      "head_role": "mlynář",
+      "book_page": 540,
+      "members": [
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": false,
+          "raw_name": "Jiřík Hanyk",
+          "role": "mlynář",
+          "age": 35,
+          "confession": "k",
+          "note": "",
+          "seq": 112,
+          "surname_norm": "Hanik / Hanig"
+        },
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": true,
+          "raw_name": "Eva",
+          "role": "žena",
+          "age": 37,
+          "confession": "k",
+          "note": "",
+          "seq": 113,
+          "surname_norm": "Hanik / Hanig"
+        }
+      ]
+    },
+    {
+      "household_no": 33,
+      "head_raw": "Eliaß Ryttner",
+      "head_surname": "Rittner",
+      "head_role": "řezník",
+      "book_page": 540,
+      "members": [
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": false,
+          "raw_name": "Eliaß Ryttner",
+          "role": "řezník",
+          "age": 30,
+          "confession": "k",
+          "note": "",
+          "seq": 114,
+          "surname_norm": "Rittner"
+        },
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": true,
+          "raw_name": "Anna",
+          "role": "žena",
+          "age": 25,
+          "confession": "k",
+          "note": "",
+          "seq": 115,
+          "surname_norm": "Rittner"
+        }
+      ]
+    },
+    {
+      "household_no": 34,
+      "head_raw": "Jan Pacha",
+      "head_surname": "Pacha",
+      "head_role": "zahradník",
+      "book_page": 540,
+      "members": [
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": false,
+          "raw_name": "Jan Pacha",
+          "role": "zahradník",
+          "age": 29,
+          "confession": "k",
+          "note": "",
+          "seq": 116,
+          "surname_norm": "Pacha"
+        },
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": true,
+          "raw_name": "Marjána",
+          "role": "žena",
+          "age": 24,
+          "confession": "k",
+          "note": "",
+          "seq": 117,
+          "surname_norm": "Pacha"
+        }
+      ]
+    },
+    {
+      "household_no": 35,
+      "head_raw": "Šimon Langer",
+      "head_surname": "Langer",
+      "head_role": "zahradník",
+      "book_page": 540,
+      "members": [
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": false,
+          "raw_name": "Šimon Langer",
+          "role": "zahradník",
+          "age": 45,
+          "confession": "k",
+          "note": "",
+          "seq": 118,
+          "surname_norm": "Langer"
+        },
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": true,
+          "raw_name": "Markéta",
+          "role": "žena",
+          "age": 30,
+          "confession": "k",
+          "note": "",
+          "seq": 119,
+          "surname_norm": "Langer"
+        },
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": true,
+          "raw_name": "Matouš",
+          "role": "syn",
+          "age": 24,
+          "confession": "k",
+          "note": "",
+          "seq": 120,
+          "surname_norm": "Langer"
+        }
+      ]
+    },
+    {
+      "household_no": 36,
+      "head_raw": "Jan Eßler",
+      "head_surname": "Exler / Esler",
+      "head_role": "zahradník",
+      "book_page": 540,
+      "members": [
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": false,
+          "raw_name": "Jan Eßler",
+          "role": "zahradník",
+          "age": 33,
+          "confession": "k",
+          "note": "",
+          "seq": 121,
+          "surname_norm": "Exler / Esler"
+        },
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": true,
+          "raw_name": "Eva",
+          "role": "žena",
+          "age": 28,
+          "confession": "k",
+          "note": "",
+          "seq": 122,
+          "surname_norm": "Exler / Esler"
+        }
+      ]
+    },
+    {
+      "household_no": 37,
+      "head_raw": "Adam Adler",
+      "head_surname": "Adler",
+      "head_role": "zádušník",
+      "book_page": 540,
+      "members": [
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": false,
+          "raw_name": "Adam Adler",
+          "role": "zádušník",
+          "age": 45,
+          "confession": "k",
+          "note": "",
+          "seq": 123,
+          "surname_norm": "Adler"
+        },
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": true,
+          "raw_name": "Eva",
+          "role": "žena",
+          "age": 36,
+          "confession": "k",
+          "note": "",
+          "seq": 124,
+          "surname_norm": "Adler"
+        },
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": true,
+          "raw_name": "Anna",
+          "role": "dcera",
+          "age": 11,
+          "confession": "k",
+          "note": "",
+          "seq": 125,
+          "surname_norm": "Adler"
+        }
+      ]
+    },
+    {
+      "household_no": 38,
+      "head_raw": "Jiřík Wagner",
+      "head_surname": "Wagner",
+      "head_role": "zádušník",
+      "book_page": 540,
+      "members": [
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": false,
+          "raw_name": "Jiřík Wagner",
+          "role": "zádušník",
+          "age": 36,
+          "confession": "k",
+          "note": "",
+          "seq": 126,
+          "surname_norm": "Wagner"
+        },
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": true,
+          "raw_name": "Barbora",
+          "role": "žena",
+          "age": 30,
+          "confession": "k",
+          "note": "",
+          "seq": 127,
+          "surname_norm": "Wagner"
+        },
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": true,
+          "raw_name": "Zuzana",
+          "role": "dcera",
+          "age": 14,
+          "confession": "k",
+          "note": "",
+          "seq": 128,
+          "surname_norm": "Wagner"
+        }
+      ]
+    },
+    {
+      "household_no": 39,
+      "head_raw": "Jiřík Rorpach",
+      "head_surname": "Rohrbach / Rorbach",
+      "head_role": "podruh",
+      "book_page": 540,
+      "members": [
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": false,
+          "raw_name": "Jiřík Rorpach",
+          "role": "podruh",
+          "age": 75,
+          "confession": "k",
+          "note": "",
+          "seq": 129,
+          "surname_norm": "Rohrbach / Rorbach"
+        },
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": true,
+          "raw_name": "Anna N.",
+          "role": "dcera, vdova",
+          "age": 30,
+          "confession": "k",
+          "note": "",
+          "seq": 130,
+          "surname_norm": "N"
+        }
+      ]
+    },
+    {
+      "household_no": 40,
+      "head_raw": "Jiřík Štaiiner",
+      "head_surname": "Steiner",
+      "head_role": "podruh",
+      "book_page": 540,
+      "members": [
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": false,
+          "raw_name": "Jiřík Štaiiner",
+          "role": "podruh",
+          "age": 35,
+          "confession": "k",
+          "note": "",
+          "seq": 131,
+          "surname_norm": "Steiner"
+        },
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": true,
+          "raw_name": "Anna",
+          "role": "žena",
+          "age": 28,
+          "confession": "k",
+          "note": "",
+          "seq": 132,
+          "surname_norm": "Steiner"
+        },
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": true,
+          "raw_name": "Justýna N.",
+          "role": "děvka",
+          "age": 18,
+          "confession": "k",
+          "note": "",
+          "seq": 133,
+          "surname_norm": "N"
+        }
+      ]
+    },
+    {
+      "household_no": 41,
+      "head_raw": "Martin Taiiber",
+      "head_surname": "Tauber",
+      "head_role": "podruh",
+      "book_page": 540,
+      "members": [
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": false,
+          "raw_name": "Martin Taiiber",
+          "role": "podruh",
+          "age": 45,
+          "confession": "k",
+          "note": "",
+          "seq": 134,
+          "surname_norm": "Tauber"
+        }
+      ]
+    },
+    {
+      "household_no": 42,
+      "head_raw": "Jiřík Adler",
+      "head_surname": "Adler",
+      "head_role": "podruh",
+      "book_page": 540,
+      "members": [
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": false,
+          "raw_name": "Jiřík Adler",
+          "role": "podruh",
+          "age": 24,
+          "confession": "k",
+          "note": "",
+          "seq": 135,
+          "surname_norm": "Adler"
+        },
+        {
+          "book_page": 540,
+          "pdf_page": 541,
+          "indented": true,
+          "raw_name": "Anna",
+          "role": "žena",
+          "age": 20,
+          "confession": "k",
+          "note": "",
+          "seq": 136,
+          "surname_norm": "Adler"
+        }
+      ]
+    },
+    {
+      "household_no": 43,
+      "head_raw": "Jan Waber",
+      "head_surname": "Weber",
+      "head_role": "hajný",
+      "book_page": 541,
+      "members": [
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": false,
+          "raw_name": "Jan Waber",
+          "role": "hajný",
+          "age": 38,
+          "confession": "k",
+          "note": "",
+          "seq": 137,
+          "surname_norm": "Weber"
+        },
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": true,
+          "raw_name": "Anna",
+          "role": "žena",
+          "age": 50,
+          "confession": "k",
+          "note": "",
+          "seq": 138,
+          "surname_norm": "Weber"
+        },
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": true,
+          "raw_name": "Anna",
+          "role": "dcera",
+          "age": 15,
+          "confession": "k",
+          "note": "",
+          "seq": 139,
+          "surname_norm": "Weber"
+        }
+      ]
+    },
+    {
+      "household_no": 44,
+      "head_raw": "Kryštof Haiiera",
+      "head_surname": "Haier / Hauer",
+      "head_role": "vdova [!]",
+      "book_page": 541,
+      "members": [
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": false,
+          "raw_name": "Kryštof Haiiera",
+          "role": "vdova [!]",
+          "age": 30,
+          "confession": "k",
+          "note": "",
+          "seq": 140,
+          "surname_norm": "Haier / Hauer"
+        },
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": true,
+          "raw_name": "Anna",
+          "role": "dcera, sirotek",
+          "age": 16,
+          "confession": "k",
+          "note": "",
+          "seq": 141,
+          "surname_norm": null
+        }
+      ]
+    },
+    {
+      "household_no": 45,
+      "head_raw": "Jiřík Waber",
+      "head_surname": "Weber",
+      "head_role": "podruh",
+      "book_page": 541,
+      "members": [
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": false,
+          "raw_name": "Jiřík Waber",
+          "role": "podruh",
+          "age": 50,
+          "confession": "k",
+          "note": "",
+          "seq": 142,
+          "surname_norm": "Weber"
+        },
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": true,
+          "raw_name": "Anna",
+          "role": "žena",
+          "age": 40,
+          "confession": "k",
+          "note": "",
+          "seq": 143,
+          "surname_norm": "Weber"
+        },
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": true,
+          "raw_name": "Vavřinec",
+          "role": "syn",
+          "age": 20,
+          "confession": "k",
+          "note": "",
+          "seq": 144,
+          "surname_norm": "Weber"
+        }
+      ]
+    },
+    {
+      "household_no": 46,
+      "head_raw": "Martin Waber",
+      "head_surname": "Weber",
+      "head_role": "podruh",
+      "book_page": 541,
+      "members": [
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": false,
+          "raw_name": "Martin Waber",
+          "role": "podruh",
+          "age": 72,
+          "confession": "k",
+          "note": "",
+          "seq": 145,
+          "surname_norm": "Weber"
+        },
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": true,
+          "raw_name": "Anna",
+          "role": "žena",
+          "age": 40,
+          "confession": "k",
+          "note": "",
+          "seq": 146,
+          "surname_norm": "Weber"
+        }
+      ]
+    },
+    {
+      "household_no": 47,
+      "head_raw": "Jan Klapper",
+      "head_surname": "Klapper / Klaper",
+      "head_role": "podruh",
+      "book_page": 541,
+      "members": [
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": false,
+          "raw_name": "Jan Klapper",
+          "role": "podruh",
+          "age": 28,
+          "confession": "k",
+          "note": "",
+          "seq": 147,
+          "surname_norm": "Klapper / Klaper"
+        },
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": true,
+          "raw_name": "Eva",
+          "role": "žena",
+          "age": 20,
+          "confession": "k",
+          "note": "",
+          "seq": 148,
+          "surname_norm": "Klapper / Klaper"
+        }
+      ]
+    },
+    {
+      "household_no": 48,
+      "head_raw": "Jakub Klapper",
+      "head_surname": "Klapper / Klaper",
+      "head_role": "podruh",
+      "book_page": 541,
+      "members": [
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": false,
+          "raw_name": "Jakub Klapper",
+          "role": "podruh",
+          "age": 70,
+          "confession": "k",
+          "note": "",
+          "seq": 149,
+          "surname_norm": "Klapper / Klaper"
+        },
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": true,
+          "raw_name": "Kristýna",
+          "role": "žena",
+          "age": 36,
+          "confession": "k",
+          "note": "",
+          "seq": 150,
+          "surname_norm": "Klapper / Klaper"
+        },
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": true,
+          "raw_name": "Anna N.",
+          "role": "děvka",
+          "age": 20,
+          "confession": "k",
+          "note": "",
+          "seq": 151,
+          "surname_norm": "N"
+        }
+      ]
+    },
+    {
+      "household_no": 49,
+      "head_raw": "Jan Waber mladší",
+      "head_surname": "Weber",
+      "head_role": "podruh",
+      "book_page": 541,
+      "members": [
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": false,
+          "raw_name": "Jan Waber mladší",
+          "role": "podruh",
+          "age": 26,
+          "confession": "k",
+          "note": "",
+          "seq": 152,
+          "surname_norm": "Weber"
+        },
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": true,
+          "raw_name": "Alžběta",
+          "role": "žena",
+          "age": 29,
+          "confession": "k",
+          "note": "",
+          "seq": 153,
+          "surname_norm": "Weber"
+        }
+      ]
+    },
+    {
+      "household_no": 50,
+      "head_raw": "Michal Eßler",
+      "head_surname": "Exler / Esler",
+      "head_role": "podruh",
+      "book_page": 541,
+      "members": [
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": false,
+          "raw_name": "Michal Eßler",
+          "role": "podruh",
+          "age": 36,
+          "confession": "k",
+          "note": "",
+          "seq": 154,
+          "surname_norm": "Exler / Esler"
+        },
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": true,
+          "raw_name": "Voršila",
+          "role": "žena",
+          "age": 28,
+          "confession": "k",
+          "note": "",
+          "seq": 155,
+          "surname_norm": "Exler / Esler"
+        }
+      ]
+    },
+    {
+      "household_no": 51,
+      "head_raw": "Jan Echßner",
+      "head_surname": "Exner / Echsner",
+      "head_role": "podruh",
+      "book_page": 541,
+      "members": [
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": false,
+          "raw_name": "Jan Echßner",
+          "role": "podruh",
+          "age": 30,
+          "confession": "k",
+          "note": "",
+          "seq": 156,
+          "surname_norm": "Exner / Echsner"
+        },
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": true,
+          "raw_name": "Barbora",
+          "role": "sestra, sirotek",
+          "age": 24,
+          "confession": "k",
+          "note": "",
+          "seq": 157,
+          "surname_norm": null
+        }
+      ]
+    },
+    {
+      "household_no": 52,
+      "head_raw": "Mikuláš Ssroller",
+      "head_surname": "Schroller",
+      "head_role": "podruh",
+      "book_page": 541,
+      "members": [
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": false,
+          "raw_name": "Mikuláš Ssroller",
+          "role": "podruh",
+          "age": 44,
+          "confession": "k",
+          "note": "",
+          "seq": 158,
+          "surname_norm": "Schroller"
+        },
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": true,
+          "raw_name": "Salomena",
+          "role": "žena",
+          "age": 40,
+          "confession": "k",
+          "note": "",
+          "seq": 159,
+          "surname_norm": "Schroller"
+        },
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": true,
+          "raw_name": "Fridrich",
+          "role": "syn",
+          "age": 16,
+          "confession": "k",
+          "note": "",
+          "seq": 160,
+          "surname_norm": "Schroller"
+        },
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": true,
+          "raw_name": "Adam",
+          "role": "syn",
+          "age": 14,
+          "confession": "k",
+          "note": "",
+          "seq": 161,
+          "surname_norm": "Schroller"
+        }
+      ]
+    },
+    {
+      "household_no": 53,
+      "head_raw": "Kryštof Šin",
+      "head_surname": "Schön",
+      "head_role": "podruh",
+      "book_page": 541,
+      "members": [
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": false,
+          "raw_name": "Kryštof Šin",
+          "role": "podruh",
+          "age": 40,
+          "confession": "k",
+          "note": "",
+          "seq": 162,
+          "surname_norm": "Schön"
+        },
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": true,
+          "raw_name": "Marjána",
+          "role": "žena",
+          "age": 36,
+          "confession": "k",
+          "note": "",
+          "seq": 163,
+          "surname_norm": "Schön"
+        },
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": true,
+          "raw_name": "Tomáš",
+          "role": "syn",
+          "age": 18,
+          "confession": "k",
+          "note": "",
+          "seq": 164,
+          "surname_norm": "Schön"
+        },
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": true,
+          "raw_name": "Dorota",
+          "role": "dcera",
+          "age": 12,
+          "confession": "k",
+          "note": "",
+          "seq": 165,
+          "surname_norm": "Schön"
+        }
+      ]
+    },
+    {
+      "household_no": 54,
+      "head_raw": "Jan Lux",
+      "head_surname": "Lux",
+      "head_role": "hrobař",
+      "book_page": 541,
+      "members": [
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": false,
+          "raw_name": "Jan Lux",
+          "role": "hrobař",
+          "age": 28,
+          "confession": "k",
+          "note": "",
+          "seq": 166,
+          "surname_norm": "Lux"
+        },
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": true,
+          "raw_name": "Marjána",
+          "role": "žena",
+          "age": 20,
+          "confession": "k",
+          "note": "",
+          "seq": 167,
+          "surname_norm": "Lux"
+        }
+      ]
+    },
+    {
+      "household_no": 55,
+      "head_raw": "Jan Wolff",
+      "head_surname": "Wolf / Wolff",
+      "head_role": "rektor",
+      "book_page": 541,
+      "members": [
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": false,
+          "raw_name": "Jan Wolff",
+          "role": "rektor",
+          "age": 24,
+          "confession": "k",
+          "note": "",
+          "seq": 168,
+          "surname_norm": "Wolf / Wolff"
+        },
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": true,
+          "raw_name": "Barbora",
+          "role": "žena",
+          "age": 20,
+          "confession": "k",
+          "note": "",
+          "seq": 169,
+          "surname_norm": "Wolf / Wolff"
+        }
+      ]
+    },
+    {
+      "household_no": 56,
+      "head_raw": "Vavřinec Langer",
+      "head_surname": "Langer",
+      "head_role": "podruh",
+      "book_page": 541,
+      "members": [
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": false,
+          "raw_name": "Vavřinec Langer",
+          "role": "podruh",
+          "age": 24,
+          "confession": "k",
+          "note": "",
+          "seq": 170,
+          "surname_norm": "Langer"
+        },
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": true,
+          "raw_name": "Anna",
+          "role": "žena",
+          "age": 20,
+          "confession": "k",
+          "note": "",
+          "seq": 171,
+          "surname_norm": "Langer"
+        }
+      ]
+    },
+    {
+      "household_no": 57,
+      "head_raw": "Fridrich Blimel",
+      "head_surname": "Blümel",
+      "head_role": "podruh",
+      "book_page": 541,
+      "members": [
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": false,
+          "raw_name": "Fridrich Blimel",
+          "role": "podruh",
+          "age": 40,
+          "confession": "k",
+          "note": "",
+          "seq": 172,
+          "surname_norm": "Blümel"
+        },
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": true,
+          "raw_name": "Eva",
+          "role": "žena",
+          "age": 26,
+          "confession": "k",
+          "note": "",
+          "seq": 173,
+          "surname_norm": "Blümel"
+        }
+      ]
+    },
+    {
+      "household_no": 58,
+      "head_raw": "Kryštof Šolc mladší",
+      "head_surname": "Šolc / Scholz",
+      "head_role": "podruh",
+      "book_page": 541,
+      "members": [
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": false,
+          "raw_name": "Kryštof Šolc mladší",
+          "role": "podruh",
+          "age": 24,
+          "confession": "k",
+          "note": "",
+          "seq": 174,
+          "surname_norm": "Šolc / Scholz"
+        },
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": true,
+          "raw_name": "Anna",
+          "role": "žena",
+          "age": 20,
+          "confession": "k",
+          "note": "",
+          "seq": 175,
+          "surname_norm": "Šolc / Scholz"
+        }
+      ]
+    },
+    {
+      "household_no": 59,
+      "head_raw": "Šimon Heřman",
+      "head_surname": "Herrmann",
+      "head_role": "podruh",
+      "book_page": 541,
+      "members": [
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": false,
+          "raw_name": "Šimon Heřman",
+          "role": "podruh",
+          "age": 40,
+          "confession": "k",
+          "note": "",
+          "seq": 176,
+          "surname_norm": "Herrmann"
+        },
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": true,
+          "raw_name": "Marjána",
+          "role": "žena",
+          "age": 30,
+          "confession": "k",
+          "note": "",
+          "seq": 177,
+          "surname_norm": "Herrmann"
+        }
+      ]
+    },
+    {
+      "household_no": 60,
+      "head_raw": "Michal Rapuda",
+      "head_surname": "Rapuda",
+      "head_role": "podruh",
+      "book_page": 541,
+      "members": [
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": false,
+          "raw_name": "Michal Rapuda",
+          "role": "podruh",
+          "age": 50,
+          "confession": "k",
+          "note": "",
+          "seq": 178,
+          "surname_norm": "Rapuda"
+        },
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": true,
+          "raw_name": "Anna",
+          "role": "žena",
+          "age": 45,
+          "confession": "k",
+          "note": "",
+          "seq": 179,
+          "surname_norm": "Rapuda"
+        },
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": true,
+          "raw_name": "Martin",
+          "role": "syn",
+          "age": 24,
+          "confession": "k",
+          "note": "",
+          "seq": 180,
+          "surname_norm": "Rapuda"
+        },
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": true,
+          "raw_name": "Michal",
+          "role": "syn",
+          "age": 21,
+          "confession": "k",
+          "note": "",
+          "seq": 181,
+          "surname_norm": "Rapuda"
+        },
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": true,
+          "raw_name": "Andreß",
+          "role": "syn",
+          "age": 17,
+          "confession": "k",
+          "note": "",
+          "seq": 182,
+          "surname_norm": "Rapuda"
+        }
+      ]
+    },
+    {
+      "household_no": 61,
+      "head_raw": "Pavel Vaxman",
+      "head_surname": "Wachsmann",
+      "head_role": "podruh",
+      "book_page": 541,
+      "members": [
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": false,
+          "raw_name": "Pavel Vaxman",
+          "role": "podruh",
+          "age": 34,
+          "confession": "k",
+          "note": "",
+          "seq": 183,
+          "surname_norm": "Wachsmann"
+        },
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": true,
+          "raw_name": "Eva",
+          "role": "žena",
+          "age": 26,
+          "confession": "k",
+          "note": "",
+          "seq": 184,
+          "surname_norm": "Wachsmann"
+        }
+      ]
+    },
+    {
+      "household_no": 62,
+      "head_raw": "Michal Haßler",
+      "head_surname": "Hassler",
+      "head_role": "podruh",
+      "book_page": 541,
+      "members": [
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": false,
+          "raw_name": "Michal Haßler",
+          "role": "podruh",
+          "age": 30,
+          "confession": "k",
+          "note": "",
+          "seq": 185,
+          "surname_norm": "Hassler"
+        },
+        {
+          "book_page": 541,
+          "pdf_page": 542,
+          "indented": true,
+          "raw_name": "Kristýna",
+          "role": "žena",
+          "age": 24,
+          "confession": "k",
+          "note": "",
+          "seq": 186,
+          "surname_norm": "Hassler"
+        },
+        {
+          "book_page": 542,
+          "pdf_page": 543,
+          "indented": true,
+          "raw_name": "Eva Moravka",
+          "role": "osoba bez uvedeného poměru (v domácnosti M. Haßlera)",
+          "age": 40,
+          "confession": "k",
+          "note": "",
+          "seq": 187,
+          "surname_norm": "Morávek"
+        }
+      ]
+    },
+    {
+      "household_no": 63,
+      "head_raw": "Martin Hanyk",
+      "head_surname": "Hanik / Hanig",
+      "head_role": "podruh",
+      "book_page": 542,
+      "members": [
+        {
+          "book_page": 542,
+          "pdf_page": 543,
+          "indented": false,
+          "raw_name": "Martin Hanyk",
+          "role": "podruh",
+          "age": 45,
+          "confession": "k",
+          "note": "",
+          "seq": 188,
+          "surname_norm": "Hanik / Hanig"
+        }
+      ]
+    },
+    {
+      "household_no": 64,
+      "head_raw": "Prokop Fogt",
+      "head_surname": "Vogt",
+      "head_role": "podruh",
+      "book_page": 542,
+      "members": [
+        {
+          "book_page": 542,
+          "pdf_page": 543,
+          "indented": false,
+          "raw_name": "Prokop Fogt",
+          "role": "podruh",
+          "age": 45,
+          "confession": "k",
+          "note": "",
+          "seq": 189,
+          "surname_norm": "Vogt"
+        }
+      ]
+    },
+    {
+      "household_no": 65,
+      "head_raw": "Marjána Jirchářka",
+      "head_surname": "Jirchář",
+      "head_role": "vdova",
+      "book_page": 542,
+      "members": [
+        {
+          "book_page": 542,
+          "pdf_page": 543,
+          "indented": false,
+          "raw_name": "Marjána Jirchářka",
+          "role": "vdova",
+          "age": 50,
+          "confession": "k",
+          "note": "",
+          "seq": 190,
+          "surname_norm": "Jirchář"
+        }
+      ]
+    },
+    {
+      "household_no": 66,
+      "head_raw": "Dorota Provaznice",
+      "head_surname": "Provazník",
+      "head_role": "vdova",
+      "book_page": 542,
+      "members": [
+        {
+          "book_page": 542,
+          "pdf_page": 543,
+          "indented": false,
+          "raw_name": "Dorota Provaznice",
+          "role": "vdova",
+          "age": 63,
+          "confession": "k",
+          "note": "",
+          "seq": 191,
+          "surname_norm": "Provazník"
+        }
+      ]
+    },
+    {
+      "household_no": 67,
+      "head_raw": "Anna Adlerová",
+      "head_surname": "Adler",
+      "head_role": "vdova",
+      "book_page": 542,
+      "members": [
+        {
+          "book_page": 542,
+          "pdf_page": 543,
+          "indented": false,
+          "raw_name": "Anna Adlerová",
+          "role": "vdova",
+          "age": 65,
+          "confession": "k",
+          "note": "",
+          "seq": 192,
+          "surname_norm": "Adler"
+        }
+      ]
+    },
+    {
+      "household_no": 68,
+      "head_raw": "Markéta Paiikerová",
+      "head_surname": "Peiker",
+      "head_role": "vdova",
+      "book_page": 542,
+      "members": [
+        {
+          "book_page": 542,
+          "pdf_page": 543,
+          "indented": false,
+          "raw_name": "Markéta Paiikerová",
+          "role": "vdova",
+          "age": 40,
+          "confession": "k",
+          "note": "",
+          "seq": 193,
+          "surname_norm": "Peiker"
+        }
+      ]
+    },
+    {
+      "household_no": 69,
+      "head_raw": "Eva Šindlerová",
+      "head_surname": "Schindler",
+      "head_role": "vdova",
+      "book_page": 542,
+      "members": [
+        {
+          "book_page": 542,
+          "pdf_page": 543,
+          "indented": false,
+          "raw_name": "Eva Šindlerová",
+          "role": "vdova",
+          "age": 30,
+          "confession": "k",
+          "note": "",
+          "seq": 194,
+          "surname_norm": "Schindler"
+        }
+      ]
+    },
+    {
+      "household_no": 70,
+      "head_raw": "Kristýna Mlynářka",
+      "head_surname": "Mlynář / Müller",
+      "head_role": "vdova",
+      "book_page": 542,
+      "members": [
+        {
+          "book_page": 542,
+          "pdf_page": 543,
+          "indented": false,
+          "raw_name": "Kristýna Mlynářka",
+          "role": "vdova",
+          "age": 70,
+          "confession": "k",
+          "note": "",
+          "seq": 195,
+          "surname_norm": "Mlynář / Müller"
+        }
+      ]
+    },
+    {
+      "household_no": 71,
+      "head_raw": "Barbora Hoffmanka",
+      "head_surname": "Hoffman",
+      "head_role": "vdova",
+      "book_page": 542,
+      "members": [
+        {
+          "book_page": 542,
+          "pdf_page": 543,
+          "indented": false,
+          "raw_name": "Barbora Hoffmanka",
+          "role": "vdova",
+          "age": 40,
+          "confession": "k",
+          "note": "",
+          "seq": 196,
+          "surname_norm": "Hoffman"
+        }
+      ]
+    },
+    {
+      "household_no": 72,
+      "head_raw": "Marjána Luxová",
+      "head_surname": "Lux",
+      "head_role": "vdova",
+      "book_page": 542,
+      "members": [
+        {
+          "book_page": 542,
+          "pdf_page": 543,
+          "indented": false,
+          "raw_name": "Marjána Luxová",
+          "role": "vdova",
+          "age": 60,
+          "confession": "k",
+          "note": "",
+          "seq": 197,
+          "surname_norm": "Lux"
+        }
+      ]
+    },
+    {
+      "household_no": 73,
+      "head_raw": "Voršila Kolářka",
+      "head_surname": "Kolář / Koler",
+      "head_role": "vdova",
+      "book_page": 542,
+      "members": [
+        {
+          "book_page": 542,
+          "pdf_page": 543,
+          "indented": false,
+          "raw_name": "Voršila Kolářka",
+          "role": "vdova",
+          "age": 73,
+          "confession": "k",
+          "note": "",
+          "seq": 198,
+          "surname_norm": "Kolář / Koler"
+        }
+      ]
+    },
+    {
+      "household_no": 74,
+      "head_raw": "Voršila Waberová",
+      "head_surname": "Weber",
+      "head_role": "vdova",
+      "book_page": 542,
+      "members": [
+        {
+          "book_page": 542,
+          "pdf_page": 543,
+          "indented": false,
+          "raw_name": "Voršila Waberová",
+          "role": "vdova",
+          "age": 45,
+          "confession": "k",
+          "note": "",
+          "seq": 199,
+          "surname_norm": "Weber"
+        }
+      ]
+    },
+    {
+      "household_no": 75,
+      "head_raw": "Marjána Keblová",
+      "head_surname": "Kebl",
+      "head_role": "vdova",
+      "book_page": 542,
+      "members": [
+        {
+          "book_page": 542,
+          "pdf_page": 543,
+          "indented": false,
+          "raw_name": "Marjána Keblová",
+          "role": "vdova",
+          "age": 26,
+          "confession": "k",
+          "note": "",
+          "seq": 200,
+          "surname_norm": "Kebl"
+        }
+      ]
+    },
+    {
+      "household_no": 76,
+      "head_raw": "Alina [Adlerová]",
+      "head_surname": "Adler",
+      "head_role": "vdova",
+      "book_page": 542,
+      "members": [
+        {
+          "book_page": 542,
+          "pdf_page": 543,
+          "indented": false,
+          "raw_name": "Alina [Adlerová]",
+          "role": "vdova",
+          "age": 70,
+          "confession": "k",
+          "note": "n[ebožtíka] Valentina Adlera",
+          "seq": 201,
+          "surname_norm": "Adler"
+        }
+      ]
+    },
+    {
+      "household_no": 77,
+      "head_raw": "Dorota [Šindlerová]",
+      "head_surname": "Schindler",
+      "head_role": "vdova",
+      "book_page": 542,
+      "members": [
+        {
+          "book_page": 542,
+          "pdf_page": 543,
+          "indented": false,
+          "raw_name": "Dorota [Šindlerová]",
+          "role": "vdova",
+          "age": 40,
+          "confession": "k",
+          "note": "n[ebožtíka] Adama Šindlera",
+          "seq": 202,
+          "surname_norm": "Schindler"
+        }
+      ]
+    },
+    {
+      "household_no": 78,
+      "head_raw": "Kristýna Štainerová",
+      "head_surname": "Steiner",
+      "head_role": "vdova",
+      "book_page": 542,
+      "members": [
+        {
+          "book_page": 542,
+          "pdf_page": 543,
+          "indented": false,
+          "raw_name": "Kristýna Štainerová",
+          "role": "vdova",
+          "age": 60,
+          "confession": "k",
+          "note": "",
+          "seq": 203,
+          "surname_norm": "Steiner"
+        }
+      ]
+    },
+    {
+      "household_no": 79,
+      "head_raw": "Voršila Folknerová",
+      "head_surname": "Volkner / Fölkner",
+      "head_role": "vdova",
+      "book_page": 542,
+      "members": [
+        {
+          "book_page": 542,
+          "pdf_page": 543,
+          "indented": false,
+          "raw_name": "Voršila Folknerová",
+          "role": "vdova",
+          "age": 61,
+          "confession": "k",
+          "note": "",
+          "seq": 204,
+          "surname_norm": "Volkner / Fölkner"
+        }
+      ]
+    },
+    {
+      "household_no": 80,
+      "head_raw": "Anna Blimlová",
+      "head_surname": "Blümel",
+      "head_role": "vdova",
+      "book_page": 542,
+      "members": [
+        {
+          "book_page": 542,
+          "pdf_page": 543,
+          "indented": false,
+          "raw_name": "Anna Blimlová",
+          "role": "vdova",
+          "age": 40,
+          "confession": "k",
+          "note": "",
+          "seq": 205,
+          "surname_norm": "Blümel"
+        }
+      ]
+    },
+    {
+      "household_no": 81,
+      "head_raw": "Alina [Víchová]",
+      "head_surname": "Vícha",
+      "head_role": "vdova",
+      "book_page": 542,
+      "members": [
+        {
+          "book_page": 542,
+          "pdf_page": 543,
+          "indented": false,
+          "raw_name": "Alina [Víchová]",
+          "role": "vdova",
+          "age": 40,
+          "confession": "k",
+          "note": "n[ebožtíka] Tomáše Vícha",
+          "seq": 206,
+          "surname_norm": "Vícha"
+        }
+      ]
+    },
+    {
+      "household_no": 82,
+      "head_raw": "Markéta Foktová",
+      "head_surname": "Vogt",
+      "head_role": "vdova",
+      "book_page": 542,
+      "members": [
+        {
+          "book_page": 542,
+          "pdf_page": 543,
+          "indented": false,
+          "raw_name": "Markéta Foktová",
+          "role": "vdova",
+          "age": 50,
+          "confession": "k",
+          "note": "",
+          "seq": 207,
+          "surname_norm": "Vogt"
+        }
+      ]
+    },
+    {
+      "household_no": 83,
+      "head_raw": "Eva Exerová",
+      "head_surname": "Exner / Echsner",
+      "head_role": "vdova",
+      "book_page": 542,
+      "members": [
+        {
+          "book_page": 542,
+          "pdf_page": 543,
+          "indented": false,
+          "raw_name": "Eva Exerová",
+          "role": "vdova",
+          "age": 71,
+          "confession": "k",
+          "note": "",
+          "seq": 208,
+          "surname_norm": "Exner / Echsner"
+        }
+      ]
+    },
+    {
+      "household_no": 84,
+      "head_raw": "Markéta [Adlerová]",
+      "head_surname": "Adler",
+      "head_role": "vdova",
+      "book_page": 542,
+      "members": [
+        {
+          "book_page": 542,
+          "pdf_page": 543,
+          "indented": false,
+          "raw_name": "Markéta [Adlerová]",
+          "role": "vdova",
+          "age": 40,
+          "confession": "k",
+          "note": "n[ebožtíka] Vávry Adlera",
+          "seq": 209,
+          "surname_norm": "Adler"
+        }
+      ]
+    },
+    {
+      "household_no": 85,
+      "head_raw": "Barbora Vaxmanová",
+      "head_surname": "Wachsmann",
+      "head_role": "vdova",
+      "book_page": 542,
+      "members": [
+        {
+          "book_page": 542,
+          "pdf_page": 543,
+          "indented": false,
+          "raw_name": "Barbora Vaxmanová",
+          "role": "vdova",
+          "age": 42,
+          "confession": "k",
+          "note": "",
+          "seq": 210,
+          "surname_norm": "Wachsmann"
+        }
+      ]
+    },
+    {
+      "household_no": 86,
+      "head_raw": "Anna [Hajná]",
+      "head_surname": "Hajný",
+      "head_role": "vdova",
+      "book_page": 542,
+      "members": [
+        {
+          "book_page": 542,
+          "pdf_page": 543,
+          "indented": false,
+          "raw_name": "Anna [Hajná]",
+          "role": "vdova",
+          "age": 45,
+          "confession": "k",
+          "note": "n[ebožtíka] Adama Hajného",
+          "seq": 211,
+          "surname_norm": "Hajný"
+        },
+        {
+          "book_page": 542,
+          "pdf_page": 543,
+          "indented": true,
+          "raw_name": "Marjána",
+          "role": "dcera její, sirotek",
+          "age": 24,
+          "confession": "k",
+          "note": "",
+          "seq": 212,
+          "surname_norm": "Hajný"
+        }
+      ]
+    }
+  ]
+}

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Obyvatelé, Rejstřík 467 osob (1921) &amp; Rodové profily | České Petrovice</title>
+  <title>Obyvatelé, Sčítací rejstřík (1869–1921) &amp; Matriky (1591–1942) | České Petrovice</title>
   <link rel="icon" type="image/svg+xml" href="assets/icons/ceske_petrovice_erb.svg">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/icons/favicon-64.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
@@ -57,13 +57,13 @@
     <section class="flex flex-wrap items-center justify-between gap-3">
       <div>
         <h2 class="text-2xl sm:text-3xl font-black font-heading text-slate-900">👥 Rejstřík obyvatel &amp; Rodové profily</h2>
-        <p class="text-xs sm:text-sm text-slate-600">Kompletní jmenný přepis sčítání lidu z 15. února 1921 (všech 467 přítomných osob) doplněný o výběrový vzorek z roku 1869 a životopisné studie.</p>
+        <p class="text-xs sm:text-sm text-slate-600">Jmenný přepis sčítacích operátů 1869–1921 (1869, 1880, 1890, 1900 a 1921), propojené rodové identity napříč 18 matrikami (1591–1942) a životopisné profily.</p>
       </div>
       <div class="flex flex-wrap gap-1.5 text-xs">
-        <button data-inhab-tab-btn="registry" onclick="switchInhabitantsTab('registry')" class="px-3.5 py-2 rounded-xl bg-amber-800 text-white font-bold border border-amber-300 cursor-pointer">📋 Sčítací rejstřík (529)</button>
+        <button data-inhab-tab-btn="registry" onclick="switchInhabitantsTab('registry')" class="px-3.5 py-2 rounded-xl bg-amber-800 text-white font-bold border border-amber-300 cursor-pointer">📋 Sčítací rejstřík <span id="registry-total-badge"></span></button>
         <button data-inhab-tab-btn="linked" onclick="switchInhabitantsTab('linked')" class="px-3.5 py-2 rounded-xl bg-white text-amber-950 font-bold border border-amber-300 cursor-pointer">🧬 Propojené identity</button>
         <button data-inhab-tab-btn="profiles" onclick="switchInhabitantsTab('profiles')" class="px-3.5 py-2 rounded-xl bg-white text-amber-950 font-bold border border-amber-300 cursor-pointer">⭐ Biografické &amp; rodové profily</button>
-        <button data-inhab-tab-btn="parish" onclick="switchInhabitantsTab('parish')" class="px-3.5 py-2 rounded-xl bg-white text-amber-950 font-bold border border-amber-300 cursor-pointer">📜 Matriky 1591–1784</button>
+        <button data-inhab-tab-btn="parish" onclick="switchInhabitantsTab('parish')" class="px-3.5 py-2 rounded-xl bg-white text-amber-950 font-bold border border-amber-300 cursor-pointer">📜 Matriky 1591–1942 <span id="parish-total-badge"></span></button>
       </div>
     </section>
 
@@ -72,15 +72,13 @@
       <div class="parchment-card p-4 rounded-2xl border border-amber-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-xs">
         <input type="text" oninput="currentRegSearch = this.value; currentRegistryPage = 1; renderRegistryTable();" placeholder="Hledat jméno, povolání, rodiště..." class="lg:col-span-2 px-3 py-2 rounded-xl border border-amber-300 bg-white">
         <input id="reg-house-filter" type="text" oninput="currentRegHouse = this.value; currentRegistryPage = 1; renderRegistryTable();" placeholder="Čp. (např. 1, 7, 160)" class="px-3 py-2 rounded-xl border border-amber-300 bg-white">
-        <select onchange="currentRegYear = this.value; currentRegistryPage = 1; renderRegistryTable();" class="px-3 py-2 rounded-xl border border-amber-300 bg-white font-bold">
-          <option value="all">Všechny ročníky (1869 + 1921)</option>
-          <option value="1921">Pouze 1921 (467 osob)</option>
-          <option value="1869">Pouze 1869 vzorek (62 záp.)</option>
+        <select id="reg-year-select" onchange="currentRegYear = this.value; currentRegistryPage = 1; renderRegistryTable();" class="px-3 py-2 rounded-xl border border-amber-300 bg-white font-bold">
+          <option value="all">Všechny ročníky (1869–1921)</option>
         </select>
         <select onchange="currentRegNat = this.value; currentRegistryPage = 1; renderRegistryTable();" class="px-3 py-2 rounded-xl border border-amber-300 bg-white font-bold">
           <option value="all">Všechny národnosti</option>
-          <option value="de">Německá (392)</option>
-          <option value="cs">Česká (70)</option>
+          <option value="de">Německá</option>
+          <option value="cs">Česká</option>
         </select>
       </div>
 
@@ -109,7 +107,7 @@
     <!-- Panel 2: Sjednocené osoby -->
     <section data-inhab-panel="linked" class="hidden space-y-4">
       <div id="linked-people-summary" class="p-4 bg-amber-50 rounded-2xl border border-amber-200 text-xs flex flex-wrap items-center justify-between gap-2">
-        <span><strong>Propojení napříč lety 1591–1921:</strong> Načítám přehled sjednocených identit…</span>
+        <span><strong>Propojení napříč lety 1591–1942:</strong> Načítám přehled sjednocených identit…</span>
       </div>
       <div class="parchment-card p-3.5 rounded-2xl border border-amber-200 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs items-center">
         <input id="linked-search-input" type="text" oninput="currentLinkedSearch = this.value; currentLinkedLimit = 60; renderLinkedPeopleSection();" placeholder="Hledat jméno, manželský pár, dítě, čp. nebo signaturu..." class="sm:col-span-2 px-3 py-2 rounded-xl border border-amber-300 bg-white">
@@ -129,11 +127,11 @@
       <div id="people-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
-    <!-- Panel 4: Předfarní matriky 1591–1784 -->
+    <!-- Panel 4: Matriky 1591–1942 -->
     <section data-inhab-panel="parish" class="hidden space-y-4">
       <div class="p-4 bg-amber-50/90 rounded-2xl border border-amber-200 text-xs space-y-1.5">
-        <div class="font-extrabold text-amber-950">📜 Nejstarší předfarní matriky Českých Petrovic (Bartošovice 2-8336 • Lukavice 83-1, 83-2 • Nekoř 109-1, 109-2)</div>
-        <p class="text-slate-700 leading-relaxed">Přímá vizuální čtení <code>[doc]</code> nejstarších dochovaných záznamů z období před zřízením samostatné lokálie (5/1784). Přísně odlišeno od okolních vsí (Batzdorf, Freiwalde, Marienthal, Orlička, Lukavice, Nekoř, Německé Petrovice); sporná hlavička r. 1591 (<em>„Pitzßdorff“</em>) je vyznačena odděleně jako <code>[sporné]</code>.</p>
+        <div class="font-extrabold text-amber-950">📜 Matriky Českých Petrovic a přifařených farností (1591–1942 • 18 svazků)</div>
+        <p class="text-slate-700 leading-relaxed">Kompletní archivní rejstřík z předfarních matrik (Bartošovice 2-8336, Lukavice 83-1/2/3, Nekoř 109-1/2/8/13/14/15) i samostatné farnosti České Petrovice (23-2 až 23-8990). Vizuálně ověřená čtení nesou štítek <code>[doc]</code>, sporné zápisy <code>sporné [doc]</code> a neověřené strojové přepisy výhradně <code>[ocr-draft / TužkaOCR]</code>.</p>
       </div>
 
       <div id="parish-volumes-summary" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
@@ -141,12 +139,7 @@
       <div class="parchment-card p-4 rounded-2xl border border-amber-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-xs items-center">
         <input id="parish-search-input" type="text" oninput="currentParishSearch = this.value; currentParishPage = 1; renderParishRegistersTable();" placeholder="Hledat jméno, příjmení, kmotry, přepis..." class="lg:col-span-2 px-3 py-2 rounded-xl border border-amber-300 bg-white">
         <select id="parish-vol-select" onchange="currentParishVol = this.value; currentParishPage = 1; renderParishRegistersTable();" class="px-3 py-2 rounded-xl border border-amber-300 bg-white font-bold">
-          <option value="all">Všechny svazky (1591–1784)</option>
-          <option value="2-8336">Bartošovice 2-8336 (1591–1624)</option>
-          <option value="83-1">Lukavice 83-1 (1646–1671)</option>
-          <option value="83-2">Lukavice 83-2 (1672–1702)</option>
-          <option value="109-1">Nekoř 109-1 (1705–1753)</option>
-          <option value="109-2">Nekoř 109-2 (1753–1784)</option>
+          <option value="all">Všechny svazky (1591–1942)</option>
         </select>
         <select onchange="currentParishType = this.value; currentParishPage = 1; renderParishRegistersTable();" class="px-3 py-2 rounded-xl border border-amber-300 bg-white font-bold">
           <option value="all">Všechny typy (N / O / Z)</option>
@@ -156,7 +149,7 @@
         </select>
         <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-amber-200 bg-amber-50/70 cursor-pointer font-semibold text-amber-950">
           <input type="checkbox" checked onchange="showDisputedParish = this.checked; currentParishPage = 1; renderParishRegistersTable();" class="accent-amber-800">
-          <span>Zahrnout sporné 1591 (Pitzßdorff)</span>
+          <span>Zahrnout sporné zápisy</span>
         </label>
       </div>
 
@@ -170,7 +163,7 @@
                 <th class="p-3 border-b border-amber-200">Datum &amp; Typ</th>
                 <th class="p-3 border-b border-amber-200">Osoba / Rod</th>
                 <th class="p-3 border-b border-amber-200">Rodiče / Partneři</th>
-                <th class="p-3 border-b border-amber-200">Značka obce &amp; Přepis [doc]</th>
+                <th class="p-3 border-b border-amber-200">Značka obce &amp; Přepis</th>
                 <th class="p-3 border-b border-amber-200">Matrika &amp; Sken</th>
               </tr>
             </thead>
@@ -243,6 +236,7 @@
   <script src="data/people.js"></script>
   <script src="data/houses.js"></script>
   <script src="data/parish_registers.js"></script>
+  <script src="data/parish_registers_nove.js"></script>
   <script src="data/i18n.js"></script>
   <script src="app.js"></script>
 </body>

@@ -11,6 +11,26 @@ const newsCategories = [
 
 const newsData = [
   {
+    id: "news_2026_12_17_tuzkaocr_complete",
+    date: "2026-12-17",
+    category: "analysis",
+    badge: "Kompletní integrace (1589–1946)",
+    badgeEn: "Full Corpus Integration (1589–1946)",
+    badgeDe: "Vollintegration (1589–1946)",
+    title: "Dokončeno vizuální ověření a webová integrace všech 4 archivních skupin: 8 979 matričních záznamů [doc] (13 sv.), plná sčítání 1869–1900 (3 768 osob), 632 kronikářských událostí a 577 gruntovních převodů ze Zámrsku",
+    titleEn: "Completed Visual Verification & Portal Integration Across All 4 Archival Groups: 8,979 [doc] Register Entries (13 Vols.), Full 1869–1900 Censuses (3,768 Persons), 632 Chronicle Events & 577 Zámrsk Land Transfers",
+    titleDe: "Visuelle Prüfung & Portal-Integration aller 4 Archivgruppen abgeschlossen: 8.979 [doc]-Matrikeinträge (13 Bde.), volle Zählungen 1869–1900 (3.768 Pers.), 632 Chronikereignisse & 577 Grundbuch-Einträge",
+    summary: "Bylo uzavřeno paralelní vytěžení a integrace všech 4 archivních skupin: (1) všech 13 nově zpracovaných matrik Lukavice 83-3, Nekoř 109-8/13/14/15 a České Petrovice 23-2 až 23-8990 se 100% vizuální kontrolou svazků 23-2..23-8990 (8 979 veřejných zápisů: 8 929 [doc], 50 sporných, 0 [ocr-draft] — celkem 11 638 zápisů napříč 18 knihami); (2) 100% [doc] přepis všech 1 645 snímků sčítání 1869, 1880, 1890 a 1900 (3 768 záznamů propojených s domy na mapě a deterministickými ID v rejstříku), díky čemuž Laboratoř propojování osob (build_clusters.js) spojuje 16 053 [doc] záznamů (11 824 matričních + 4 229 sčítacích) do 10 925 identit (2 034 vícezáznamových, 1 508 meziknižních mostů, 3 163 uzlů / 6 310 hran grafu); (3) revize Německé obecní kroniky (23 kapitol, 595 [doc] událostí na 162 čp.) a historické části Farní kroniky do r. 1945 (37 kapitol, 37 událostí); (4) pozemkové knihy Zámrsk 1589–1881 (577 převodů, z toho 350 [doc] vč. opravy Adam Luks 1618, záložky Mühle No. 152, konkurzu 1731 a obnovy knih 1738). Veškeré záznamy mimo zákonné ochranné lhůty (189 marginálií N > 1925 z 23-6333 a poválečná farní kronika 1946–2008) jsou přísně odděleny mimo veřejný web v neverejne/.",
+    summaryEn: "Completed parallel visual verification and portal integration of all 4 archival groups: (1) all 13 newly processed parish registers (Lukavice 83-3, Nekoř 109-8/13/14/15, České Petrovice 23-2 through 23-8990 with 100% visual verification across 23-2..23-8990: 8,979 public entries—8,929 [doc], 50 disputed, 0 [ocr-draft]—bringing the full 18-volume corpus to 11,638 entries); (2) 100% [doc] transcription of all 1,645 scans of the 1869, 1880, 1890, and 1900 censuses (3,768 records with deterministic registry IDs), feeding 16,053 [doc] records (11,824 parish + 4,229 census) into 10,925 identity clusters (2,034 multi-record, 1,508 cross-volume bridges, 3,163 graph nodes / 6,310 edges); (3) revised Municipal German Chronicle (23 chapters, 595 [doc] events across 162 houses) and historical Parish Chronicle up to 1945 (37 chapters, 37 events); and (4) Zámrsk Land Books 1589–1881 (577 transfers, 350 [doc], incl. Adam Luks 1618 correction, Mühle No. 152, 1731 bankruptcy, and 1738 renewals). All statutory-protected entries (189 N > 1925 marginalia from 23-6333 and post-1945 parish chronicle) remain strictly separated in neverejne/.",
+    summaryDe: "Die parallele Erschließung und Integration aller 4 Archivgruppen ist abgeschlossen: (1) alle 13 neu bearbeiteten Matrikenbände inkl. 100 % visueller Prüfung von 23-2 bis 23-8990 (8.979 öffentliche Einträge: 8.929 [doc], 50 fraglich, 0 [ocr-draft]; insgesamt 11.638 Einträge in 18 Büchern); (2) vollständige [doc]-Transkription aller 1.645 Scans der Volkszählungen 1869–1900 (3.768 Personen mit deterministischen IDs), wodurch das Personen-Labor 16.053 [doc]-Einträge (11.824 Matrik- + 4.229 Zählungseinträge) zu 10.925 Identitäten (2.034 Mehrfachcluster, 1.508 Buch-Brücken, 3.163 Knoten / 6.310 Kanten) verknüpft; (3) revidierte Gemeinde-Chronik (23 Kapitel, 595 [doc]-Hausereignisse auf 162 Hausnummern) und historische Pfarrchronik bis 1945 (37 Kapitel, 37 Ereignisse); (4) Grundbücher Zámrsk 1589–1881 (577 Übertragungen, 350 [doc], inkl. Adam Luks 1618, Mühle Nr. 152, Konkurs 1731 & Erneuerung 1738). Alle gesetzlich geschützten Nachkriegsdaten (189 Marginalien aus 23-6333 & Pfarrchronik nach 1945) sind strikt in neverejne/ getrennt.",
+    links: [
+      { label: "Rejstřík 1869–1921 & 18 matrik", labelEn: "1869–1921 Registry & 18 Registers", labelDe: "Register 1869–1921 & 18 Matriken", href: "obyvatele.html" },
+      { label: "Laboratoř propojování osob", labelEn: "Identity Linking Lab", labelDe: "Personen-Labor", href: "cluster.html" },
+      { label: "Pozemkové knihy Zámrsk", labelEn: "Zámrsk Land Books", labelDe: "Grundbücher Zámrsk", href: "docs/sonda_pozemkove_knihy_zamrsk_1589_1739.md" },
+      { label: "Výtah kronik (<= 1945)", labelEn: "Chronicles Study (<= 1945)", labelDe: "Chroniken-Auszug (<= 1945)", href: "docs/vytah_kroniky_nemecka_a_farni.md" }
+    ]
+  },
+  {
     id: "news_2026_12_17_komiksova_kronika",
     date: "2026-12-17",
     category: "feature",
@@ -27,6 +47,27 @@ const newsData = [
       { label: "🎨 Komiksová kronika (18)", labelEn: "🎨 Comic Chronicle (18)", labelDe: "🎨 Comic-Chronik (18)", href: "pribeh.html#comic" },
       { label: "👷 Obživa ve sčítáních (III.–IV.)", labelEn: "👷 Census Livelihoods (III.–IV.)", labelDe: "👷 Erwerb in Zählungen (III.–IV.)", href: "pribeh.html?page=census#comic" },
       { label: "📊 Demografie: Komiks 1869–1921", labelEn: "📊 Demography: 1869–1921 Comic", labelDe: "📊 Demografie: Comic 1869–1921", href: "demografie.html#komiks" }
+    ]
+  },
+  {
+    id: "news_2026_12_17_archivni_balicek_2026_tuzkaocr",
+    date: "2026-12-17",
+    category: "analysis",
+    badge: "Archivní balíček 2026 & TužkaOCR",
+    badgeEn: "2026 Archival Batch & TužkaOCR",
+    badgeDe: "Archivpaket 2026 & TužkaOCR",
+    title: "Vytěžení nových archivních fondů (1357–1946) přes TužkaOCR: Soupis 1651 (212 osob), Zámrsk pozemkové knihy (509 str.), obecní a farní kronika i adresář 1931",
+    titleEn: "2026 Archival Collections Processed with TužkaOCR: 1651 Religious Census (212 Subjects), Zámrsk Land Books (509 pp.), Municipal & Parish Chronicles & 1931 Directory",
+    titleDe: "Auswertung des Archivpakets 2026 mit TužkaOCR: Untertanenverzeichnis 1651 (212 Personen), Grundbücher Zámrsk (509 S.), Gemeinde- & Pfarrchronik sowie Häuserverzeichnis 1931",
+    summary: "Z 6 045 souborů nového přírůstku (12,3 GB) byly pomocí nástroje TužkaOCR v1.14.0 kompletně předzpracovány všechny tři vlny archiválií vč. 13 nepřepsaných matrik (1 945 snímků, 6,58 mil. zn.) a kolacionací originálů publikovány klíčové fondy: Soupis poddaných podle víry 1651 (212 katolíků v 86 domácnostech s provázáním na matriky 1591–1784), pozemkové knihy SOA Zámrsk z let 1589–1847 (509 str.), inventář Velkostatku Kyšperk NAD 352 (1 279 str., gruntovní knihy 1606–1883, svatební smlouvy 1818–1846, hraniční kordon 1831), sčítání lidu 1869–1900 (1 645 snímků, 1,90 mil. znaků), Německá obecní kronika (164 str. vč. 32 válečných obětí 1914–1918 a ověřeného adresáře čp. 1–162 k 30. 9. 1931 se 454 obyvateli), Farní kronika (221 str., duchovní 1778–1946 a učitelé 1706–1936), Desky zemské vč. „wes Petrowicze czeske“ (1601), SOkA Kutná Hora (1513), 108 stran receptů i plán W. Dolečka.",
+    summaryEn: "All three archival OCR tiers of the 6,045-file (12.3 GB) 2026 batch—including all 13 untranscribed parish registers (1,945 scans, 6.58M chars)—have been completed with TužkaOCR v1.14.0, paired with direct scan verification and published studies: the 1651 Religious Census (212 subjects in 86 households linked to 1591–1784 registers), Zámrsk Manorial Land Books 1589–1847 (509 pp.), the Kyšperk Estate Inventory NAD 352 (1,279 pp., revealing 1606–1883 land books, 1818–1846 marriage contracts and 1831 cholera border cordon files), complete 1869–1900 census sheets (1,645 scans, 1.90M chars), Municipal & Parish Chronicles (32 WWI victims, Sep 1931 directory of houses No. 1–162 / 454 residents, priests 1778–1946 & teachers 1706–1936), Bohemian Land Tablets (1601 'wes Petrowicze czeske'), Kutná Hora 1513 charters, 108 recipe pages and Doleček's house plans.",
+    summaryDe: "Alle drei Stufen des 6.045-Dateien-Pakets (12,3 GB)—einschließlich aller 13 unerschlossenen Matrikenbände (1.945 Aufnahmen, 6,58 Mio. Zeichen)—wurden mit TužkaOCR v1.14.0 vollständig vorverarbeitet und durch Originalprüfungen erschlossen: das Untertanenverzeichnis 1651 (212 Personen in 86 Haushalten), die Grundbücher aus Zámrsk 1589–1847 (509 S.), das 4-bändige Herrschaftsinventar Geiersberg/Kyšperk NAD 352 (1.279 S. inkl. Anschluss-Grundbücher 1606–1883, Eheverträge 1818–1846 & Grenzkordon 1831), sämtliche Volkszählungsbögen 1869–1900 (1.645 Aufnahmen, 1,90 Mio. Zeichen), Gemeinde- & Pfarrchronik (32 Weltkriegsopfer, Häuserverzeichnis 1931 mit 454 Ew., Seelsorger & Lehrer), die Landtafel (1601 ‚wes Petrowicze czeske‘), Kuttenberger Akten (1513), 108 S. Rezeptbuch sowie W. Dolečeks Häuserpläne.",
+    links: [
+      { label: "Velkostatek Kyšperk NAD 352", labelEn: "Kyšperk Estate NAD 352", labelDe: "Herrschaft Geiersberg NAD 352", href: "docs/sonda_velkostatek_kysperk_nad352.md" },
+      { label: "Sčítání 1869–1900 (1 645 sn.)", labelEn: "1869–1900 Censuses", labelDe: "Zählungen 1869–1900", href: "docs/sonda_scitani_1869_1900_tuzkaocr.md" },
+      { label: "Soupis 1651 (212 osob)", labelEn: "1651 Census Study", labelDe: "Verzeichnis 1651", href: "docs/sonda_soupis_1651.md" },
+      { label: "Kroniky & adresář 1931", labelEn: "Chronicles & 1931 List", labelDe: "Chroniken & Liste 1931", href: "docs/vytah_kroniky_nemecka_a_farni.md" },
+      { label: "Pozemkové knihy Zámrsk", labelEn: "Zámrsk Land Books", labelDe: "Grundbücher Zámrsk", href: "docs/sonda_pozemkove_knihy_zamrsk_1589_1739.md" }
     ]
   },
   {
