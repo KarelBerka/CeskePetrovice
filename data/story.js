@@ -8,11 +8,11 @@ const storyData = {
   title: "Příběh Českých Petrovic (1511–2026)",
   subtitle: "Hraniční ves na česko-moravsko-kladském pomezí od nejstarších zemských sporů a bartošovických matrik přes éru tkalců a meziválečných menšin až po osudy roku 1945.",
   stats: [
-    { label: "První matriční doklad", value: "1594 / 1597", detail: "Bartošovice 2-8336 (153 + 37 zápisů; sporné 1591 Pitzßdorff)" },
-    { label: "Kostel & samostatná lokálie", value: "1734 / 1784", detail: "Kostel sv. Petra a Pavla (lokálie 5/1784, fara 1857)" },
-    { label: "Maximum obyvatel (1880)", value: "882 obyv.", detail: "1869: 869 • 1880: 882 • 1890: 876 (157 domů)" },
-    { label: "Rekordní sběr 1910 (PO/PZ)", value: "531 obyv.", detail: "487 něm., 41 čes., 3 ciz. • 272 skotu" },
-    { label: "Plně přepsané sčítání 1921", value: "467 obyv.", detail: "143 archů (čp. 1–160), 392 DE / 70 CS / 5 ciz." },
+    { label: "První matriční & pozemkový doklad", value: "1589 / 1594", detail: "Zámrsk od 1589 [doc] • Matrika 2-8336 od 1594/1597 (153+37)" },
+    { label: "Kompletní matriční korpus (18 sv.)", value: "11 638 zápisů", detail: "5 předfarních (2 659) + 13 nově indexovaných (8 929 [doc] / 50 sporných / 0 [ocr-draft])" },
+    { label: "Maximum obyvatel (1880)", value: "882 obyv.", detail: "1869: 868 přít. (1 021 celk.) • 1880: 869 přít./882 ČSÚ • 1890: 876 • 1900: 657 [doc]" },
+    { label: "Plně přepsané sčítání 1910 & 1921", value: "531 / 467 os.", detail: "1910 PO/PZ (531 + 92 nepř.) • 1921 (143 archů: 392 DE / 70 CS / 5 ciz.) [doc]" },
+    { label: "Kroniky & Pozemkové knihy", value: "632 + 577 ud.", detail: "Kroniky: 595+37 ud. (162 čp. <=1945) • Zámrsk: 350 [doc] + 227 [ocr-draft]" },
     { label: "Katastrální výměra & RÚIAN", value: "629,83 ha", detail: "105 stávajících + 55 zaniklých čp. ≤ 160 (1 777 parcel)" }
   ],
   chapters: [
@@ -112,10 +112,10 @@ const storyData = {
       imageCaption: "Sčítání lidu 1869 – čp. 152 (mlýn Alexander Lux, sn. 342): prázdný v okamžiku sčítání.",
       secondaryImage: "assets/archives/scitani_1869_cp27_skola.jpg",
       secondaryImageCaption: "Obecná škola čp. 27 ve sčítání 1869 (sn. 75–76) – učitel Andreas Faltus a česká chovanka Marie Chaloupková.",
-      summary: "V 2. polovině 19. století dosáhly České Petrovice vrcholu zalidnění (882 osob r. 1880); téměř každá chalupa žila domáckým tkalcovstvím [doc][ed].",
+      summary: "V 2. polovině 19. století dosáhly České Petrovice vrcholu zalidnění (882 osob r. 1880); kompletní [doc] přepis operátů 1869–1900 (3 768 záznamů) zachycuje tkalcovskou éru i zlom na přelomu století [doc][ed].",
       paragraphs: [
-        "Od Sommerova stavu 153 domů a 842 obyvatel (1836) stoupalo zalidnění přes 869 obyvatel (1869) až k historickému maximu 882 obyvatel roku 1880 a 876 obyvatel ve 157 domech roku 1890 [ed]. Výběrová sonda do operátu 1869 (17 domů vč. čp. 1, 7, 25 fary, 27 školy a 152 mlýna) odhaluje výraznou převahu povolání Lohnweber (námezdní tkadlec) [doc].",
-        "Na přelomu století však nastal v důsledku krize ručního tkalcovství a odchodu mladých sil za prací do vnitrozemí či Pruska prudký úbytek: roku 1900 měla obec 657 obyvatel v 151 domech (-219 osob za desetiletí), roku 1910 už jen 531 přítomných [doc][ed]."
+        "Od Sommerova stavu 153 domů a 842 obyvatel (1836) stoupalo zalidnění přes 869 obyvatel (1869) až k historickému maximu 882 obyvatel roku 1880 (v dochovaných arších [doc] 869 přítomných a 246 nepřítomných) a 876 obyvatel roku 1890 [doc][ed]. Kompletní 100% [doc] přepis všech 1 645 snímků sčítání 1869–1900 (3 768 zapsaných osob v 156–143 domech vč. fary čp. 25, školy čp. 27 a mlýna čp. 152) odhaluje výraznou převahu povolání Lohnweber (námezdní tkadlec) i stovky dočasně či trvale nepřítomných sezonních dělníků [doc].",
+        "Na přelomu století však nastal v důsledku krize ručního tkalcovství a odchodu mladých sil za prací do vnitrozemí či Pruska prudký úbytek: roku 1900 měla obec již jen 657 přítomných obyvatel (+ 57 nepřítomných) ve 143 obydlených domech (151 domů dle Seznamu míst, -219 osob za desetiletí), roku 1910 pak 531 přítomných [doc][ed]."
       ],
       links: [
         { label: "Dlouhodobý graf 1654–2026", action: "openDemographySection" }
@@ -389,6 +389,33 @@ const storyData = {
       text: "V archivech se neustále pletou České Petrovice (okr. Ústí n. O., dříve Žamberk/Králíky) se sousedními Petrovičkami (Německé Petrovice u Mladkova), Vernéřovicemi, Petrovicemi u Dolní Čermné či Petříkovicemi u Trutnova.",
       action: "openGuideTab",
       actionLabel: "Tabulka homonym"
+    },
+    {
+      id: "fact_matriky_nove_13_svazku",
+      icon: "📚",
+      tag: "Matriky 1703–1942 (13 svazků)",
+      title: "Všech 13 nově indexovaných matrik vizuálně ověřeno [doc]: 8 929 [doc] a 0 [ocr-draft] zápisů",
+      text: "Přímým čtením hit stran v Lukavici 83-3 (84 [doc]) a Nekoři 109-8..15 (1 585 [doc] + 49 sporných) a 100% vizuálním přepisem farních matrik 23-2 až 23-8990 (1783–1942; 23-6333: 876 [doc], 23-6334: 446 [doc], 23-8990: 1 698 [doc] + 1 sporný) přibylo 8 979 veřejných záznamů (8 929 [doc], 50 sporných [doc_disputed], 0 [ocr-draft]); celkem tak 18 matrik čítá 11 638 záznamů (189 chráněných marginálií N > 1925 z 23-6333 odděleno v neverejne/).",
+      action: "openParishTab",
+      actionLabel: "Otevřít všech 18 matrik"
+    },
+    {
+      id: "fact_scitani_1869_1900_komplet",
+      icon: "🏠",
+      tag: "Sčítání 1869–1900 [doc]",
+      title: "Všech 1 645 snímků sčítání 1869–1900 kompletně přepsáno ze skenů (3 768 zápisů)",
+      text: "Vizuální kontrola [doc] všech 4 operátů (1869: 156 domů / 868 přít. + 153 nepř.; 1880: 158 domů / 869 přít. + 246 nepř.; 1890: 154 archů / 876 přít. + 42 nepř.; 1900: 143 domů / 657 přít. + 57 nepř.) umožnila napojit vícegenerační domácnosti napříč lety 1869–1921 na mapu i do clusterů.",
+      action: "openPeopleSection",
+      actionLabel: "Rejstřík 1869–1921"
+    },
+    {
+      id: "fact_zamrsk_mlýny_a_luks",
+      icon: "⚙️",
+      tag: "Zámrsk 1589–1881 [doc]",
+      title: "Oprava Adam Luks (1618), Mühle No. 152 (1720) a konkurz Schroller/Urban (1731)",
+      text: "Vizuální kontrola 291 snímků pozemkových knih Zámrsk (350 [doc] + 227 [ocr-draft] transakcí) opravila čtení Adam Luks (1618, sn. 151) oproti 'Adam Ruth', odhalila záložku 'Mühle No. 152' (Horní mlýn 1720), Dolní mlýn Georga Heinricha (1698), konkurz 1731 s výhradou pískovcového lomu i 203letou řadu statku čp. 69/155.",
+      action: "openHouse_cp152",
+      actionLabel: "Otevřít mlýn čp. 152"
     }
   ],
   deepDives: [
@@ -444,6 +471,70 @@ const storyData = {
       era: "1911–1945",
       summary: "Z Valašských Klobouk přes Prahu a stavby čs. opevnění (Adam, Dobrošov) do Českých Petrovic a přes Braunschweig po vězeňská čísla Dachau 21743 a Neuengamme 4230.",
       href: "obyvatele.html#person=p_frantisek_barinka_1911"
+    },
+    {
+      id: "probe_soupis_1651",
+      title: "Soupis poddaných podle víry 1651: 212 poddaných v 86 domácnostech",
+      era: "1651",
+      summary: "Vizuálně ověřená edice [ed] předbíhá Berní rulu o 3 roky: rychtář Adam Wagner, 6 konšelů, 22 sedláků, 22 podruhů a 23 vdov, 100 % katolíků (věk 11–75 let) a kontinuita 45 příjmení od r. 1591 do r. 1921.",
+      href: "docs/sonda_soupis_1651.md",
+      linkLabel: "📜 Otevřít sondu 1651 (.md)"
+    },
+    {
+      id: "probe_matriky_komplet_18",
+      title: "Kompletní rejstřík všech 18 matrik (1591–1942): 11 638 zápisů",
+      era: "1591–1942",
+      summary: "Sloučení 5 předfarních knih (2 659 [doc]/[doc_disputed]) a 13 nově zpracovaných svazků Lukavice 83-3, Nekoř 109-8..15 a České Petrovice 23-2..23-8990 (8 979 veřejných zápisů: 8 929 [doc], 50 sporných, 0 [ocr-draft]; 189 marginálií po ochranné lhůtě v neverejne/); v clusterové laboratoři propojeno 16 053 [doc] záznamů do 10 925 identit.",
+      href: "obyvatele.html#parish",
+      linkLabel: "📜 Otevřít všech 18 matrik"
+    },
+    {
+      id: "probe_kroniky_nemecka_farni",
+      title: "Obecní německá a farní kronika: 23 + 37 kapitol, 632 domových událostí a adresář 1931",
+      era: "1706–1946",
+      summary: "Německá obecní kronika (23 kapitol [13 doc / 10 ocr-draft], 595 [doc] událostí na 162 čp., 32 obětí 1. sv. v., adresář čp. 1–162 z r. 1931 se 454 obyv.) a historická část Farní kroniky <= 1945 (37 kapitol, 37 událostí, duchovní 1778–1946 a učitelé 1706–1936).",
+      href: "docs/vytah_kroniky_nemecka_a_farni.md",
+      linkLabel: "📖 Otevřít výtah kronik (.md)"
+    },
+    {
+      id: "probe_pozemkove_knihy_zamrsk",
+      title: "Pozemkové knihy SOA Zámrsk (1589–1881): 577 převodů (350 [doc] / 227 [ocr-draft])",
+      era: "1589–1881",
+      summary: "Zpracování všech 509 stran ve 3 dávkách (291 vizuálně ověřených [doc] snímků): oprava Adam Luks (1618), záložka Mühle No. 152 (1720), Dolní mlýn (1690–1735), konkurz Schroller/Urban (1731), obnova knih r. 1738 i 203letý řetězec čp. 69/155 a čp. 83.",
+      href: "docs/sonda_pozemkove_knihy_zamrsk_1589_1739.md",
+      linkLabel: "🏡 Otevřít sondu pozemkových knih (.md)"
+    },
+    {
+      id: "probe_desky_zemske_kutna_hora",
+      title: "Desky zemské (1357–1601) a Kutná Hora (1513): od Žampachů po „wes Petrowicze czeske“",
+      era: "1357–1601",
+      summary: "Královské mandáty Vladislava II. ke sporu o mincmistra Jana z Potštejna (1513), mezní pře 1557 u Bartošovic a přímý vklad prodeje panství Kyšperk s vsí „wes Petrowicze czeske“ r. 1601 (DZV 130 G 31) [doc].",
+      href: "docs/sonda_desky_zemske_a_kutna_hora_1357_1601.md",
+      linkLabel: "⚖️ Otevřít listinnou sondu (.md)"
+    },
+    {
+      id: "probe_recepty_fotky_dolecek",
+      title: "Německé recepty (108 str.), dobové snímky (1914/1938) a Dolečkovy mapy 1930/1945",
+      era: "1902–1946",
+      summary: "Katalog lidové kuchyně orlického pohraničí, triptych hasičů z r. 1914, fotografie z října 1938 a podrobný plán čp. 1–162 se seznamem majitelů k květnu 1945 [doc].",
+      href: "docs/sonda_recepty_a_vsedni_den.md",
+      linkLabel: "🍽️ Otevřít sondu všedního dne (.md)"
+    },
+    {
+      id: "probe_scitani_1869_1900_ocr",
+      title: "Kompletní přepis sčítání 1869, 1880, 1890 a 1900 (1 645 snímků, 3 768 osob [doc])",
+      era: "1869–1900",
+      summary: "100% [doc] vizuální extrakce všech 4 operátů (1869: 156 domů / 1 021 os.; 1880: 158 domů / 1 115 os.; 1890: 154 archů / 918 os.; 1900: 143 domů / 714 os.) plně integrovaná do domů na mapě, rejstříku obyvatel i clusterové laboratoře.",
+      href: "docs/sonda_scitani_1869_1900_tuzkaocr.md",
+      linkLabel: "📋 Otevřít sondu 1869–1900 (.md)"
+    },
+    {
+      id: "probe_velkostatek_kysperk_nad352",
+      title: "Velkostatek Kyšperk NAD 352 (1568–1946): inventář 1 279 stran pro České Petrovice",
+      era: "1601–1927",
+      summary: "Vytěžení 4 svazků inventáře AP 531 (1 063 815 zn. TužkaOCR + vizuální ověření [doc]): přímé signatury gruntovních knih 1606–1883 (inv. 15133, 15146, 1711–1712), svatební smlouvy 1818–1846 (inv. 1727), kostelní účty 1728–1920 vč. „kostelních krav“ (inv. 14270), cholerový hraniční kordon 1831 (inv. 5673) a rychtářské spory rodů Barvínek, Lux, Seifert.",
+      href: "docs/sonda_velkostatek_kysperk_nad352.md",
+      linkLabel: "🗄️ Otevřít průvodce NAD 352 (.md)"
     }
   ]
 };

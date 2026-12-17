@@ -12,15 +12,17 @@ const demographyData = {
 
   // Dlouhodobá řada 1654–2026 přesně dle data/archival_sources.json (Sommer, ČSÚ, ARON PO/PZ & 1921)
   populationSeries: [
+    { year: 1651, numYear: 1651, houses: 86, pop: 212, est: true, era: "pre1869", housesText: "86 domácností", source: "Soupis poddaných podle víry 1651 (SÚA, str. 538–542)", note: "212 poddaných starších cca 11 let (100 % katolíci k) v 86 domácnostech vč. podruhů a vdov (bez nejmenších dětí) [ed]." },
     { year: 1654, numYear: 1654, houses: null, pop: null, est: true, era: "pre1869", housesText: "cca 56–57 usedlostí", source: "Berní rula (kraj Hradecký, panství Kyšperk)", note: "18 větších sedláků, 9 malorolníků, cca 29–30 chalupníků (počet osob v prameni neuveden) [lit]." },
     { year: 1836, numYear: 1836, houses: 153, pop: 842, est: false, era: "pre1869", source: "J. G. Sommer: Das Königreich Böhmen, Bd. 4 (1836)", note: "Předkatastrální topografie panství Kyšperk: 153 domů a 842 obyvatel [ed]." },
-    { year: 1869, numYear: 1869, houses: null, pop: 869, est: false, era: "csu", source: "ČSÚ Historický lexikon / OÚ Žamberk 1869", note: "První moderní sčítání lidu (2 sv., 437 snímků v ARON; 17domovní vzorek přepsán) [doc][ed]." },
-    { year: 1880, numYear: 1880, houses: null, pop: 882, est: false, era: "csu", source: "ČSÚ Historický lexikon obcí ČR", note: "Absolutní historické maximum zalidnění Českých Petrovic (882 obyvatel) [ed]." },
-    { year: 1890, numYear: 1890, houses: 157, pop: 876, est: false, era: "csu", source: "Seznam míst 1893 / ČSÚ Historický lexikon", note: "157 domů a 876 obyvatel (v téže farnosti sousední Čihák: 27 domů, 123 obyv.) [ed]." },
-    { year: 1900, numYear: 1900, houses: 151, pop: 657, est: false, era: "csu", source: "Seznam míst 1907 / ČSÚ Historický lexikon", note: "Prudký pokles o 219 obyvatel v důsledku krize domáckého tkalcovství [ed]." },
+    { year: 1869, numYear: 1869, houses: 156, pop: 869, est: false, era: "csu", housesText: "156 archů (148 obydl. / 8 prázd.)", source: "OÚ Žamberk 1869 (437 sn., 100% [doc]) & ČSÚ Historický lexikon [ed]", note: "Kompletní přepis [doc]: 156 domů (148 obydl., 8 prázdných), 250 domácností, 868 přítomných + 153 nepřítomných (1 021 zapsaných; ČSÚ uvádí 869 přít.); skot 253, koně 32, kozy 35." },
+    { year: 1880, numYear: 1880, houses: 158, pop: 882, est: false, era: "csu", housesText: "158 domů (152 obydl. / 6 prázd.)", source: "OÚ Žamberk inv. č. 101 (424 sn., 100% [doc]) & ČSÚ Historický lexikon [ed]", note: "Absolutní maximum dle ČSÚ: 882 obyv. [ed]. Kompletní přepis dochovaných archů [doc]: 158 domů (152 obydl., 6 neobydl.), 275 domácností, 869 přítomných (846 DE / 23 CS) + 246 nepřítomných (1 115 zapsaných); skot 314, koně 20, kozy 74." },
+    { year: 1890, numYear: 1890, houses: 157, pop: 876, est: false, era: "csu", housesText: "154 archů + 5 stavenišť (157 Sezn. míst)", source: "OÚ Žamberk inv. č. 209 (431 sn., 100% [doc]) & Seznam míst 1893 [ed]", note: "100% shoda [doc] = [ed]: 876 přítomných (813 DE / 63 CS; 875 řím.-kat. / 1 evang.) + 42 nepřítomných (918 zapsaných), 215/216 domácností ve 152 obydlených + 2 prázdných domech (+ 5 stavenišť v Sammelbogen); skot 296, koně 23, kozy 98." },
+    { year: 1900, numYear: 1900, houses: 151, pop: 657, est: false, era: "csu", housesText: "143 obydl. archů (151 Sezn. míst)", source: "OÚ Žamberk inv. č. 315 (353 sn., 100% [doc]) & Seznam míst 1907 [ed]", note: "100% shoda [doc] = [ed]: prudký pokles na 657 přítomných (630 DE / 27 CS; 655 řím.-kat. / 2 evang.) + 57 nepřítomných (714 zapsaných), 178 domácností ve 143 obydlených domech (151 domů dle Seznamu míst vč. prázdných); skot 289, koně 27, kozy 100, prasata 147, drůbež 649." },
     { year: 1910, numYear: 1910, houses: 148, pop: 531, est: false, era: "csu", source: "SOkA ÚO, OÚ Žamberk inv. č. 529 PO / 607 PZ (100% přepis)", note: "531 přítomných (238 M / 293 Ž; 487 DE / 41 CS / 3 ciz.) + 92 nepřítomných; 137 obydlených a 11 neobydlených domů [doc]." },
     { year: 1921, numYear: 1921, houses: 143, pop: 467, est: false, era: "csu", source: "OÚ Žamberk inv. č. 970 (143 archů) & Lexikon 1924", note: "467 přítomných (221 M / 246 Ž; 145 domácností): v arších 392 DE / 70 CS / 5 ciz. (Lexikon 1924: 391 DE, 70 CS, 1 jiná, 5 ciz.) [doc][ed]." },
     { year: 1930, numYear: 1930, houses: null, pop: 443, est: false, era: "csu", source: "Mapa VZÚ 1938 [doc] & ČSÚ Historický lexikon [ed]", note: "Poslední předválečné sčítání: 443 obyv., z toho 67 čs. a 373 něm. občanů (+ 3 cizozemci/jiní) [doc][ed]." },
+    { year: 1931, numYear: 1931, houses: 131, pop: 454, est: false, era: "csu", housesText: "131 obydlených (162 čp.)", source: "Německá obecní kronika (N.kr. 105–107, 30. 9. 1931) [doc]", note: "Úplný domovní adresář kronikáře J. Schuberta: 454 obyvatel ve 131 obydlených domech (+ 8 neobydlených a 23 zbořených ze 162 čp.) [doc]." },
     { year: 1949, numYear: 1949, houses: null, pop: 196, est: false, era: "csu", source: "Seznam obcí v RČS (1949, s. 80)", note: "První publikovaný poválečný stav po vysídlení německého obyvatelstva [ed]." },
     { year: 1950, numYear: 1950, houses: null, pop: 179, est: false, era: "csu", source: "ČSÚ Historický lexikon obcí ČR", note: "Pokles na 40 % předválečného stavu (179 obyvatel) [ed]." },
     { year: 1961, numYear: 1961, houses: null, pop: 208, est: false, era: "csu", source: "ČSÚ Historický lexikon obcí ČR", note: "Poválečné maximum osídlení obce (208 obyvatel) [ed]." },
@@ -50,11 +52,26 @@ const demographyData = {
     absentsNote: "Součet nepřítomných revidován z 94 (75 trvale + 19 dočasně) na konečných 92 (74 trvale + 18 dočasně) – viz úprava u čp. 62 a čp. 86."
   },
 
-  // Srovnání národnosti 1910 vs. 1921 vs. 1930
+  // Srovnání obcovací řeči / národnosti 1880–1930 ([doc] z archů 1880–1921 a VZÚ 1930)
   nationalityShift: [
+    { year: "1880", de: 846, cs: 23, other: 0, labelDe: "97,4 %", labelCs: "2,6 %", labelOther: "0,0 %" },
+    { year: "1890", de: 813, cs: 63, other: 0, labelDe: "92,8 %", labelCs: "7,2 %", labelOther: "0,0 %" },
+    { year: "1900", de: 630, cs: 27, other: 0, labelDe: "95,9 %", labelCs: "4,1 %", labelOther: "0,0 %" },
     { year: "1910", de: 487, cs: 41, other: 3, labelDe: "91,7 %", labelCs: "7,7 %", labelOther: "0,6 %" },
     { year: "1921", de: 392, cs: 70, other: 5, labelDe: "83,9 %", labelCs: "15,0 %", labelOther: "1,1 %" },
     { year: "1930", de: 373, cs: 67, other: 3, labelDe: "84,2 %", labelCs: "15,1 %", labelOther: "0,7 % (ciz./jiní)" }
+  ],
+
+  // Souhrn kompletní archivní řady sčítání lidu (1651 ed, 1869–1931 doc)
+  censusSeriesArchival: [
+    { year: 1651, epistemic: "ed", households: 86, inhabitedHouses: null, uninhabitedHouses: null, present: 212, absent: 0, totalEntries: 212, officialPop: 212, note: "Soupis poddaných podle víry (nad cca 11 let, 100 % katolíci)" },
+    { year: 1869, epistemic: "doc", households: 250, inhabitedHouses: 148, uninhabitedHouses: 8, present: 868, absent: 153, totalEntries: 1021, officialPop: 869, note: "OÚ Žamberk 1869 (437 sn.); Umgangssprache se nesčítala" },
+    { year: 1880, epistemic: "doc", households: 275, inhabitedHouses: 152, uninhabitedHouses: 6, present: 869, absent: 246, totalEntries: 1115, officialPop: 882, note: "OÚ Žamberk inv. č. 101 (424 sn.); ČSÚ uvádí 882 přít. (-13 rozdíl v arších)" },
+    { year: 1890, epistemic: "doc", households: 215, inhabitedHouses: 152, uninhabitedHouses: 2, present: 876, absent: 42, totalEntries: 918, officialPop: 876, note: "OÚ Žamberk inv. č. 209 (431 sn.); + 5 stavenišť v Sammelbogen (216 byt. stran)" },
+    { year: 1900, epistemic: "doc", households: 178, inhabitedHouses: 143, uninhabitedHouses: 0, present: 657, absent: 57, totalEntries: 714, officialPop: 657, note: "OÚ Žamberk inv. č. 315 (353 sn.); 151 domů dle Seznamu míst 1907" },
+    { year: 1910, epistemic: "doc", households: 161, inhabitedHouses: 137, uninhabitedHouses: 11, present: 531, absent: 92, totalEntries: 623, officialPop: 531, note: "OÚ Žamberk PO/PZ inv. č. 529/607; 3 vrstvy revize jazyka" },
+    { year: 1921, epistemic: "doc", households: 145, inhabitedHouses: 130, uninhabitedHouses: 13, present: 467, absent: 0, totalEntries: 467, officialPop: 467, note: "OÚ Žamberk inv. č. 970 (286 sn., 143 archů)" },
+    { year: 1931, epistemic: "doc", households: null, inhabitedHouses: 131, uninhabitedHouses: 8, present: 454, absent: 0, totalEntries: 454, officialPop: 454, note: "Adresář obecní kroniky k 30. 9. 1931 (+ 23 zbořených čp. ze 162)" }
   ],
 
   // Přehled zvířectva 1910 (PZ - oficiální součty sn. 8 vs. součet jednotlivých položek)

@@ -19,9 +19,11 @@ Vstupy:
 """
 from __future__ import annotations
 
+import argparse
 import json
 import math
 import re
+import subprocess
 import sys
 import urllib.parse
 import urllib.request
@@ -31,6 +33,35 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = Path(__file__).resolve().parent.parent
+
+
+def resolve_pracovni_dir() -> Path:
+    """Vrátí složku pracovni/ (v běžném repu ROOT/pracovni, v git worktree z hlavního repa)."""
+    local = ROOT / "pracovni"
+    if local.exists():
+        return local
+    try:
+        res = subprocess.run(
+            ["git", "rev-parse", "--git-common-dir"],
+            cwd=str(ROOT),
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=True,
+        )
+        git_common = Path(res.stdout.strip())
+        if not git_common.is_absolute():
+            git_common = (ROOT / git_common).resolve()
+        else:
+            git_common = git_common.resolve()
+        if git_common.name == ".git":
+            candidate = git_common.parent / "pracovni"
+            if candidate.exists():
+                return candidate
+            return candidate
+    except Exception:
+        pass
+    return local
 ARON_1921_URL = "https://aron.vychodoceskearchivy.cz/apu/f60944b0-189c-4af2-a4c9-705055a84f4e"
 ARON_1910_PO_URL = "https://aron.vychodoceskearchivy.cz/apu/01a84c3a-5bb8-407e-965f-59ab75ff1a6e"
 ARON_1910_PZ_URL = "https://aron.vychodoceskearchivy.cz/apu/0c1f8359-afa0-4db0-aa04-6ce26478596c"
@@ -81,7 +112,12 @@ PUBLIC_HOUSE_META = {
 
 
 def load_json(rel: str):
-    with open(ROOT / rel, encoding="utf-8") as f:
+    norm_rel = rel.replace("\\", "/")
+    if norm_rel.startswith("pracovni/"):
+        path = resolve_pracovni_dir() / norm_rel[len("pracovni/"):]
+    else:
+        path = ROOT / rel
+    with open(path, encoding="utf-8") as f:
         return json.load(f)
 
 
@@ -272,7 +308,7 @@ def parse_slice3_person(p: dict, sheet_owner: str = "") -> dict:
 
 def parse_slice4_markdown() -> dict[int, dict]:
     """Parsuje všech 35 archů (čp. 120–160) a všech 133 osob (#335–#467) z pracovni/s1921_prepis_217_286.md."""
-    md_path = ROOT / "pracovni" / "s1921_prepis_217_286.md"
+    md_path = resolve_pracovni_dir() / "s1921_prepis_217_286.md"
     lines = md_path.read_text(encoding="utf-8").splitlines()
 
     sheets: dict[int, dict] = {}
@@ -759,9 +795,69 @@ def convex_hull_wgs84(points: list[tuple[float, float]]) -> list[list[float]]:
 
 def build_houses(c21_by_cp: dict[int, dict], church_coords: tuple[float, float]) -> list[dict]:
     domy = load_json("data/domy_1771_1921.json")
-    s69 = load_json("pracovni/s1869_sampled.json")["houses"]
+    s69_sampled = load_json("pracovni/s1869_sampled.json")["houses"]
     s10 = load_json("pracovni/s1910_complete.json")
     ruian_raw = load_json("pracovni/ruian_622702.json")
+
+    # Načtení sloučených sčítání 1869–1900 (data/scitani/*.json)
+    scitani_by_year: dict[int, dict[str, dict]] = {}
+    scitani_meta_by_year: dict[int, dict] = {}
+    CENSUS_META = {
+        1869: ("31. 12. 1869", "SOkA Ústí nad Orlicí (OÚ Žamberk)", ARON_1869_URL),
+        1880: ("31. 12. 1880", "SOkA Ústí nad Orlicí (OÚ Žamberk)", "https://aron.vychodoceskearchivy.cz/apu/2160547c-5880-4444-b4ea-66af44ece0b7"),
+        1890: ("31. 12. 1890", "SOkA Ústí nad Orlicí (OÚ Žamberk)", "https://aron.vychodoceskearchivy.cz/apu/d1817bb5-927a-42ec-b38e-ca5b7509cc5b"),
+        1900: ("31. 12. 1900", "SOkA Ústí nad Orlicí (OÚ Žamberk)", "https://aron.vychodoceskearchivy.cz/apu/649d7dba-1d81-4216-8ba3-f6d8e298c8f9"),
+    }
+    for yr in (1869, 1880, 1890, 1900):
+        scitani_by_year[yr] = {}
+        for p in sorted((ROOT / "data" / "scitani").glob(f"{yr}_*.json")):
+            d = json.loads(p.read_text(encoding="utf-8"))
+            scitani_meta_by_year.setdefault(yr, d.get("permalink") or CENSUS_META[yr][2])
+            for k, h in (d.get("houses") or {}).items():
+                hc = dict(h)
+                hc["_permalink"] = d.get("permalink") or CENSUS_META[yr][2]
+                scitani_by_year[yr][str(k)] = hc
+
+    # Načtení událostí z kronik (data/kroniky/*.json)
+    kronika_by_cp: dict[int, list[dict]] = {}
+    for kp, klabel in (
+        ("data/kroniky/nemecka_kronika.json", "Německá obecní pamětní kniha"),
+        ("data/kroniky/farni_kronika_public.json", "Farní kronika České Petrovice"),
+    ):
+        kpath = ROOT / kp
+        if kpath.exists():
+            kd = json.loads(kpath.read_text(encoding="utf-8"))
+            for ev in (kd.get("house_events") or []):
+                m_cp = re.match(r"^(?:cp)?(\d+)$", str(ev.get("cp") or "").strip(), re.I)
+                if m_cp:
+                    ev_c = dict(ev)
+                    ev_c["_source_label"] = klabel
+                    kronika_by_cp.setdefault(int(m_cp.group(1)), []).append(ev_c)
+
+    # Načtení zmapovaných transakcí z pozemkových knih Zámrsk (data/pozemkove/zamrsk_p*.json)
+    zamrsk_by_cp: dict[int, list[dict]] = {}
+    for zp in sorted((ROOT / "data" / "pozemkove").glob("zamrsk_p*.json")):
+        zd = json.loads(zp.read_text(encoding="utf-8"))
+        part_name = (zd.get("meta") or {}).get("part") or zp.stem
+        for tx in (zd.get("transactions") or []):
+            mcp = str(tx.get("mapped_cp") or "").strip()
+            if not mcp:
+                continue
+            m_cp = re.match(r"^(?:cp)?(\d+)$", mcp, re.I)
+            if m_cp:
+                tx_c = dict(tx)
+                tx_c["_part"] = part_name
+                zamrsk_by_cp.setdefault(int(m_cp.group(1)), []).append(tx_c)
+
+    def compact_inh(inh: dict) -> dict:
+        out = {"name": inh.get("name") or ""}
+        for k, v in inh.items():
+            if k == "name":
+                continue
+            if v is None or v == "" or v == []:
+                continue
+            out[k] = v
+        return out
 
     s10_po_by_cp = {str(r["cp"]): r for r in s10["population"]["rows"]}
     s10_pz_by_cp = {str(r["cp"]): r for r in s10["livestock"]["rows"]}
@@ -799,7 +895,7 @@ def build_houses(c21_by_cp: dict[int, dict], church_coords: tuple[float, float])
         sector = classify_sector(lat, lon)
         custom_meta = PUBLIC_HOUSE_META.get(cp)
         c21 = c21_by_cp.get(cp)
-        c69 = s69.get(str(cp))
+        c69_old = s69_sampled.get(str(cp))
         c10_po = s10_po_by_cp.get(str(cp))
         c10_pz = s10_pz_by_cp.get(str(cp))
         e71 = rec.get("earliest_1771_1784") or {}
@@ -847,38 +943,57 @@ def build_houses(c21_by_cp: dict[int, dict], church_coords: tuple[float, float])
                 "event": ev_txt,
                 "source": "SOA Hradec Králové, Sbírka matrik Východočeského kraje, sign. 23-1 (1770–1784) & Repertorium (F. L. Kožischek?).",
                 "sourceType": "verified",
+                "epistemic": "doc",
                 "scanFile": "assets/archives/matrika_23_1_repertorium_s35.jpg" if conc_notes else "assets/archives/matrika_23_1_1771_cp.jpg",
                 "archiveUrl": ARON_M23_1_URL,
             })
 
-        # Census záznamy [1869?, 1910?, 1921?]
+        # Census záznamy [1869, 1880, 1890, 1900, 1921]
         censuses = []
-        if c69:
-            c69_inh = [parse_1869_resident(r) for r in (c69.get("residents_summary") or [])]
-            s69_scan = ARCHIVE_SCANS_1869.get(cp)
+        for yr in (1869, 1880, 1890, 1900):
+            cy = scitani_by_year[yr].get(str(cp))
+            if not cy:
+                continue
+            c_date, c_arch, c_def_url = CENSUS_META[yr]
+            c_ep = cy.get("epistemic") or "doc"
+            c_inh = [compact_inh(i) for i in (cy.get("inhabitants") or [])]
+            s69_scan = ARCHIVE_SCANS_1869.get(cp) if yr == 1869 else None
+            scan_num = cy.get("scan_inside") or cy.get("scan_cover") or "-"
+            orig_url = (
+                (c69_old.get("aron_permalink_inside") if yr == 1869 and c69_old else None)
+                or cy.get("_permalink")
+                or c_def_url
+            )
             censuses.append({
-                "year": 1869,
-                "date": "31. 12. 1869",
-                "archiveSource": "SOkA Ústí nad Orlicí (OÚ Žamberk)",
-                "source": f"Sčítání lidu 1869, České Petrovice čp. {cp} (ARON SOA HK, sn. {c69.get('scan_inside') or '-'})",
-                "originalUrl": c69.get("aron_permalink_inside") or ARON_1869_URL,
+                "year": yr,
+                "date": c_date,
+                "archiveSource": c_arch,
+                "source": f"Sčítání lidu {yr}, České Petrovice čp. {cp} (ARON SOA HK, sn. {scan_num})",
+                "originalUrl": orig_url,
                 "scanFile": s69_scan[0] if s69_scan else "",
-                "scanTitle": s69_scan[1] if s69_scan else "",
-                "inhabited": bool(c69.get("inhabited")),
-                "householdsCount": c69.get("wohnparteien") or (1 if c69.get("inhabited") else 0),
-                "isSample": True,
-                "note": c69.get("notes") or f"Přítomných {c69.get('present_count', 0)}, nepřítomných {c69.get('absent_count', 0)}.",
-                "livestock": c69.get("livestock"),
-                "inhabitants": c69_inh,
+                "scanTitle": s69_scan[1] if s69_scan else f"Sčítání {yr} – čp. {cp} (sn. {scan_num})",
+                "inhabited": bool(cy.get("inhabited")),
+                "householdsCount": cy.get("households_count") or (1 if cy.get("inhabited") else 0),
+                "isSample": False,
+                "houseOwner": cy.get("house_owner") or "",
+                "epistemic": c_ep,
+                "note": cy.get("notes") or f"Přítomných {cy.get('present_count', 0)}, nepřítomných {cy.get('absent_count', 0)}.",
+                "livestock": cy.get("livestock"),
+                "inhabitants": c_inh,
             })
             timeline.append({
-                "year": "1869",
-                "owner": c69.get("head_name") or f"Obyvatelé čp. {cp}",
-                "event": f"Výběrový vzorek sčítání 1869: {c69.get('present_count', 0)} přítomných / {c69.get('absent_count', 0)} nepřítomných osob ({c69.get('head_occupation') or '-'}).",
-                "source": f"SOkA Ústí nad Orlicí, OÚ Žamberk – Sčítání lidu 1869 (sn. {c69.get('scan_inside') or '-'}).",
-                "sourceType": "verified",
+                "year": str(yr),
+                "owner": cy.get("house_owner") or f"Obyvatelé čp. {cp}",
+                "event": (
+                    f"Sčítání lidu {yr}: {cy.get('present_count', 0)} přítomných / {cy.get('absent_count', 0)} nepřítomných osob ({len(c_inh)} zapsaných v archu)."
+                    if cy.get("inhabited") or c_inh
+                    else f"Sčítací arch {yr}: stavení zapsáno jako neobydlené (0 osob)."
+                ),
+                "source": f"SOkA Ústí nad Orlicí, OÚ Žamberk – Sčítání lidu {yr} (sn. {scan_num}).",
+                "sourceType": "verified" if c_ep == "doc" else "ocr-draft",
+                "epistemic": c_ep,
                 "scanFile": s69_scan[0] if s69_scan else "",
-                "archiveUrl": c69.get("aron_permalink_inside") or ARON_1869_URL,
+                "archiveUrl": orig_url,
             })
 
         census_1910_meta = None
@@ -936,12 +1051,14 @@ def build_houses(c21_by_cp: dict[int, dict], church_coords: tuple[float, float])
                 "event": ev10,
                 "source": "SOkA Ústí nad Orlicí, OÚ Žamberk – Sčítání 1910 (Přehled obyvatelstva & Přehled zvířectva).",
                 "sourceType": "verified",
+                "epistemic": "doc",
                 "scanFile": census_1910_meta["scanFile"],
                 "archiveUrl": ARON_1910_PO_URL,
             })
 
         if c21:
             s21_scan = ARCHIVE_SCANS_1921.get(cp)
+            c21_inh = [compact_inh({**i, "epistemic": "doc"}) for i in c21["inhabitants"]]
             censuses.append({
                 "year": 1921,
                 "date": "15. 2. 1921",
@@ -954,8 +1071,9 @@ def build_houses(c21_by_cp: dict[int, dict], church_coords: tuple[float, float])
                 "householdsCount": c21["households_count"],
                 "isSample": False,
                 "houseOwner": c21["house_owner"],
+                "epistemic": "doc",
                 "note": c21.get("notes") or "",
-                "inhabitants": c21["inhabitants"],
+                "inhabitants": c21_inh,
             })
             timeline.append({
                 "year": "1921",
@@ -966,6 +1084,7 @@ def build_houses(c21_by_cp: dict[int, dict], church_coords: tuple[float, float])
                 ),
                 "source": f"SOkA Ústí nad Orlicí, OÚ Žamberk – Sčítání lidu 1921, sn. {c21.get('scan_order') or '-'}.",
                 "sourceType": "verified",
+                "epistemic": "doc",
                 "scanFile": s21_scan[0] if s21_scan else "",
                 "archiveUrl": ARON_1921_URL,
             })
@@ -979,6 +1098,7 @@ def build_houses(c21_by_cp: dict[int, dict], church_coords: tuple[float, float])
                 "title": "Rodina Kothova (sňatek 10. 6. 1919) a pobyty Františka Bařinky (1938–1939)",
                 "description": "Dům manželů Josefa Kotha a Emilie roz. Krauseové (sňatek v matrice 23-6334 dne 10. 6. 1919). V letech 1938–1939 měl s jejich dcerou Marthou vztah obchodní příručí František Bařinka (*5. 1. 1911 Valašské Klobouky – †3. 5. 1945 SS Thielbek, pohřben v dánském Sandby).",
                 "source": "SOA HK matrika O 23-6334 (10. 6. 1919); SOkA Zlín (Ohlašovací kniha Valašské Klobouky inv. č. 63, spis M 2/45); KZ Dachau & Neuengamme.",
+                "epistemic": "doc",
                 "scanFile": "assets/archives/matrika_23_6334_1919_koth.jpg",
                 "originalUrl": ARON_M23_6334_URL,
             })
@@ -989,6 +1109,7 @@ def build_houses(c21_by_cp: dict[int, dict], church_coords: tuple[float, float])
                 "title": "Filomena Adlerová – 7× doložená porodní asistentka v civilní matrice OÚ Žamberk",
                 "description": "Porodní asistentka Filomena Adlerová (*1. 8. 1877 Jedlina) z čp. 83 je 7× zapsána u porodů v okolní Jedlině a Klášterci v civilní matrice OÚ Žamberk sign. 6376 (83 sn., 1894–1924).",
                 "source": "SOA HK, OÚ Žamberk, civilní matrika sign. 6376 (83 sn.); Sčítání 1921 sn. 155.",
+                "epistemic": "doc",
                 "scanFile": "assets/archives/civil_6376_petrovice.jpg",
                 "originalUrl": ARON_CIVIL_6376_URL,
             })
@@ -999,8 +1120,59 @@ def build_houses(c21_by_cp: dict[int, dict], church_coords: tuple[float, float])
                 "title": "Česká menšinová škola, Finanční stráž & František Šlesinger",
                 "description": "V čp. 160 bydlelo v únoru 1921 v 6 bytech 7 osob: německá majitelka Emilie Kalousová a 6 Čechů — 4 příslušníci finanční stráže (vrchní strážmistr František Šlesinger, Josef Pavel, Rudolf Štehover, Bohuslav Prchlík), manželka Marie Pavlová a učitel I. tř. Josef Gruber (sčítací komisař). Dobový tisk Naše menšiny (30. 5. 1923, s. 84–85) popisuje případ přeložení F. Šlesingra a spor o českou menšinovou školu.",
                 "source": "Naše menšiny, 30. 5. 1923, s. 84–85; Sčítání 1921 sn. 285.",
+                "epistemic": "ed",
                 "scanFile": "assets/archives/tisk_1923_nase_mensiny_p84.jpg",
                 "originalUrl": "https://kramerius.svkhk.cz/view/uuid:58aaa454-85cf-11e4-a5ec-00155d010f03",
+            })
+
+        # Události z obecní a farní kroniky pro toto čp.
+        for ev in sorted(kronika_by_cp.get(cp) or [], key=lambda x: (x.get("year") or 0, x.get("source_scan") or 0)):
+            ev_ep = ev.get("epistemic") or "ocr-draft"
+            if ev_ep not in ("doc", "ocr-draft", "ed"):
+                ev_ep = "ocr-draft"
+            page_info = f", {ev['book_page']}" if ev.get("book_page") else ""
+            timeline.append({
+                "year": str(ev.get("year") or ev.get("date_raw") or ""),
+                "owner": ev.get("title") or ev.get("category") or "Kronika",
+                "event": ev.get("description") or ev.get("title") or "",
+                "source": f"{ev['_source_label']} (sn. {ev.get('source_scan') or '-'}{page_info})",
+                "sourceType": "verified" if ev_ep == "doc" else "ocr-draft",
+                "epistemic": ev_ep,
+                "scanFile": "",
+                "archiveUrl": "",
+            })
+
+        # Převody z pozemkových knih Zámrsk pro toto čp.
+        z_txs = sorted(zamrsk_by_cp.get(cp) or [], key=lambda x: (x.get("year") or 0, x.get("scan_num") or 0))
+        for tx in z_txs:
+            tx_ep = tx.get("epistemic") or "ocr-draft"
+            if tx_ep not in ("doc", "ocr-draft", "ed"):
+                tx_ep = "ocr-draft"
+            price_str = f" | cena: {tx['price_raw']}" if tx.get("price_raw") else ""
+            inst_str = f" | {tx['installments_summary']}" if tx.get("installments_summary") else ""
+            timeline.append({
+                "year": str(tx.get("year") or tx.get("date_raw") or ""),
+                "owner": f"Pozemková kniha Zámrsk: {tx.get('buyer') or '-'} ← {tx.get('seller') or '-'}",
+                "event": f"[{tx.get('property_type') or 'usedlost'}] {tx.get('date_raw') or ''}{price_str}{inst_str}".strip(),
+                "source": f"SOA Zámrsk – Pozemkové knihy České Petrovice ({tx['_part']}, {tx.get('img_file') or ''}, sn. {tx.get('scan_num') or '-'})",
+                "sourceType": "verified" if tx_ep == "doc" else "ocr-draft",
+                "epistemic": tx_ep,
+                "scanFile": "",
+                "archiveUrl": "",
+            })
+        if z_txs:
+            first_yr = min((t.get("year") or 9999) for t in z_txs)
+            last_yr = max((t.get("year") or 0) for t in z_txs)
+            has_doc_tx = any(t.get("epistemic") == "doc" for t in z_txs)
+            docs.append({
+                "type": "Pozemková kniha Zámrsk",
+                "year": f"{first_yr}–{last_yr}" if first_yr != last_yr else str(first_yr),
+                "title": f"Pozemková kniha SOA Zámrsk ({len(z_txs)} zmapovaných převodů gruntu/chalupy)",
+                "description": "; ".join(f"{t.get('year')}: {t.get('buyer')} od {t.get('seller')} ({t.get('price_raw') or '-'})" for t in z_txs[:5]),
+                "source": "SOA Zámrsk – Pozemkové knihy České Petrovice (1589–1847).",
+                "epistemic": "doc" if has_doc_tx else "ocr-draft",
+                "scanFile": "",
+                "originalUrl": "",
             })
 
         houses_out.append({
@@ -1039,6 +1211,21 @@ def build_houses(c21_by_cp: dict[int, dict], church_coords: tuple[float, float])
     for p21 in domy["metadata"]["post_1921_and_evidencni"]["post_1921_cp"]:
         cnum = int(p21["cislo"])
         lat, lon = float(p21["lat"]), float(p21["lon"])
+        p21_tl = []
+        for ev in sorted(kronika_by_cp.get(cnum) or [], key=lambda x: (x.get("year") or 0, x.get("source_scan") or 0)):
+            ev_ep = ev.get("epistemic") or "ocr-draft"
+            if ev_ep not in ("doc", "ocr-draft", "ed"):
+                ev_ep = "ocr-draft"
+            p21_tl.append({
+                "year": str(ev.get("year") or ev.get("date_raw") or ""),
+                "owner": ev.get("title") or ev.get("category") or "Kronika",
+                "event": ev.get("description") or ev.get("title") or "",
+                "source": f"{ev['_source_label']} (sn. {ev.get('source_scan') or '-'})",
+                "sourceType": "verified" if ev_ep == "doc" else "ocr-draft",
+                "epistemic": ev_ep,
+                "scanFile": "",
+                "archiveUrl": "",
+            })
         houses_out.append({
             "id": f"cp{cnum}",
             "number": str(cnum),
@@ -1060,7 +1247,7 @@ def build_houses(c21_by_cp: dict[int, dict], church_coords: tuple[float, float])
             "description": f"Novostavba či dostavba čp. {cnum} vzniklá po sčítání lidu z 15. 2. 1921 (chybí v řadě archů 1921 čp. 1–160).",
             "statusStableCadastre": "Postaveno po r. 1921.",
             "cadastreSource": "ČÚZK RÚIAN 2026",
-            "timeline": [],
+            "timeline": p21_tl,
             "census": [],
             "documents": [],
         })
@@ -1126,6 +1313,7 @@ def build_houses(c21_by_cp: dict[int, dict], church_coords: tuple[float, float])
                 "event": "Titulní list matriky Nekoř 109-1 (1705) uvádí filiální kostel sv. Petra a Pavla v Petrovicích; podle Sommera (1836) stávající chrám postavili obyvatelé r. 1734.",
                 "source": "SOA HK, matrika sign. 109-1 (1705); J. G. Sommer (1836); NPÚ Památkový katalog 1000146326_0001.",
                 "sourceType": "verified",
+                "epistemic": "doc",
                 "scanFile": "assets/archives/matrika_109_1_1734_petersdorf.jpg",
                 "archiveUrl": ARON_M109_1_URL,
             },
@@ -1135,6 +1323,7 @@ def build_houses(c21_by_cp: dict[int, dict], church_coords: tuple[float, float])
                 "event": "Zřízení samostatné josefínské lokálie v květnu 1784 pod patronátem velkostatku Kyšperk (Letohrad); samostatná duchovní správa vedla matriky 23-2 až 23-8990 (po křestní knize 23-1 od r. 1770).",
                 "source": "SOA HK, farní úřad České Petrovice; Repertorium 23-1 (F. L. Kožischek?).",
                 "sourceType": "verified",
+                "epistemic": "doc",
                 "scanFile": "assets/archives/matrika_23_1_1770_s05.jpg",
                 "archiveUrl": ARON_M23_1_URL,
             },
@@ -1147,6 +1336,7 @@ def build_houses(c21_by_cp: dict[int, dict], church_coords: tuple[float, float])
                 "title": "Farnost Nekoř (109-1) a barokní kostel sv. Petra a Pavla",
                 "description": "Matrika Nekoř 109-1 (1705–1753) zachycuje petrovické křty před zřízením lokálie (5/1784); chrám je chráněn pod rejstř. č. ÚSKP 34598/6-4044.",
                 "source": "SOA HK, sign. 109-1; NPÚ ÚSKP 34598/6-4044 (1000146326_0001).",
+                "epistemic": "doc",
                 "scanFile": "assets/archives/matrika_109_1_1734_petersdorf.jpg",
                 "originalUrl": NPU_KOSTEL_URL,
             }
@@ -1202,11 +1392,110 @@ def build_boundaries(ku_rings: list[list[float]], is_approx: bool, church_coords
     }
 
 
+def load_matriky_nove_volumes_and_entries() -> tuple[list[dict], list[dict]]:
+    """Načte a sloučí všechny soubory data/matriky/*.json (13 nových svazků, 23_3310_p1+p2 sloučeny)."""
+    mat_dir = ROOT / "data" / "matriky"
+    if not mat_dir.exists():
+        return [], []
+    by_sign: dict[str, dict] = {}
+    entries_all: list[dict] = []
+    vol_order: list[str] = []
+    for p in sorted(mat_dir.glob("*.json")):
+        d = json.loads(p.read_text(encoding="utf-8"))
+        v = dict(d.get("volume") or {})
+        sign = str(v.get("sign") or p.stem)
+        es = d.get("entries") or []
+        entries_all.extend(es)
+        if sign not in by_sign:
+            vol_order.append(sign)
+            by_sign[sign] = dict(v)
+            by_sign[sign]["inspected_scans"] = sorted(set(x for x in (v.get("inspected_scans") or []) if isinstance(x, int)))
+            by_sign[sign]["verified_count"] = sum(1 for e in es if e.get("epistemic") == "doc")
+            by_sign[sign]["disputed_count"] = sum(1 for e in es if e.get("epistemic") == "doc_disputed")
+            by_sign[sign]["ocr_draft_only_count"] = sum(1 for e in es if e.get("epistemic") == "ocr-draft")
+            by_sign[sign]["protected_excluded_count"] = int(v.get("protected_excluded_count") or 0)
+        else:
+            cur = by_sign[sign]
+            insp = set(cur.get("inspected_scans") or [])
+            insp.update(x for x in (v.get("inspected_scans") or []) if isinstance(x, int))
+            cur["inspected_scans"] = sorted(insp)
+            sr0 = cur.get("scan_range") or [1, cur.get("total_scans") or 1]
+            sr1 = v.get("scan_range") or [1, v.get("total_scans") or 1]
+            cur["scan_range"] = [min(sr0[0], sr1[0]), max(sr0[1], sr1[1])]
+            cur["verified_count"] += sum(1 for e in es if e.get("epistemic") == "doc")
+            cur["disputed_count"] += sum(1 for e in es if e.get("epistemic") == "doc_disputed")
+            cur["ocr_draft_only_count"] += sum(1 for e in es if e.get("epistemic") == "ocr-draft")
+            cur["protected_excluded_count"] += int(v.get("protected_excluded_count") or 0)
+            if v.get("inspected_scans_summary"):
+                cur["inspected_scans_summary"] = (
+                    (cur.get("inspected_scans_summary") or "") + " | " + v["inspected_scans_summary"]
+                ).strip(" |")
+            if v.get("notes"):
+                cur["notes"] = ((cur.get("notes") or "") + " | " + v["notes"]).strip(" |")
+
+    # Seřadit chronologicky: přifařené 83-3, 109-8/13/14/15, pak petrovické 23-2..23-8990
+    preferred = ["83-3", "109-8", "109-13", "109-14", "109-15", "23-2", "23-3", "23-3310", "23-6333", "23-4", "23-6334", "23-5", "23-8990"]
+    rank = {s: i for i, s in enumerate(preferred)}
+    vols = [by_sign[s] for s in sorted(vol_order, key=lambda x: (rank.get(x, 99), x))]
+    return vols, entries_all
+
+
 def build_parish_registers() -> dict:
     path = ROOT / "data" / "matriky_1591_1784.json"
     if not path.exists():
-        return {"metadata": {}, "volumes": [], "surname_continuity": [], "entries": []}
-    return load_json("data/matriky_1591_1784.json")
+        base = {"metadata": {}, "volumes": [], "surname_continuity": [], "entries": []}
+    else:
+        base = load_json("data/matriky_1591_1784.json")
+    nove_vols, _ = load_matriky_nove_volumes_and_entries()
+    base_vols = list(base.get("volumes") or [])
+    seen_signs = {v.get("sign") for v in base_vols}
+    for nv in nove_vols:
+        if nv.get("sign") not in seen_signs:
+            # Kompaktní metadata pro přehled všech 18 svazků v parishRegistersData.volumes
+            nv_compact = {k: v for k, v in nv.items() if k != "inspected_scans"}
+            base_vols.append(nv_compact)
+            seen_signs.add(nv.get("sign"))
+    base["volumes"] = base_vols
+    meta = dict(base.get("metadata") or {})
+    meta["total_catalog_volumes"] = len(base_vols)
+    base["metadata"] = meta
+    return base
+
+
+def build_parish_registers_nove() -> dict:
+    nove_vols, nove_entries = load_matriky_nove_volumes_and_entries()
+    vols_compact = [{k: v for k, v in nv.items() if k != "inspected_scans"} for nv in nove_vols]
+    return {
+        "metadata": {
+            "project": "Nově vytěžené matriky Českých Petrovic a přifařených farností (1703–1942)",
+            "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "total_volumes": len(vols_compact),
+            "total_entries": len(nove_entries),
+            "verified_entries": sum(1 for e in nove_entries if e.get("epistemic") == "doc"),
+            "disputed_entries": sum(1 for e in nove_entries if e.get("epistemic") == "doc_disputed"),
+            "ocr_draft_entries": sum(1 for e in nove_entries if e.get("epistemic") == "ocr-draft"),
+        },
+        "volumes": vols_compact,
+        "entries": nove_entries,
+    }
+
+
+def build_neverejne_data() -> dict | None:
+    nev_data = ROOT / "neverejne" / "data"
+    farni_path = nev_data / "farni_kronika_protected.json"
+    if not farni_path.exists():
+        return None
+    farni_prot = json.loads(farni_path.read_text(encoding="utf-8"))
+    matriky_prot = []
+    for sign_slug in ("23_6333", "23_6334", "23_8990"):
+        mp = nev_data / f"matriky_{sign_slug}_protected.json"
+        if mp.exists():
+            matriky_prot.append(json.loads(mp.read_text(encoding="utf-8")))
+    return {
+        "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "farniKronikaProtected": farni_prot,
+        "matrikyProtected": matriky_prot,
+    }
 
 
 def build_references() -> dict:
@@ -1276,9 +1565,9 @@ def build_references() -> dict:
             "institutionEn": "State District Archives Ústí nad Orlicí (District Office Žamberk)",
             "institutionDe": "Staatliches Bezirksarchiv Ústí nad Orlicí (Bezirksamt Senftenberg)",
             "signature": "8 digitalizovaných svazků v ARON: 1869 (2 sv., 437 sn.: 139 + 298), 1880 (424 sn.), 1890 (431 sn.), 1900 (353 sn.), 1910 PO (11 sn.) & PZ (8 sn.), 1921 (286 sn., 143 archů, 467 přít. osob)",
-            "description": "Kompletně přepsáno sčítání 1910 PO/PZ (148 domů, 531 přítomných, 3 vrstvy inkoustu, 272 skotu) a 1921 (všech 143 domovních archů, 467 osob); u r. 1869 pořízen 17domovní vzorek.",
-            "descriptionEn": "100% transcribed 1910 PO/PZ (531 present, 3 ink layers) and 1921 census (143 sheets, 467 residents), plus 17-house 1869 sample.",
-            "descriptionDe": "Vollständig transkribiert: Zählungen 1910 (531 Einw.) und 1921 (143 Bögen, 467 Einw.) sowie 1869-Stichprobe.",
+            "description": "Kompletně přepsána jmenná sčítání 1869 (1 021 záp.), 1880 (1 115 záp.), 1890 (918 záp.), 1900 (714 záp.), 1910 PO/PZ (148 domů, 531 přítomných, 272 skotu) a 1921 (všech 143 domovních archů, 467 osob).",
+            "descriptionEn": "Transcribed nominal censuses 1869 (1,021), 1880 (1,115), 1890 (918), 1900 (714), 1910 PO/PZ (531 present), and 1921 (143 sheets, 467 residents).",
+            "descriptionDe": "Transkribierte Zählungen 1869 (1.021), 1880 (1.115), 1890 (918), 1900 (714), 1910 (531 Einw.) und 1921 (143 Bögen, 467 Einw.).",
             "url": ARON_1921_URL,
             "citationIso690": "STÁTNÍ OKRESNÍ ARCHIV ÚSTÍ NAD ORLICÍ. Fond Okresní úřad Žamberk: Sčítání lidu obce České Petrovice 1869, 1880, 1890, 1900, 1910 (PO inv. č. 529, PZ inv. č. 607) a 1921 (inv. č. 970) [online]. ARON SOA HK.",
         },
@@ -1399,7 +1688,7 @@ def build_references() -> dict:
             "description": "Doložený životní příběh obchodního příručího a vojína v záloze p. p. 5 narozeného ve Valašských Kloboukách čp. 476: pobyty Vrchlabí–Mladkov (1936)–Dobrošov–Zlín (1937), pobyt v Českých Petrovicích (1938–1939, vztah s Marthou Kothovou z čp. 7), zatčení v Braunschweigu 25. 3. 1940 (Heimtückegesetz), KZ Dachau a Neuengamme a smrt 3. 5. 1945 na vězeňské lodi Thielbek.",
             "descriptionEn": "Documented biography of commercial clerk and Army Reserve private František Bařinka (*1911 Valašské Klobouky): 1938–1939 stay in České Petrovice (relationship with Martha Kothová of No. 7), 1940 Gestapo arrest in Braunschweig, Dachau/Neuengamme, and death aboard SS Thielbek on 3 May 1945.",
             "descriptionDe": "Belegte Biographie des Handlungsgehilfen František Bařinka (*1911 Valašské Klobouky): 1938–1939 in Böhmisch Petersdorf (Beziehung mit Martha Koth Nr. 7), Verhaftung 1940, KZ Dachau/Neuengamme, Tod am 3. 5. 1945 auf der Thielbek.",
-            "url": "Barinka/pribeh_frantiska_barinky.md",
+            "url": "obyvatele.html#person=p_frantisek_barinka_1911",
             "citationIso690": "BERKA, Karel a kol. Biografická rekonstrukce Františka Bařinky (1911–1945) dle SOkA Zlín (inv. č. 63, spis M 2/45), KZ Dachau/Neuengamme a rodinné dokumentace (NomadBarinka.pdf) [online]. 2026.",
         },
         {
@@ -1421,6 +1710,126 @@ def build_references() -> dict:
             "descriptionDe": "Forschungsagenda für Grundbücher der Herrschaft Geiersberg/Kyšperk, Stabiles Kataster 1840 und Nachkriegschroniken.",
             "url": "docs/archivni_dotazy.md",
             "citationIso690": "CESKE PETROVICE ARCHIVE PROJECT. Přehled archivních dotazů k nedigitalizovaným fondům (docs/archivni_dotazy.md) [online]. 2026.",
+        },
+        {
+            "id": "ref_soupis_1651",
+            "category": "archivy",
+            "typeLabel": "Berní & církevní soupis",
+            "typeLabelEn": "1651 Religious Census",
+            "typeLabelDe": "Untertanenverzeichnis 1651",
+            "year": "1651",
+            "title": "Soupis poddaných podle víry z roku 1651 – Hradecko-Bydžovsko (PETROVICE ČESKÝ, str. 538–542)",
+            "titleEn": "Register of Subjects According to Religion 1651 – Hradec & Bydžov Regions (PETROVICE ČESKÝ)",
+            "titleDe": "Verzeichnis der Untertanen nach dem Glauben 1651 – Königgrätzer Kreis (Böhmisch Petersdorf)",
+            "institution": "Národní archiv Praha (Státní ústřední archiv, edice SÚA)",
+            "institutionEn": "National Archives Prague (SÚA Edition)",
+            "institutionDe": "Nationalarchiv Prag (SÚA-Edition)",
+            "signature": "SÚA Praha: Soupis poddaných podle víry z r. 1651 – Hradecko-Bydžovsko, díl II, str. 538–542 (21v–26r), č. 79–212 (86 domácností, 212 poddaných)",
+            "description": "Kompletní seznam 212 poddaných Českých Petrovic nad cca 11 let (100 % katolíci) s věkem, stavem a provázáním 45 příjmení na předfarní matriky 1591–1784.",
+            "descriptionEn": "Complete register of 212 subjects (all Catholics, aged 11–75) in 86 households linked to the 1591–1784 parish registers.",
+            "descriptionDe": "Vollständiges Verzeichnis von 212 Untertanen (100 % katholisch, 11–75 Jahre) in 86 Haushalten, verknüpft mit den Matriken 1591–1784.",
+            "url": "docs/sonda_soupis_1651.md",
+            "citationIso690": "ZAHRADNÍKOVÁ, Marie; ŠTREJNOVÁ, Eva (ed.). Soupis poddaných podle víry z roku 1651. Hradecko-Bydžovsko. Praha: Státní ústřední archiv, 2000, s. 538–542.",
+        },
+        {
+            "id": "ref_desky_zemske_kutna_hora",
+            "category": "archivy",
+            "typeLabel": "Zemské desky & královské listiny",
+            "typeLabelEn": "Bohemian Land Tablets & Royal Charters",
+            "typeLabelDe": "Böhmische Landtafel & Königliche Urkunden",
+            "year": "1357–1601",
+            "title": "Desky zemské větší (1357–1601), hraniční pře AČ 30 (1557) & mincmistrovské akty Kutné Hory (1513)",
+            "titleEn": "Bohemian Land Tablets (1357–1601), 1557 Boundary Suit & Kutná Hora Mintmaster File (1513)",
+            "titleDe": "Böhmische Landtafel (1357–1601), Grenzstreit 1557 & Kuttenberger Münzmeister-Akten (1513)",
+            "institution": "Národní archiv Praha & SOkA Kutná Hora",
+            "institutionEn": "National Archives Prague & District Archives Kutná Hora",
+            "institutionDe": "Nationalarchiv Prag & Bezirksarchiv Kuttenberg",
+            "signature": "DZV 2, 3, 6, 19, 42, 43, 45, 47, 62, 84, 130 (G31: „wes Petrowicze czeske“ 1601), 176; AČ 30 (1557); Kutná Hora (listiny 1513, 1536)",
+            "description": "Raně novověké převody panství Žampach a Kyšperk od pánů z Potštejna přes Valdštejny ke Stubenbergům a nejstarší výslovná zmínka vsi v Deskách zemských r. 1601.",
+            "descriptionEn": "Early modern Land Tablet entries tracing Žampach and Kyšperk estates from the Potštejn/Žampach lords to Waldstein and Stubenberg (1601 sale naming 'wes Petrowicze czeske').",
+            "descriptionDe": "Landtafeleinträge zu den Herrschaften Žampach und Geiersberg inkl. des Verkaufs von 1601 mit expliziter Nennung von ‚wes Petrowicze czeske‘.",
+            "url": "docs/sonda_desky_zemske_a_kutna_hora_1357_1601.md",
+            "citationIso690": "NÁRODNÍ ARCHIV PRAHA; SOkA KUTNÁ HORA. Fond Desky zemské větší (DZV 2–176) & Archiv města Kutná Hora (listiny 1513–1536) [rukopis/kopie].",
+        },
+        {
+            "id": "ref_zamrsk_pozemkove_knihy",
+            "category": "archivy",
+            "typeLabel": "Pozemkové knihy",
+            "typeLabelEn": "Manorial Land Books",
+            "typeLabelDe": "Grundbücher (Herrschaft Geiersberg)",
+            "year": "1589–1847",
+            "title": "Pozemkové knihy pro České Petrovice (SOA v Hradci Králové – pracoviště Zámrsk, 509 skenů)",
+            "titleEn": "Land Ownership Registers for České Petrovice (Zámrsk Archives, 1589–1847, 509 scans)",
+            "titleDe": "Grundbücher für Böhmisch Petersdorf (Archiv Zámrsk, 1589–1847, 509 Aufnahmen)",
+            "institution": "SOA v Hradci Králové / pracoviště Zámrsk",
+            "institutionEn": "State Regional Archives Zámrsk",
+            "institutionDe": "Staatliches Gebietsarchiv Zámrsk",
+            "signature": "Zámrsk archív / Pozemkové knihy (509 skenů; 277 folií, 577 transakcí převážně česky vedených gruntovních zápisů 1589–1739)",
+            "description": "Knihy kupních smluv a splátek selských gruntů, mlýnů a chalup ve vsi Petrovice České (od r. 1589/1594: Wopnar, Pögl, Wagner, Adler, Schroller, Rapuda).",
+            "descriptionEn": "Farmstead, mill and cottage purchase ledgers (277 folios, 577 transactions predominantly in Czech, 1589–1739) indexed with TužkaOCR and visually verified.",
+            "descriptionDe": "Überwiegend tschechisch geführte Grundbücher (277 Folien, 577 Transaktionen, 1589–1739) über Käufe von Bauerngütern, Mühlen und Chaluppen.",
+            "url": "docs/sonda_pozemkove_knihy_zamrsk_1589_1739.md",
+            "citationIso690": "STÁTNÍ OBLASTNÍ ARCHIV V ZÁMRSKU. Velkostatek Kyšperk – Pozemkové knihy pro ves Petrovice České (1589–1847) [rukopis, 509 skenů].",
+        },
+        {
+            "id": "ref_kroniky_a_recepty_petrovice",
+            "category": "archivy",
+            "typeLabel": "Kroniky, receptář & mapy",
+            "typeLabelEn": "Municipal & Parish Chronicles, Recipes, Maps",
+            "typeLabelDe": "Gemeinde- & Pfarrchronik, Rezeptbuch & Pläne",
+            "year": "1706–1945",
+            "title": "Německá obecní pamětní kniha (164 str.), historická část Farní kroniky (≤ 1945), Německé recepty (108 str.) & Dolečkova mapa 1930/1945",
+            "titleEn": "German Municipal Chronicle (164 pp.), Parish Chronicle (≤ 1945 section), Recipe Book (108 pp.) & Doleček House Plans 1930/1945",
+            "titleDe": "Gemeindegedenkbuch (164 S.), Pfarrgedenkbuch (bis 1945), Rezeptbuch (108 S.) & Häuserpläne W. Doleček 1930/1945",
+            "institution": "SOkA Ústí nad Orlicí, Farní úřad České Petrovice & soukromé archivní předlohy",
+            "institutionEn": "District Archives Ústí nad Orlicí, Local Parish & Private Archival Copies",
+            "institutionDe": "Bezirksarchiv Ústí nad Orlicí, Pfarramt & Privatsammlungen",
+            "signature": "N.kr. 001–164 (kronikář J. Schubert 1929–1932); Petr.far.kron. (historická část do r. 1945); REC. německy 001–108; Mapa W. E. Doleček 1930/1945",
+            "description": "Kronikářská svědectví o historii obce, pomníku padlých v 1. sv. válce (32 jmen), duchovních (1778–1945), učitelích (1706–1936), adresáři 1931 (454 obyv.) i lidové kultuře.",
+            "descriptionEn": "Primary village chronicles recording the WWI memorial (32 names), parish priests (1778–1945), teachers (1706–1936), 1931 house directory (454 residents) and local cuisine.",
+            "descriptionDe": "Primärchroniken zu den Gefallenen des 1. Weltkriegs (32 Namen), Seelsorgern (1778–1945), Lehrern (1706–1936), Häuserverzeichnis 1931 (454 Ew.) und Alltagskultur.",
+            "url": "docs/vytah_kroniky_nemecka_a_farni.md",
+            "citationIso690": "OBECNÍ ÚŘAD & FARNÍ ÚŘAD ČESKÉ PETROVICE. Německá obecní pamětní kniha (1929–1932) a Pamětní kniha lokálie/fary Böhmisch Petersdorf (historická část 1838–1945) [rukopis].",
+        },
+        {
+            "id": "ref_tistena_bohemika_kysperk",
+            "category": "literatura",
+            "typeLabel": "Edice, schematismy & tisk",
+            "typeLabelEn": "Historical Topography, Schematisms & Press",
+            "typeLabelDe": "Topographien, Schematismen & Schulpresse",
+            "year": "1848–1946",
+            "title": "F. Palacký (Popis Král. českého 1848), Příruční kniha 1850, Schematismus velkostatků 1893 & Freie Schul-Zeitung",
+            "titleEn": "Palacký Topography 1848, Judicial Guide 1850, Estate Schematism 1893 & Freie Schul-Zeitung",
+            "titleDe": "Palacký Topographie 1848, Gerichtshandbuch 1850, Großgrundbesitz-Schematismus 1893 & Freie Schul-Zeitung",
+            "institution": "Národní digitální knihovna (NDK)",
+            "institutionEn": "Czech National Digital Library (NDK)",
+            "institutionDe": "Tschechische Digitale Nationalbibliothek (NDK)",
+            "signature": "Palacký 1848 (s. 155: 154 domů / 910 obyv.); Příruční kniha 1850 (okr. Králíky); Schematismus 1893 (s. 719–720); Freie Schul-Zeitung (str. 17)",
+            "description": "Tištěné statistické, správní a vlastivědné opory k panství Kyšperk a dvojtřídní německé škole v Českých Petrovicích.",
+            "descriptionEn": "Printed 19th-century statistical, judicial, estate and educational references for the Kyšperk domain and České Petrovice.",
+            "descriptionDe": "Gedruckte Quellen des 19. Jahrhunderts zur Herrschaft Geiersberg und zur zweiklassigen Volksschule in Böhmisch Petersdorf.",
+            "url": "docs/inventar_zdroju_2026_tuzkaocr.md",
+            "citationIso690": "PALACKÝ, František. Popis Králowstwí Českého. Praha: J. G. Kalve, 1848, s. 155; TITTL, Hynek. Schematismus velkostatků v království Českém. Praha, 1894, s. 719–720.",
+        },
+        {
+            "id": "ref_velkostatek_kysperk_nad352",
+            "category": "archivy",
+            "typeLabel": "Archivní pomůcka & fond",
+            "typeLabelEn": "Estate Inventory & Domain Fonds",
+            "typeLabelDe": "Herrschaftsinventar & Archivbestand",
+            "year": "1568–1946",
+            "title": "Velkostatek Kyšperk (Letohrad) 1568–1946 – inventář AP 531 (NAD 352, 4 sv., 1 279 str.)",
+            "titleEn": "Kyšperk (Geiersberg) Estate 1568–1946 – Archival Inventory No. 531 (NAD 352, 4 vols., 1,279 pp.)",
+            "titleDe": "Großgrundbesitz Geiersberg 1568–1946 – Archivinventar Nr. 531 (NAD 352, 4 Bde., 1.279 S.)",
+            "institution": "SOA v Hradci Králové / pracoviště Zámrsk",
+            "institutionEn": "State Regional Archives Zámrsk",
+            "institutionDe": "Staatliches Gebietsarchiv Zámrsk",
+            "signature": "NAD 352, AP 531 (sv. I–IV); mj. inv. č. 15133 (1606–1685), 15146 (1686–1738), 1711–1712 (AI 970–971, 1738–1883), 1727 (svatební smlouvy 1818–1846), 14270–14272 (kostelní účty 1728–1920), 5673 (hraniční kordon 1831)",
+            "description": "Kompletně indexovaný 4svazkový inventář panství Kyšperk odhalující návazné gruntovní knihy po r. 1738, robotní rejstříky, účty farního kostela a kartonové spisy Českých Petrovic i Čiháku.",
+            "descriptionEn": "Full 4-volume estate inventory OCR-indexed and visually checked for České Petrovice and Čihák, bridging pre-1739 land books to 1883 and cataloging parish, tax, border cordon (1831) and court files.",
+            "descriptionDe": "Vollständig indexiertes 4-bändiges Herrschaftsinventar für Böhmisch Petersdorf und Čihák: Anschluss-Grundbücher 1738–1883, Eheverträge, Kirchenrechnungen, Grenzkordon 1831 und Amtsakten.",
+            "url": "docs/sonda_velkostatek_kysperk_nad352.md",
+            "citationIso690": "STÁTNÍ OBLASTNÍ ARCHIV V ZÁMRSKU. Velkostatek Kyšperk (Letohrad) 1568–1946, NAD 352, archivní pomůcka č. 531, sv. I–IV (inventář, 1966).",
         },
     ]
 
@@ -1468,6 +1877,14 @@ def build_references() -> dict:
                         {"title": "Regionální tisk a turistika (1898–1946)", "url": "docs/regionalni_tisk_a_turistika.md", "note": "MUDr. J. Moravec, menšinová škola 1923, Kašparova chata 1936"},
                         {"title": "Hraniční soudní pře 16. stol. na trojmezí (MZA Brno)", "url": "Soudni pre/README_Soudni_pre_o_hranice_16_stoleti_MZA.md", "note": "Trojmezí Čech, Moravy a Kladska, Helwig 1561, ZDO 1511/1531"},
                         {"title": "Badatelský průvodce & seznam nedigitalizovaných fondů", "url": "docs/badatelsky_pruvodce_ceske_petrovice.md", "note": "Přímé ARON odkazy, glosář a pojistka proti homonymům"},
+                        {"title": "Inventář nových archivních zdrojů 2026 & TužkaOCR předzpracování", "url": "docs/inventar_zdroju_2026_tuzkaocr.md", "note": "Přehled 6 045 souborů (12,3 GB) a metodika práce s [ocr-draft]"},
+                        {"title": "Sonda: Soupis poddaných podle víry 1651 (212 poddaných)", "url": "docs/sonda_soupis_1651.md", "note": "86 domácností, věk 11–75 let a kontinuita 45 příjmení"},
+                        {"title": "Výtah: Německá obecní kronika (164 str.) a Farní kronika (≤ 1945)", "url": "docs/vytah_kroniky_nemecka_a_farni.md", "note": "Padlí 1914–1918, duchovní do r. 1945, učitelé i adresář domů r. 1931"},
+                        {"title": "Sonda: Pozemkové knihy SOA Zámrsk (1589–1847, 509 str.)", "url": "docs/sonda_pozemkove_knihy_zamrsk_1589_1739.md", "note": "Grunty od r. 1589/1594 (Jíra Wopnar, Pögl, Ruth, Šroller, Adler)"},
+                        {"title": "Sonda: Desky zemské (1357–1601) a Kutná Hora (1513)", "url": "docs/sonda_desky_zemske_a_kutna_hora_1357_1601.md", "note": "Spor mincmistra Jana z Potštejna a prodej Kyšperka r. 1601"},
+                        {"title": "Sonda: Německé recepty, dobové snímky a Dolečkovy mapy", "url": "docs/sonda_recepty_a_vsedni_den.md", "note": "108 str. receptáře, hasiči 1914, říjen 1938 a plán čp. 1–162"},
+                        {"title": "Sonda: Sčítání lidu 1869, 1880, 1890 a 1900 (1 645 snímků)", "url": "docs/sonda_scitani_1869_1900_tuzkaocr.md", "note": "TužkaOCR index 1,9 mil. znaků, vývoj tkalcovství a vizuální ověření"},
+                        {"title": "Průvodce & sonda: Velkostatek Kyšperk NAD 352 (1568–1946, 1 279 str.)", "url": "docs/sonda_velkostatek_kysperk_nad352.md", "note": "Inv. č. gruntovnic 1606–1883, svatebních smluv, kostela a kordonu 1831"},
                     ],
                 },
                 {
@@ -1477,6 +1894,10 @@ def build_references() -> dict:
                         {"title": "Konsolidovaná databáze domů čp. 1–160 (1771–1921)", "url": "data/domy_1771_1921.json", "note": "Sloučený datový korpus pro jednotlivá popisná čísla"},
                         {"title": "Předfarní matriky Českých Petrovic (1591–1784)", "url": "data/matriky_1591_1784.json", "note": f"{parish_verified} ověřených zápisů z matrik Bartošovice, Lukavice & Nekoř"},
                         {"title": "Nálezy ze soudních pří 16. století (MZA ARON)", "url": "Soudni pre/data/mza_nalezy.json", "note": f"{len(mza.get('mza_records_verified_in_aron', []))} ověřených archivních záznamů"},
+                        {"title": "Soupis poddaných podle víry 1651 – Petrovice český", "url": "data/soupis_1651.json", "note": "212 osob v 86 domácnostech s normalizací příjmení [ed]"},
+                        {"title": "Adresní soupis domů čp. 1–162 ke 30. 9. 1931 (Německá kronika)", "url": "data/adresni_soupis_1931.json", "note": "162 domů, přesně 454 obyvatel [doc] z N.kr. 105–107"},
+                        {"title": "Německá obecní pamětní kniha Českých Petrovic (strukturovaný korpus)", "url": "data/kroniky/nemecka_kronika.json", "note": "23 kapitol, 595 událostí ke 162 čp., 91 duchovních/učitelů"},
+                        {"title": "Farní pamětní kniha Českých Petrovic – historická část (≤ 1945)", "url": "data/kroniky/farni_kronika_public.json", "note": "37 historických kapitol a 37 záznamů domů (poválečné odděleno mimo Git)"},
                     ],
                 },
             ],
@@ -1487,6 +1908,7 @@ def build_references() -> dict:
             "civilRegisters": len(src["aron_civil_registers"]),
             "censuses": len(src["aron_censuses"]),
             "otherArchivalUnits": len(src["aron_other_archival_units"]),
+            "tuzkaOcrCollections2026": 8,
             "krameriusMzk": len(src["mzk_kramerius_sources"]),
             "krameriusSvkHk": len(src["svkhk_kramerius_sources"]),
         },
@@ -1504,19 +1926,52 @@ def write_js(path: Path, header: str, decl: str, obj, compact: bool = False) -> 
     print(f"Wrote {path.relative_to(ROOT)} ({path.stat().st_size / 1024:.1f} KB)")
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description="Generátor datových JS modulů pro web České Petrovice")
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="Ověří resolve_pracovni_dir() a načtení vstupů bez zápisu do data/*.js",
+    )
+    args = parser.parse_args(argv)
+
+    pracovni_dir = resolve_pracovni_dir()
+    print(f"PRACOVNI_DIR: {pracovni_dir} (exists={pracovni_dir.exists()})")
+
     c21_by_cp = load_all_1921_sheets()
+    if args.check:
+        # Read-only kontrola ostatních vstupů bez síťových volání a bez zápisu JS
+        domy = load_json("data/domy_1771_1921.json")
+        s69 = load_json("pracovni/s1869_sampled.json")["houses"]
+        s10 = load_json("pracovni/s1910_complete.json")
+        ruian_raw = load_json("pracovni/ruian_622702.json")
+        src = load_json("data/archival_sources.json")
+        mza = load_json("Soudni pre/data/mza_nalezy.json")
+        parish = build_parish_registers()
+        parish_nove = build_parish_registers_nove()
+        poly2 = fit_poly2_3857_to_5514(ruian_raw["buildings"])
+        print(
+            f"CHECK OK: domy={len(domy.get('houses', []))}, s69={len(s69)}, "
+            f"s10_po={len(s10['population']['rows'])}, ruian={len(ruian_raw['buildings'])}, "
+            f"sources={len(src['aron_parish_registers'])}, mza={len(mza.get('mza_records_verified_in_aron', []))}, "
+            f"parish_entries={len(parish.get('entries', []))}, parish_nove={len(parish_nove.get('entries', []))}, poly2_rmse={poly2['rmseM']} m"
+        )
+        return
+
     ku_rings, is_approx, church_coords = fetch_ruian_boundary_and_church()
     houses = build_houses(c21_by_cp, church_coords)
     boundaries = build_boundaries(ku_rings, is_approx, church_coords)
     refs = build_references()
     parish = build_parish_registers()
+    parish_nove = build_parish_registers_nove()
+    neverejne_obj = build_neverejne_data()
 
     write_js(
         ROOT / "data" / "houses.js",
-        "// Automaticky generováno skriptem tools/build_web_data.py – České Petrovice (170 mapových objektů, 467 obyv. 1921)",
+        "// Automaticky generováno skriptem tools/build_web_data.py – České Petrovice (170 mapových objektů, sčítání 1869–1921)",
         "housesData",
         houses,
+        compact=True,
     )
     write_js(
         ROOT / "data" / "boundaries.js",
@@ -1532,11 +1987,28 @@ def main() -> None:
     )
     write_js(
         ROOT / "data" / "parish_registers.js",
-        "// Automaticky generováno skriptem tools/build_web_data.py – Předfarní matriky Českých Petrovic (1591–1784)",
+        "// Automaticky generováno skriptem tools/build_web_data.py – Předfarní matriky Českých Petrovic (1591–1784) & metadata 18 svazků",
         "parishRegistersData",
         parish,
         compact=len(parish.get("entries") or []) > 800,
     )
+    write_js(
+        ROOT / "data" / "parish_registers_nove.js",
+        "// Automaticky generováno skriptem tools/build_web_data.py – Nově vytěžené matriky (1703–1942, 13 svazků)",
+        "parishRegistersNoveData",
+        parish_nove,
+        compact=True,
+    )
+    if neverejne_obj is not None:
+        nev_web_dir = ROOT / "neverejne" / "web"
+        nev_web_dir.mkdir(parents=True, exist_ok=True)
+        write_js(
+            nev_web_dir / "neverejne_data.js",
+            "// Automaticky generováno skriptem tools/build_web_data.py – NEVEŘEJNÁ DATA (mimo Git, pod ochrannou lhůtou)",
+            "neverejneData",
+            neverejne_obj,
+            compact=True,
+        )
 
 
 if __name__ == "__main__":

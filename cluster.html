@@ -19,7 +19,7 @@
         </a>
         <div>
           <h1 class="text-lg sm:text-xl font-extrabold font-heading text-slate-900 leading-none">Laboratoř propojování osob</h1>
-          <p class="text-xs text-amber-900/80 font-medium">České Petrovice (Böhmisch Petersdorf) • Matriky 1591–1784 (6 knih) &amp; Sčítání 1869–1921</p>
+          <p class="text-xs text-amber-900/80 font-medium">České Petrovice (Böhmisch Petersdorf) • Matriky 1591–1942 (18 knih) &amp; Sčítání 1869–1921</p>
         </div>
       </div>
 
@@ -58,8 +58,11 @@
           <button data-cluster-filter-btn="verified" onclick="setClusterFilter('verified')" class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-300 font-bold cursor-pointer">⭐ Biografické</button>
           <button data-cluster-filter-btn="multi" onclick="setClusterFilter('multi')" class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-300 font-bold cursor-pointer">🔗 Více záznamů</button>
           <button data-cluster-filter-btn="bridges" onclick="setClusterFilter('bridges')" class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-300 font-bold cursor-pointer">🌉 Mosty přes knihy</button>
-          <button data-cluster-filter-btn="parish" onclick="setClusterFilter('parish')" class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-300 font-bold cursor-pointer">📜 Matriky 1591–1784</button>
+          <button data-cluster-filter-btn="parish" onclick="setClusterFilter('parish')" class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-300 font-bold cursor-pointer">📜 Matriky 1591–1942</button>
         </div>
+        <select id="cluster-source-filter" onchange="setClusterSourceFilter(this.value)" class="w-full px-3 py-1.5 rounded-xl border border-amber-300 text-xs bg-white font-bold">
+          <option value="all">Všechny prameny (sčítání 1869–1921 &amp; 18 matrik)</option>
+        </select>
         <div id="cluster-list-count" class="text-[11px] font-bold text-slate-600"></div>
         <div id="cluster-list-container" class="space-y-1.5 max-h-[540px] overflow-y-auto pr-1"></div>
       </div>
@@ -68,14 +71,14 @@
 
     <section id="panel-review" class="hidden space-y-4">
       <div class="p-4 bg-amber-50 rounded-2xl border border-amber-200 text-xs">
-        <strong>Metodika revize (doc vs. prob):</strong> Níže jsou automaticky nalezení kandidátní jmenovci napříč matrikami (1591–1784) a sčítáními (1869–1921). Potvrďte skutečnou shodu osoby, případně rozlište možný 2. sňatek od mezigeneračního jmenovce (otec / syn).
+        <strong>Metodika revize (doc vs. prob):</strong> Níže jsou automaticky nalezení kandidátní jmenovci napříč matrikami (1591–1942) a sčítáními (1869–1921). Potvrďte skutečnou shodu osoby, případně rozlište možný 2. sňatek od mezigeneračního jmenovce (otec / syn).
       </div>
       <div id="review-pairs-container" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
     </section>
 
     <section id="panel-typology" class="hidden parchment-card p-5 rounded-2xl border border-amber-200 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-lg font-extrabold font-heading">Typologické rozložení osob &amp; rodů v čase (1591–1921)</h2>
+        <h2 class="text-lg font-extrabold font-heading">Typologické rozložení osob &amp; rodů v čase (1591–1942)</h2>
         <div id="typology-selected-box" class="text-xs text-slate-700 bg-amber-50 px-3 py-1.5 rounded-lg border border-amber-200">Klikněte na libovolný bod pro detail osoby.</div>
       </div>
       <div id="typology-legend" class="flex flex-wrap gap-2"></div>
@@ -100,12 +103,13 @@
 
     <section id="panel-timeline" class="hidden parchment-card p-5 rounded-2xl border border-amber-200 space-y-3">
       <h2 class="text-lg font-extrabold font-heading">Časová osa dochovaných pramenů podle popisných čísel (1771–1921)</h2>
-      <p class="text-xs text-slate-600">Zobrazuje souvislost záznamů pro klíčová stavení od matriky 23-1 přes přečíslování 1805/1806, sčítání 1869 a 1910 až po kompletní přepis 1921.</p>
+      <p class="text-xs text-slate-600">Zobrazuje souvislost záznamů pro klíčová stavení od matriky 23-1 přes přečíslování 1805/1806 a sčítání 1869, 1880, 1890, 1900, 1910 až po kompletní přepis 1921.</p>
       <canvas id="timeline-canvas" width="1100" height="500" class="w-full rounded-xl border border-amber-200"></canvas>
     </section>
   </main>
 
   <script src="data/cluster_dataset.js"></script>
+  <script src="data/cluster_records_ext.js"></script>
   <script src="data/houses.js"></script>
   <script src="data/people.js"></script>
   <script src="cluster_app.js"></script>

@@ -1,0 +1,1472 @@
+{
+  "meta": {
+    "source_book": "farni-kronika",
+    "title": "Farní pamětní kniha České Petrovice (Memorabilia Localiae Petersdorfensis)",
+    "archive_originator": "Římskokatolická farnost České Petrovice (založena před generální vizitací r. 1838)",
+    "era_scope": "<= 1945",
+    "total_scans": 221,
+    "inspected_scans": [
+      5, 6, 7, 8, 9, 15, 16, 18, 19, 20,
+      21, 22, 25, 26, 27, 28, 29, 30, 31, 32,
+      33, 46, 47, 48, 49, 50, 51, 52, 53, 71,
+      73, 76, 77, 78, 79, 80, 81, 82, 83, 84,
+      85, 86, 87, 88, 99, 100, 101, 102, 103, 106,
+      107, 108, 109, 110, 111, 112, 113, 114, 115, 116,
+      117, 118, 119, 120, 122, 125, 130, 131, 132, 133,
+      136, 137, 138, 139, 140, 141, 142, 143, 144, 145,
+      146, 147, 150, 155, 156, 168, 174, 175, 176, 177,
+      178, 179, 180, 181, 182, 183, 184, 185, 186, 187,
+      188, 221
+    ],
+    "excluded_protected_scans": [
+      19, 26, 27, 28, 29, 30, 31, 32,
+      47, 48, 49, 50,
+      137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147,
+      176
+    ],
+    "partial_protected_scans": [
+      46, 53, 99, 111, 114, 186, 188, 221
+    ],
+    "notes": "Veřejný korpus obsahuje výhradně historické kapitoly, události u čp. a posloupnost duchovních/učitelů do roku 1945. Všechny poválečné záznamy, domovní soupis obyvatel a jména poválečných osob jsou uloženy výhradně v neverejne/data/farni_kronika_protected.json. Snímek 180 (kniha str. 324) byl vizuálně ověřen jako čistě historický (1879/1921–1924; chybný letopočet 20. století v OCR draftu byl omylem přepsaný z 'im Jahre 1879')."
+  },
+  "chapters": [
+    {
+      "id": "fk_ch_01_front_visitations",
+      "source_book": "farni-kronika",
+      "title_orig": "Memorabilium Localiae Petersdorfensis — Kanonische Visitationen (1838–1875)",
+      "title_cs": "Titulní listy a zápisy kanonických vizitací (1838–1875)",
+      "era": "1838–1875",
+      "scan_start": 1,
+      "scan_end": 4,
+      "book_pages": "přídeští / nečísl.",
+      "epistemic": "ocr-draft",
+      "summary_cs": "Úvodní vazba pamětní knihy místní lokálie v Českých Petrovicích a připsané potvrzovací doložky biskupských a vikariátních vizitací z let 1838–1875 (biskup Karel Boroměj Hanl, vikáři Anton Buchtel, B. Kuhn, Johann Hördler).",
+      "key_facts": [
+        "První kanonická generální vizitace zapsána ve Mladkově (Wichstadtl) dne 23. 6. 1838 biskupem Karlem Hanlem.",
+        "Generální vizitace přímo v Českých Petrovicích (Böhm. Petersdorf) dne 4. 6. 1850.",
+        "Pravidelné roční vikariátní vizitace v letech 1839–1875."
+      ],
+      "linked_cps": []
+    },
+    {
+      "id": "fk_ch_02_inhalt",
+      "source_book": "farni-kronika",
+      "title_orig": "Inhalt (I.–VII. Abtheilung)",
+      "title_cs": "Obsah a tematická osnova farní pamětní knihy",
+      "era": "1838",
+      "scan_start": 5,
+      "scan_end": 5,
+      "book_pages": "1",
+      "epistemic": "doc",
+      "summary_cs": "Původní sedmidílná osnova kroniky: I. Topografie, obyvatelé a majitelé panství Kyšperk (str. 3–13); II. Lokálie a faráři (str. 41–123); III. Kostel a náboženské památky (str. 135–151); IV. Škola a učitelé (str. 201–209); V. Chudinské zaopatření (str. 259); VI. Rozmanitosti (str. 283); VII. Abecední rejstřík (str. 343).",
+      "key_facts": [
+        "Chronologicko-věcná struktura v sedmi oddílech (Abtheilung I–VII).",
+        "Založeno před kanonickou vizitací v červnu 1838."
+      ],
+      "linked_cps": []
+    },
+    {
+      "id": "fk_ch_03_topography_inhabitants",
+      "source_book": "farni-kronika",
+      "title_orig": "I. Abtheilung A–B: Topographie & Einwohner von Böhmisch Petersdorf",
+      "title_cs": "Místopis Českých Petrovic, zemědělství, tkalcovství a povaha obyvatel",
+      "era": "ca 1838",
+      "scan_start": 6,
+      "scan_end": 9,
+      "book_pages": "3–6",
+      "epistemic": "doc",
+      "summary_cs": "Geografický popis horské vsi v panství Kyšperk u hranic s Kladskem, drsné klima, chudá půda (oves, brambory, len), absence ovocných stromů, popis nuzné stravy tkalců (ovesný chléb ze 2/3 ovsa a 1/3 žita, brambory, bramborová kořalka) a nárůst nemanželských dětí připisovaný 14 mužům c. k. pohraniční stráže (Gränzwache).",
+      "key_facts": [
+        "Vzdálenost: 20 mil od Prahy, 8 od Hradce Králové, 2 od Kyšperka, 1,5 od Králík, Senftenbergu a Mittelwalde.",
+        "Přifařená osada Čihák (Tschihak) patřila k žamberskému panství.",
+        "1/6 polí osázena bramborami; hlavní výdělek tvoří námezdní tkalcovství (Lohnweberey), len a máslo.",
+        "V obci stanicovalo 14 příslušníků c. k. pohraniční stráže (k. k. Gränzwache)."
+      ],
+      "linked_cps": []
+    },
+    {
+      "id": "fk_ch_04_geyersberg_lords",
+      "source_book": "farni-kronika",
+      "title_orig": "I. Abtheilung C: Reihenfolge der Besitzer der Herrschaft Geyersberg",
+      "title_cs": "Posloupnost majitelů panství Kyšperk (1393–1932)",
+      "era": "1393–1932",
+      "scan_start": 10,
+      "scan_end": 14,
+      "book_pages": "7–13",
+      "epistemic": "ocr-draft",
+      "summary_cs": "Dějiny vrchností kyšperského panství od arcibiskupa Jana z Jenštejna (1393, hrad Hradisko) přes Vřesovce, Žampachy, Valdštejny (1597), Žerotíny, Kolovraty, Harrachy, Bredy (do 1766), Cavriani, Marcolini (do 1834), Nimptsche (do 1875) až po Stubenbergy (Anna † 1916, Karl † 1928, Josef † 1932, Ernst od 1932).",
+      "key_facts": [
+        "Hraběnka Anna Maria Marcolini roz. Cavriani zemřela 27. 5. 1834 v Praze ve věku 43 let.",
+        "Rozdělení panství v roce 1815 mezi sestry Alžbětu a Annu Marii Cavriani.",
+        "Terezie z Nimptsche († 11. 6. 1875 u Merana, pohřbena v Častohoticích) odkázala Kyšperk dceři Anně hraběnce ze Stubenbergu (1830–1916)."
+      ],
+      "linked_cps": []
+    },
+    {
+      "id": "fk_ch_05_patronesses_cholera_1831",
+      "source_book": "farni-kronika",
+      "title_orig": "I. Abtheilung D: Andenken über Anna Maria Gräfin Marcolini & Theresia Gräfin Nimptsch",
+      "title_cs": "Dobrodiní hraběnek Marcolini a Nimptsch, cholera 1831 a úmrtí Anny ze Stubenbergu",
+      "era": "1815–1916",
+      "scan_start": 15,
+      "scan_end": 16,
+      "book_pages": "14–15",
+      "epistemic": "doc",
+      "summary_cs": "Soupis zásluh patronky Anny Marie Marcolini: stavba 4 nových škol včetně českopetrovické, oprava hrozící věže a střechy kostela v Č. Petrovicích, podpora při epidemii asijské cholery od 13. 11. 1831 (100 teplých dek, Rumfordova polévka pro 500 chudých denně po 3 měsíce — v Petrovicích na choleru nikdo nezemřel). Dále školní stavby hraběnky Terezie z Nimptsche (Celné 1840, Lukavice 1845) a vlepený úmrtní obrázek Anny ze Stubenbergu († 17. 2. 1916).",
+      "key_facts": [
+        "Epidemie cholery na panství Kyšperk od 13. 11. 1831: v Českých Petrovicích bylo mnoho nemocných, ale nikdo nezemřel.",
+        "Hraběnka Marcolini nechala strhnout hrozící věž kostela v Č. Petrovicích, postavit novou a celou střechu nově pokrýt.",
+        "Vlepená pamětní smuteční kartička (česky): Anna hraběnka ze Stubenbergů roz. Nimptsch (* 22. 3. 1830 Vídeň, † 17. 2. 1916 Kyšperk)."
+      ],
+      "linked_cps": []
+    },
+    {
+      "id": "fk_ch_06_patroness_1848",
+      "source_book": "farni-kronika",
+      "title_orig": "I. Abtheilung D (Fortsetzung): Schulstiftung und Wirren 1848–1849",
+      "title_cs": "Pokračování památky hraběnky Terezie z Nimptsche (1848–1849)",
+      "era": "1845–1849",
+      "scan_start": 17,
+      "scan_end": 17,
+      "book_pages": "16",
+      "epistemic": "ocr-draft",
+      "summary_cs": "Zápis lokalisty Franze Keprty o každoročním obdarování chudých školáků punčochami a obuví na celém panství a o zkalení patrončina mateřského smýšlení nepokoji let 1848–1849.",
+      "key_facts": [
+        "Každoroční podpora nejchudších školních dětí zimní obuví a punčochami."
+      ],
+      "linked_cps": []
+    },
+    {
+      "id": "fk_ch_07_munich_1938_1940",
+      "source_book": "farni-kronika",
+      "title_orig": "I. Abtheilung A (Fortsetzung): Staatsgrenzenänderung 1938, Protektorat 1940, Einwohner 1939",
+      "title_cs": "Připojení k Říši 1938, bunkry na Adamu, sloučení s Čihákem a obyvatelstvo 1939",
+      "era": "1937–1940",
+      "scan_start": 18,
+      "scan_end": 18,
+      "book_pages": "25",
+      "epistemic": "doc",
+      "summary_cs": "Po Mnichovské dohodě (říjen 1938) byla státní hranice posunuta na západ ke Klášterci; dům Orličky čp. 3 (Rudolf Schroller) byl přičleněn k obci jako 'Böhm. Petersdorf – Adlerdörfel Nr. 3' (Felzmannův mlýn zůstal v ČSR). V březnu 1940 vznikla policejní hranice protektorátu a Čihák byl politicky připojen k Českým Petrovicím. Popis výstavby pohraničních bunkrů na Adamu (1937) a statistika obyvatelstva ke konci roku 1939.",
+      "key_facts": [
+        "Dům Orličky čp. 3 (Rudolf Schroller) připojen jako Adlerdörfel Nr. 3 (nezaměňovat s petrovickým čp. 3!).",
+        "Konec roku 1939 — České Petrovice: 376 obyv. (367 kat., 4 evang., 3 badatelé Bible, 2 čsl.; 358 Němců, 18 Čechů).",
+        "Konec roku 1939 — Čihák: 57 kat. obyv. (52 Němců, 5 Čechů); celkem obě obce 433 obyv."
+      ],
+      "linked_cps": []
+    },
+    {
+      "id": "fk_ch_08_localie_district_censuses",
+      "source_book": "farni-kronika",
+      "title_orig": "II. Abtheilung A: Lokaliedistrikt Böhmisch Petersdorf & Volkszählungen 1910, 1921",
+      "title_cs": "Dějiny lokálie (1706, 1778, 1787), sčítání lidu 1910 a 1921 a válečná demografie",
+      "era": "1706–1921",
+      "scan_start": 20,
+      "scan_end": 22,
+      "book_pages": "41–43",
+      "epistemic": "doc",
+      "summary_cs": "Odtržení od kyšperské/lukavické farnosti r. 1706 k Nekoři; r. 1778 stavba dřevěné lokálie a složení 1 000 zl. fundace pro exjezuitu Johanna Thomase; v říjnu 1787 ustaven první samostatný lokalista Joseph Hanus a přifařen Čihák. Sčítání 1836 (B. Petersdorf 154 domů / 842 duší + c. k. celnice; Čihák 25 domů / 117 duší), 1910 (531 + 94 = 625 katolíků) a 1921 (465 + 85 = 550 obyv., 547 katolíků).",
+      "key_facts": [
+        "Matriky 1783–1836: 1 479 narozených vs. 1 308 zemřelých (přirozený přírůstek +171).",
+        "Sčítání 1910: České Petrovice 531, Čihák 94 (celkem 625, 100 % katolíků).",
+        "Sčítání 15. 2. 1921: České Petrovice 465, Čihák 85 (celkem 550; pouze 1 dočasně usazený zaměstnanec vystoupil z církve)."
+      ],
+      "linked_cps": ["25"]
+    },
+    {
+      "id": "fk_ch_09_war_economy_character",
+      "source_book": "farni-kronika",
+      "title_orig": "Populationsbewegung 1914–1920, Not 1923 & De incolarum charactere",
+      "title_cs": "Populační pohyb 1914–1920, pád marky 1923 a latinské zrcadlo povahy farníků",
+      "era": "1914–1923",
+      "scan_start": 23,
+      "scan_end": 24,
+      "book_pages": "44–45",
+      "epistemic": "ocr-draft",
+      "summary_cs": "Statistika křtů (59), úmrtí (93) a sňatků (26) v letech 1914–1920, ztráta práce v Mittelwalde po pádu německé marky r. 1923 a ostrý latinský exkurz administrátora Chládka 'De incolarum charactere' o sporech s nájemci farních polí.",
+      "key_facts": [
+        "1914–1920: 59 křtů proti 93 pohřbům (přirozený úbytek -34).",
+        "1921: ceny lnu 6–7 Kč/kg (sedlákům se dařilo dobře, tkalcům a domkářům zle).",
+        "1923: 1 Kč = 1 000 marek, nezaměstnanost a státní podpory."
+      ],
+      "linked_cps": ["25"]
+    },
+    {
+      "id": "fk_ch_10_census_1931_summary",
+      "source_book": "farni-kronika",
+      "title_orig": "De incolarum charactere (Schluss) & Volkszählung 1931",
+      "title_cs": "Závěr latinského popisu fary a výsledek sčítání lidu 1931",
+      "era": "1924–1931",
+      "scan_start": 25,
+      "scan_end": 25,
+      "book_pages": "46",
+      "epistemic": "doc",
+      "summary_cs": "Závěr latinské stížnosti na vlhkou a studenou farní budovu (čp. 25) a záznam sčítání lidu z r. 1931: České Petrovice 443 obyvatel, Čihák 70 obyvatel.",
+      "key_facts": [
+        "Sčítání 1931 dle farní kroniky: České Petrovice 443 obyv., Čihák 70 obyv."
+      ],
+      "linked_cps": ["25"]
+    },
+    {
+      "id": "fk_ch_11_rectory_1778_1807",
+      "source_book": "farni-kronika",
+      "title_orig": "II. Abtheilung B: Lokalie Gebäude (1778, 1807, Beschreibung 1838)",
+      "title_cs": "Stavba dřevěné budovy lokálie/fary (čp. 25) v r. 1778 a její popis",
+      "era": "1778–1838",
+      "scan_start": 33,
+      "scan_end": 33,
+      "book_pages": "55",
+      "epistemic": "doc",
+      "summary_cs": "Budova postavená obcí r. 1778 ze dřeva 29 kroků západně od kostela byla původně tak nízká, že v ní vysoký muž stěží stál; r. 1807 byla zvednuta, dostala větší okna a omítku. Podrobný popis z r. 1838 (kamenný balkon o 9 stupních, 2 obytné světnice).",
+      "key_facts": [
+        "1778: výstavba dřevěné fary čp. 25 obcí.",
+        "1807: zvýšení budovy a zvětšení oken."
+      ],
+      "linked_cps": ["25"]
+    },
+    {
+      "id": "fk_ch_12_rectory_repairs_1838_1924",
+      "source_book": "farni-kronika",
+      "title_orig": "Lokalie Gebäude: Reparaturen 1844–1924",
+      "title_cs": "Stavební vývoj a opravy fary čp. 25 (1838–1924)",
+      "era": "1838–1924",
+      "scan_start": 34,
+      "scan_end": 45,
+      "book_pages": "56–67",
+      "epistemic": "ocr-draft",
+      "summary_cs": "Skleník lokalisty Prokopetze (před 1838), generální oprava a nová kuchyňská pec za Keprty (1844–1845), přestavba vlhkých pokojů z kamene za Šabaty (1874) a z cihel za Víša (1881), opravy za Smíška (1905–1915) a dramatické svědectví administrátora Chládka o krutých zimách 1921–1924.",
+      "key_facts": [
+        "1844: patronka Terezie z Nimptsche vyslala polírka Franze Tomanna k opravě fary.",
+        "1874 a 1881: nahrazení shnilých dřevěných zdí kamenem a cihlami kvůli houbě a vlhkosti.",
+        "1921–1924: podlahy v kuchyni opraveny 1922, kachlová kamna ze zámku Kyšperk 1921, kruté vánice v zimách 1921–1924."
+      ],
+      "linked_cps": ["25"]
+    },
+    {
+      "id": "fk_ch_13_rectory_1926_1945",
+      "source_book": "farni-kronika",
+      "title_orig": "Elektrisches Licht in der Pfarre (1926–1927) & Protokol o stavu fary (13. 8. 1945)",
+      "title_cs": "Elektrifikace fary (1926–1927) a úřední protokol o stavu budovy z 13. 8. 1945",
+      "era": "1926–1945",
+      "scan_start": 46,
+      "scan_end": 46,
+      "book_pages": "68",
+      "epistemic": "doc",
+      "summary_cs": "Instalace elektrického osvětlení do pokoje a předsíně fary v prosinci 1926 a do kuchyně r. 1927. Doslovný protokol sepsaný na vyzvání biskupské konzistoře dne 13. 8. 1945 (č. 4187) o dezolátním stavu neobyvatelné fary čp. 25 (shnilé podlahy, popraskané zdivo, rozbitá okna, přenesení duchovní správy do Klášterce).",
+      "key_facts": [
+        "Prosinec 1926 / 1927: elektrifikace fary čp. 25.",
+        "13. 8. 1945: komisionální protokol podepsaný správním komisařem Josefem Voksou, farářem Rudolfem Klugem a biskupským komisařem Josefem Jakubcem (poválečná poznámka o opisu vyčleněna do neveřejné části)."
+      ],
+      "linked_cps": ["25"]
+    },
+    {
+      "id": "fk_ch_14_garden_1836_1927",
+      "source_book": "farni-kronika",
+      "title_orig": "II. Abtheilung C: Lokalie Garten (1836–1927)",
+      "title_cs": "Farní zahrada u čp. 25: zřícení brány 1843 a opravy plotu (1847–1927)",
+      "era": "1836–1927",
+      "scan_start": 51,
+      "scan_end": 53,
+      "book_pages": "75–77",
+      "epistemic": "doc",
+      "summary_cs": "Popis zeleninové a květinové zahrady (založena 1836), zřícení zděné brány naproti chalupě Götschlichově r. 1843 (téměř zasypalo dceru kramáře Antona Beiera), nový pletený plot z roku 1847 (s pomocí čiháckého kamene) a pozdější opravy plotu v letech 1907, 1921 a 1927. (Poválečná část sn. 53 vyčleněna do neveřejného korpusu.)",
+      "key_facts": [
+        "1843: zřícení zděné brány farní zahrady u domu Götschlicha; dcera kramáře Antona Beiera unikla o vlásek smrti.",
+        "1907, 1921 a 1927: nové oplocení zahrady nákladem patronátu."
+      ],
+      "linked_cps": ["25"]
+    },
+    {
+      "id": "fk_ch_15_farm_buildings",
+      "source_book": "farni-kronika",
+      "title_orig": "II. Abtheilung D: Lokalie Wirthschaftsgebäude (1803–1924)",
+      "title_cs": "Hospodářské budovy u fary čp. 25 (1803–1924)",
+      "era": "1803–1924",
+      "scan_start": 54,
+      "scan_end": 58,
+      "book_pages": "87–91",
+      "epistemic": "ocr-draft",
+      "summary_cs": "Popis stájí, dřevníků a stodoly postavených obcí r. 1803 (stodolu přistavěl na vlastní náklad lokalista Ullrich), nová stáj se sýpkou vystavěná farářem Johannem Hermannem v letech 1885–1888 a postupný úpadek objektů za pronájmu polí v letech 1905–1924.",
+      "key_facts": [
+        "1803: stavba chléva pro 3 krávy, konírny a kůlen obcí; stodolu postavil lokalista Joseph Ullrich.",
+        "1885–1888: nová stáj se sýpkou za faráře Hermanna.",
+        "Farář Smíšek (1905–1916) platil nekořskému faráři Otokaru Radoušovi roční pacht 120 K."
+      ],
+      "linked_cps": ["25"]
+    },
+    {
+      "id": "fk_ch_16_fassions_realities",
+      "source_book": "farni-kronika",
+      "title_orig": "II. Abtheilung E: Lokalie Realitäten & Fassion (1869–1877)",
+      "title_cs": "Majetek fary a farní fase z let 1876–1877",
+      "era": "1869–1877",
+      "scan_start": 59,
+      "scan_end": 61,
+      "book_pages": "103–108",
+      "epistemic": "ocr-draft",
+      "summary_cs": "Úřední fase příjmů a vydání nově zřízené fary v Českých Petrovicích (1876–1877, čistý výnos 418 zl. 10,5 kr.) a zápis o vkladní knížce č. 229 z výkupních zbytků (1869).",
+      "key_facts": [
+        "Čistý roční příjem farního beneficia stanoven r. 1877 na 460 zl. 82 kr."
+      ],
+      "linked_cps": ["25"]
+    },
+    {
+      "id": "fk_ch_17_income_wood_dispute",
+      "source_book": "farni-kronika",
+      "title_orig": "II. Abtheilung F: Lokalie Einkünfte, Holzzufuhr-Streit & Ablösung (1829–1853)",
+      "title_cs": "Příjmy lokalisty, spor o dovoz deputátního dřeva (1829–1852) a výkup naturálií",
+      "era": "1788–1853",
+      "scan_start": 62,
+      "scan_end": 72,
+      "book_pages": "109–119",
+      "epistemic": "ocr-draft",
+      "summary_cs": "Podrobný rozpis příjmů duchovního (208 zl. z náboženského fondu, 6 sudů piva, 20 sáhů dřeva, kolední vejce, 6 liber másla, příspěvek Čiháku 24 zl.). Rozsáhlá dokumentace sporů s petrovickými sedláky o dovoz 20 sáhů dřeva z Mladkovského revíru (1829–1830) a odepření dodávek v revolučních letech 1848–1849, vyřešené vyšší komisí r. 1852. Výkup naturálií 10. 12. 1852.",
+      "key_facts": [
+        "Snímek 71 [doc]: jednání o výkupu 10. 12. 1852 se za obec účastnili starosta Josef Küllner (čp. 100), výborové Emanuel Schroller (čp. 13) a Johann Pesenberger (čp. 145) a náhradník Emanuel Beier (čp. 149).",
+        "Obec odmítala v letech 1848–1851 dovážet tvrdé dřevo ze 3 hodiny vzdáleného Mladkovského revíru; okresní hejtmanství v Žamberku 2. 7. 1852 uložilo náhradu."
+      ],
+      "linked_cps": ["13", "100", "145", "149"]
+    },
+    {
+      "id": "fk_ch_18_parish_elevation_1855",
+      "source_book": "farni-kronika",
+      "title_orig": "Erhebung der Lokalie zur Pfarre (1854–1855)",
+      "title_cs": "Povýšení českopetrovické lokálie na samostatnou faru (1855)",
+      "era": "1854–1855",
+      "scan_start": 73,
+      "scan_end": 75,
+      "book_pages": "120–122",
+      "epistemic": "ocr-draft",
+      "summary_cs": "Žádost lokalisty Franze Keprty z 6. 1. 1854 kvůli neudržitelné drahotě a kongrui 300 zl., komisionální řízení 3. 8. 1855 a výnos Ministerstva kultu a vyučování ze 14. 9. 1855 o povýšení lokálie na faru (kongrua 400 zl. C. M., snímek 73 [doc]). Dne 24. 10. 1855 byl Franz Keprta v Hradci Králové investován jako 1. farář.",
+      "key_facts": [
+        "14. 9. 1855 (sn. 73 [doc]): ministerský výnos č. 13815 o zřízení fary v Českých Petrovicích.",
+        "24. 10. 1855 (sn. 73 [doc]): Franz Keprta investován prvním samostatným farářem."
+      ],
+      "linked_cps": ["25"]
+    },
+    {
+      "id": "fk_ch_19_clergy_bios_1706_1924",
+      "source_book": "farni-kronika",
+      "title_orig": "II. Abtheilung G: Reihefolge der Lokalisten und Pfarrer (1706–1924)",
+      "title_cs": "Biografie lokalistů, farářů a administrátorů (1706–1924) a elektrifikace obce (1920)",
+      "era": "1706–1924",
+      "scan_start": 76,
+      "scan_end": 87,
+      "book_pages": "123–134",
+      "epistemic": "doc",
+      "summary_cs": "Souvislé životopisné medailony duchovních od P. Johanna Thomase po administrátora Franze Chládka (1920–1924). Obsahuje unikátní '20 rčení' faráře Franze Keprty († 1866), zápisy o školství v letech 1920–1924, české menšinové škole, pozemkové reformě (1919), rekvizici zvonů, zavedení elektrického proudu v obci r. 1920 a hyperinflaci marky r. 1923.",
+      "key_facts": [
+        "Rekvizice kostelních zvonů za 1. světové války (1 větší, 1 menší a sanktusník).",
+        "1920: zavedení elektrického osvětlení do domů v dolní části obce (4 sedláci), fara a kostel zpočátku vynechány.",
+        "1. 9. 1920: odchod řídícího Fridolina Schiela do penze do Lichkova po 28 letech služby; ztráty obyvatel na válečných půjčkách.",
+        "1920/21: zřízení české menšinové třídy se 17 dětmi (7 ze Zadního Dolu)."
+      ],
+      "linked_cps": ["24", "25", "27", "28", "40"]
+    },
+    {
+      "id": "fk_ch_20_church_1734",
+      "source_book": "farni-kronika",
+      "title_orig": "III. Abtheilung: Kirche zu Böhmisch Petersdorf (1734)",
+      "title_cs": "Stavba kostela sv. Petra a Pavla (1734)",
+      "era": "1734",
+      "scan_start": 88,
+      "scan_end": 88,
+      "book_pages": "135",
+      "epistemic": "doc",
+      "summary_cs": "Zápis o vystavění kamenného kostela sv. Petra a Pavla v r. 1734 petrovickými osadníky podle plánu nekořského faráře Kiliana Sachera (z prodeje obecních luk); na vnitřní zařízení (3 oltáře a křížová cesta) nejvíce přispěl bývalý mlynář Anton Scholz (vulgo Puchamüller). Chronogram nad presbytářem udává rok 1734.",
+      "key_facts": [
+        "1734: výstavba kostela sv. Petra a Pavla; latinský chronogram nad presbytářem.",
+        "Donátor vnitřního vybavení: Anton Scholz vulgo Puchamüller."
+      ],
+      "linked_cps": []
+    },
+    {
+      "id": "fk_ch_21_church_interior_1793_1858",
+      "source_book": "farni-kronika",
+      "title_orig": "Beschreibung der Kirche, Glocken, Orgel & Emporien-Streit (1793–1858)",
+      "title_cs": "Popis kostela, zvonů (1703, 1801), varhan (1793), renovací 1843–1856 a sporu o empory",
+      "era": "1703–1858",
+      "scan_start": 89,
+      "scan_end": 98,
+      "book_pages": "136–145",
+      "epistemic": "ocr-draft",
+      "summary_cs": "Inventář 4 zvonů (nejstarší z r. 1703, 200 liber; velký z r. 1801 od Mikuláše Antona Schneidera z Hradce Králové, 450 liber), věžních hodin (dar Ludmilly Ullrichové 400 zl.), varhan z r. 1793 a tří dřevěných oltářů. Obnova křížové cesty, parament a oltářů farářem Keprtou (1843–1856, štafír Johann a Dominik Umlauf z Kyšperka). Dramatický spor s obcí o odstranění nebezpečných dřevěných bočních empor (1857–1858).",
+      "key_facts": [
+        "1851–1853: štafírování bočních a hlavního oltáře Johannem a Dominikem Umlaufovými z Kyšperka.",
+        "1857–1858: odstranění zchátralých bočních empor (původem ze starého mladkovského kostela) po rekursním řízení u okresního a krajského úadu."
+      ],
+      "linked_cps": []
+    },
+    {
+      "id": "fk_ch_22_church_organ_bells_1859_1926",
+      "source_book": "farni-kronika",
+      "title_orig": "Musikantenchor, Orgel 1859, Spenden 1908–1926 & neue Glocken 1922",
+      "title_cs": "Nová kruchta a oprava varhan (1859), rekvizice zvonů a dary farníků (1908–1926)",
+      "era": "1859–1926",
+      "scan_start": 99,
+      "scan_end": 103,
+      "book_pages": "146–150",
+      "epistemic": "doc",
+      "summary_cs": "Stavba nové kruchty místními tesaři (Franz Schroller, Franz a Peter Krause) a oprava varhan rokytnickým varhanářem Georgem Španelem (1859; píšťaly uloženy u Leopolda Oppela v čp. 28). Opravení varhan pražským varhanářem Hubičkou (1908), dary soch a mešního náčiní (1909–1926), rekvizice 3 zvonů (318 kg) za světové války a pořízení dvou nových zvonů z Chomutova r. 1922 (kmotři Karl a Anna Luxovi čp. 74).",
+      "key_facts": [
+        "1857–1859: součástky kostelních varhan uschovány na půdě domu čp. 28 (Leopold Oppel).",
+        "1918–1923: dary parament od Rosy Swobodové (čp. 94), Rosy Beierové (čp. 149) a Anny Luxové (čp. 76).",
+        "7. 5. 1922: svěcení nových zvonů sv. Anny (42 kg) a P. Marie (24 kg), kmotři z čp. 74."
+      ],
+      "linked_cps": ["28", "74", "76", "94", "149"]
+    },
+    {
+      "id": "fk_ch_23_church_annals_1927_1936",
+      "source_book": "farni-kronika",
+      "title_orig": "Kirchenanschaffungen 1927–1936 & 200-jähriges Kirchenjubiläum 1934",
+      "title_cs": "Opravy kostela (1926–1936) a oslava 200. výročí posvěcení kostela (21. 10. 1934)",
+      "era": "1926–1936",
+      "scan_start": 134,
+      "scan_end": 136,
+      "book_pages": "221–223",
+      "epistemic": "ocr-draft",
+      "summary_cs": "Nová eternitová střecha kostela (1926, pokrývač Bruckner z Červené Vody), štafírování hlavního oltáře (1928, Hörnich z Bartošovic), vyzdění Božího hrobu (1933) a slavnost 200 let kostela dne 21. 10. 1934 zakončená v hostinci Ferdinanda Páchy (snímek 136 [doc]).",
+      "key_facts": [
+        "1926: pokrytí kostela tmavošedým eternitem.",
+        "Snímek 136 [doc]: 21. 10. 1934 oslava 200 let kostela za účasti P. Hattwiche z Hory Matky Boží a slavnost u hostinského Ferdinanda Páchy (báseň J. Fr. Schuberta).",
+        "Snímek 136 [doc]: 2. 7. 1936 kanonická vizitace."
+      ],
+      "linked_cps": []
+    },
+    {
+      "id": "fk_ch_24_monuments_church_scholz",
+      "source_book": "farni-kronika",
+      "title_orig": "Religiöse Standbilder A–B (Kreuz bei der Kirche, Scholzes Kreuz)",
+      "title_cs": "Drobné sakrální památky A–B: Kříž u kostela (1774) a Scholzův kříž",
+      "era": "1774–1899",
+      "scan_start": 104,
+      "scan_end": 106,
+      "book_pages": "151–153",
+      "epistemic": "ocr-draft",
+      "summary_cs": "Kamenný kříž u hřbitovní zdi z r. 1774 od domkáře a obchodníka plátnem Franze Matěíčka (oprava r. 1849 a 1899) a dřevěný Scholzův kříž na pozemku Davida Schreibera (snímek 106 [doc]).",
+      "key_facts": [
+        "1774: kamenný kříž u kostela zřízen Franzem Mateischekem (chronogram 1774).",
+        "Snímek 106 [doc]: dřevěný Scholzův kříž s plechovým korpusem na pozemku Davida Schreibera."
+      ],
+      "linked_cps": []
+    },
+    {
+      "id": "fk_ch_25_monuments_c_to_l",
+      "source_book": "farni-kronika",
+      "title_orig": "Religiöse Standbilder C–L (inkl. St.-Anna-Statue, St. Johann 1723, Adamskapelle 1821)",
+      "title_cs": "Katalog křížů, soch a kaplí C–L v Českých Petrovicích (1723–1912)",
+      "era": "1723–1912",
+      "scan_start": 107,
+      "scan_end": 115,
+      "book_pages": "155–171",
+      "epistemic": "doc",
+      "summary_cs": "Podrobný popis památek vázaných ke konkrétním gruntům (čp. 47/44 socha sv. Anny 1745; čp. 69 Adlerův kříž 1774; čp. 149 Loučení Krista 1800; čp. 104 socha Nejsvětější Trojice 1774; čp. 57 Bílé kříž 1801; čp. 84 socha sv. Jana Nepomuckého u hranice 1723; čp. 99 Bittnerův kříž; čp. 44 Morawkova mariánská socha 1836; čp. 23/122 Adamsova kaple 1821/1912). (Poválečné přípisy na sn. 111 a 114 vyčleněny do neveřejné části.)",
+      "key_facts": [
+        "Opraveno čtení oproti OCR na sn. 113: 'Bittners Kreuz' na pozemku Antona Bittnera čp. 99.",
+        "Opraveno čtení oproti OCR na sn. 111: nápis na Bílém kříži u čp. 57 zní 'J. H. M. 1801'.",
+        "Adamsova kaple na pozemku čp. 122 postavena r. 1821 Antonem Beyerem z čp. 23, obnovena 1912 (Anton Doleček)."
+      ],
+      "linked_cps": ["23", "44", "47", "57", "69", "84", "99", "104", "122", "149"]
+    },
+    {
+      "id": "fk_ch_26_monuments_m_to_p_and_cihak",
+      "source_book": "farni-kronika",
+      "title_orig": "Religiöse Standbilder M–P & St.-Anna-Kapelle in Tschihak (1787–1922)",
+      "title_cs": "Kříže a sochy M–P (čp. 132, 152, 149, 150/28) a kaple sv. Anny v Čiháku",
+      "era": "1787–1922",
+      "scan_start": 116,
+      "scan_end": 122,
+      "book_pages": "173–185",
+      "epistemic": "ocr-draft",
+      "summary_cs": "Páchův kříž z r. 1787 (čp. 132), Glaserova mariánská socha (čp. 152), Beierova socha sv. Jana z r. 1803 (čp. 149), Umlaufův kříž z r. 1799 (zřízen z čp. 150, stál u čp. 28). Stavba kaple sv. Anny v Čiháku v letech 1848–1849 na pozemku Vinzenze Schreibera (čihácké čp. 11), posvěcení 23. 10. 1851 (sn. 121) a obnova 1910–1922 (sn. 122 [doc]).",
+      "key_facts": [
+        "Opraveno čtení sn. 120 [doc]: čihácký hostinský a kameník Vinzenz Schreiber měl v Čiháku čp. 11 (nikoli 91).",
+        "Opraveno čtení sn. 122 [doc]: pradědeček hostinského Emila Schiela věnoval r. ca 1900 nadační kapitál 200 K uložený ve spořitelně v Českých Petrovicích."
+      ],
+      "linked_cps": ["28", "132", "149", "150", "152"]
+    },
+    {
+      "id": "fk_ch_27_monuments_cihak_crosses",
+      "source_book": "farni-kronika",
+      "title_orig": "Religiöse Standbilder Q–R in Tschihak (1732, 1777)",
+      "title_cs": "Dřevěné kříže v Čiháku (1732, 1777)",
+      "era": "1732–1838",
+      "scan_start": 123,
+      "scan_end": 124,
+      "book_pages": "191–193",
+      "epistemic": "ocr-draft",
+      "summary_cs": "Popis dvou dřevěných křížů v přifařené osadě Čihák (Tschihak): kříž z r. 1777 u usedlosti Franze Lata (čihácké čp. 22/12) a kříž Antona Sauera z r. 1732 (čihácké čp. 17).",
+      "key_facts": [
+        "Oba záznamy náleží výhradně k přifařené osadě Čihák (Tschihak), nikoli k domům v Českých Petrovicích."
+      ],
+      "linked_cps": []
+    },
+    {
+      "id": "fk_ch_28_school_building_1831",
+      "source_book": "farni-kronika",
+      "title_orig": "IV. Abtheilung: Lokalie Schule (Neubau 1831)",
+      "title_cs": "Výstavba nové kamenné školy v Českých Petrovicích (1830–1831, čp. 27)",
+      "era": "1830–1831",
+      "scan_start": 125,
+      "scan_end": 125,
+      "book_pages": "201",
+      "epistemic": "doc",
+      "summary_cs": "Náhrada staré dřevěné školy novou jednopatrovou kamennou budovou před kostelem (čp. 27): v přízemí byt učitele (2 pokoje, klenutá kuchyň, komora), v patře prostorná učebna; nad vchodem německý chronogram s letopočtem 1831.",
+      "key_facts": [
+        "1831: dokončena kamenná škola čp. 27 nákladem vrchnosti a přiškolených obcí.",
+        "Nápis nad dveřmi: 'DIesz sChenkt eIne gVte MVtter Ihren kLeInen sChVzVnterthanen hIer aVs LIebe.'"
+      ],
+      "linked_cps": ["27"]
+    },
+    {
+      "id": "fk_ch_29_school_cihak_income",
+      "source_book": "farni-kronika",
+      "title_orig": "Schulbibliothek (1847), Expositurschule Čihák (1905/06) & Einkünfte des Lehrers",
+      "title_cs": "Školní knihovna (1847), zimní škola v Čiháku (1905/06) a příjmy učitele",
+      "era": "1798–1924",
+      "scan_start": 126,
+      "scan_end": 129,
+      "book_pages": "202–206",
+      "epistemic": "ocr-draft",
+      "summary_cs": "Vysvěcení školy 23. 6. 1831, založení školní knihovny (1847), zřízení zimní poboční školy v Čiháku spolkem Deutscher Bund (1905/1906), podrobná kalkulace příjmů učitele (72 školních dětí, 131 zl. 53 kr.) a odepření snopů za zvonění proti bouřkám učiteli Andreasi Faltusovi v letech 1848–1849.",
+      "key_facts": [
+        "23. 6. 1831: slavnostní vysvěcení školy vikářem Josephem Ullrichem za přítomnosti hraběnky Marcolini.",
+        "1905/1906: zimní škola v Čiháku (1. 11. – 31. 3., 3× týdně)."
+      ],
+      "linked_cps": ["27"]
+    },
+    {
+      "id": "fk_ch_30_teachers_1706_1936",
+      "source_book": "farni-kronika",
+      "title_orig": "Reihefolge der Petersdorfer Schullehrer (1706–1936)",
+      "title_cs": "Posloupnost učitelů a řídících školy (1706–1936)",
+      "era": "1706–1936",
+      "scan_start": 130,
+      "scan_end": 133,
+      "book_pages": "209–212",
+      "epistemic": "doc",
+      "summary_cs": "Úplný přehled místních učitelů od Katzera (ca 1706, učil ve vlastním stavení a uprchl pro dluhy do Pruska), Josepha Wagnera (1732–1786), Antona Wagnera (1786–1807, systemizace školy komisařem Rößlerem r. 1789), Antona Wiesnera (1807–1827, původem z Heroltic/Herautz na panství Ruda n. Mor.), Andrease Faltuse (1827–1871) až po Josefa Bittnera a pomocné učitele v letech 1928–1936.",
+      "key_facts": [
+        "1732: postavena první nová školní budova a ustanoven místní rodák Joseph Wagner.",
+        "1789: škola systemizována komisařem Rößlerem (opraveno z OCR 'Rösylen').",
+        "1807: Anton Wiesner z Heroltic (Herautz) na Moravě (nikoli z Jamného).",
+        "1925/26: dočasně jednotřídka pro úbytek dětí; 1. 2. 1926 opět dvoutřídka."
+      ],
+      "linked_cps": ["27"]
+    },
+    {
+      "id": "fk_ch_31_poor_relief",
+      "source_book": "farni-kronika",
+      "title_orig": "V. Abtheilung: Armenverpflegung in Petersdorf (1834–1919)",
+      "title_cs": "Chudinské zaopatření, hudební licence a odkazy chudým (1834–1919)",
+      "era": "1834–1919",
+      "scan_start": 148,
+      "scan_end": 151,
+      "book_pages": "259–262",
+      "epistemic": "ocr-draft",
+      "summary_cs": "Zřízení samostatného obecního chudinského ústavu v Českých Petrovicích (1834, zásluhou rychtáře Floriana Luxe zavedeny příjmy z hudebních licencí 30 kr.), nadace c. k. kabinetního sekretáře Franze Gilberta Luxe (300 zl., 1853), polního biskupa Leonarda (500 zl., 1860) a Antona Luxe z Jedliny čp. 1 (50 zl., 1866 — snímek 150 [doc]). Obligace 900 K upsaná na III. válečnou půjčku a zadlužená v žamberské spořitelně.",
+      "key_facts": [
+        "Od r. 1834 uděloval hudební licence za 30 kr. pro chudé místní lokalista.",
+        "Snímek 150 [doc]: Anton Lux z Jedliny čp. 1 († 28. 1. 1866) odkázal petrovickým chudým 50 zl."
+      ],
+      "linked_cps": []
+    },
+    {
+      "id": "fk_ch_32_varia_1805_1847",
+      "source_book": "farni-kronika",
+      "title_orig": "VI. Abtheilung: Manigfaltiges — Hungerjahre 1805–1806 & 1843–1847",
+      "title_cs": "Rozmanitosti: hladový rok 1805–1806 a katastrofy sucha, mokra a bramborové sněti (1843–1847)",
+      "era": "1804–1847",
+      "scan_start": 152,
+      "scan_end": 156,
+      "book_pages": "283–287",
+      "epistemic": "ocr-draft",
+      "summary_cs": "Podrobné svědectví o neúrodě 1804–1806 (sníh 10. 10. 1805 zasypal úrodu na poli, mlácení zmrzlého obilí, válečné zmatky 1805) a o klimatických extrémech 1843 (extrémní sucho, vyschly studny), 1844 (neustálé deště a chlad), 1845–1847 (bramborová sněť a hladomor) a požáru kláštera na Hoře Matky Boží (7./8. 8. 1846, snímky 155–156 [doc]).",
+      "key_facts": [
+        "10. 10. 1805: časný sníh zasypal úrodu v horách; sklízelo se až na konci listopadu pod sněhem.",
+        "Snímek 155 [doc]: v horkém a suchém létě 1843 vyschly všechny studny v okolí, pouze vodovodní pramen fary dával skromně vodu.",
+        "Snímek 156 [doc]: r. 1847 měřice brambor přes 5 zl., žito až 25 zl.; žebrající prosili o kousek chleba nebo jediný brambor."
+      ],
+      "linked_cps": ["25"]
+    },
+    {
+      "id": "fk_ch_33_varia_1838_1924",
+      "source_book": "farni-kronika",
+      "title_orig": "Papsttum, Revolution 1848, Krieg 1866, Generalvisitationen & Umsturz 1918",
+      "title_cs": "Události v říši a církvi 1846–1924: revoluce 1848, válka 1866, vizitace a převrat 1918",
+      "era": "1838–1924",
+      "scan_start": 157,
+      "scan_end": 173,
+      "book_pages": "287–304",
+      "epistemic": "ocr-draft",
+      "summary_cs": "Zprávy o papežích Řehoři XVI., Piu IX., Benediktu XV. a Piu XI., revoluci r. 1848 (včetně nouzových papírových poukázek v Žamberku r. 1849 — vlepka na sn. 163), kanonických vizitacích 1838, 1850 (sn. 168 [doc]: Anna Luxová z čp. 130), 1894, 1905 a 1921 (142 biřmovanců), prusko-rakouské válce 1866 (26. 6. 1866 pruský oddíl táhl na Horní Klášterec) a převratu 1918.",
+      "key_facts": [
+        "1849: nedostatek drobné kovové mince v pohraničí, oběh soukromých papírových poukázek na 2–20 krejcarů.",
+        "26. 6. 1866: pruské vojsko minulo České Petrovice při postupu od Králík na Horní Klášterec; obyvatelé utíkali do lesů.",
+        "Snímek 168 [doc]: 4. 6. 1850 při katechizaci vynikla Anna Luxová, dcera zesnulého hostinského Floriana Luxe z čp. 130."
+      ],
+      "linked_cps": ["130"]
+    },
+    {
+      "id": "fk_ch_34_varia_1925_1931",
+      "source_book": "farni-kronika",
+      "title_orig": "Finanzwache-Kaserne 1925, Unwetter 1926/28, Kriegerdenkmal 1929 & Mission 1930",
+      "title_cs": "Kasárna finanční stráže (1925), krupobití (1926, 1928), pomník padlým (1929) a lidové misie (1930)",
+      "era": "1925–1931",
+      "scan_start": 174,
+      "scan_end": 175,
+      "book_pages": "305–306",
+      "epistemic": "doc",
+      "summary_cs": "Stavba kasáren finanční stráže (čp. 162, 1925, údajný náklad 350 000 Kč), volby 1925 a obecní volby (starosta Ferd. Pacha B.d.L., 1. radní Ernst Kuth), krupobití 26. 8. 1926 a na jaře 1928, vizitace biskupa Kašpara 3. 9. 1928 (55 biřmovanců), svěcení pomníku padlým ze slezského mramoru dne 4. 8. 1929 (schody 1931 za 7 300 Kč) a lidové misie redemptoristů z Králík v květnu 1930.",
+      "key_facts": [
+        "1925: výstavba kasáren finanční stráže (čp. 162).",
+        "4. 8. 1929: slavnostní odhalení pomníku padlým v 1. světové válce."
+      ],
+      "linked_cps": ["162"]
+    },
+    {
+      "id": "fk_ch_35_land_reform_beier_1919_1924",
+      "source_book": "farni-kronika",
+      "title_orig": "Abkauf der Pfarrgründe (1922–1923) & Besitzstörungsklage gegen Hugo Beier Nro. 24",
+      "title_cs": "Odkup farních pozemků dlouhodobými pachtýři (1922–1923) a soudní spor s Hugem Beierem (čp. 24)",
+      "era": "1919–1924",
+      "scan_start": 177,
+      "scan_end": 181,
+      "book_pages": "321–325",
+      "epistemic": "doc",
+      "summary_cs": "Aplikace zákona z 27. 5. 1919 o odkupu farních pozemků: jednání v Králíkách 27. 3. 1922 a kupní smlouva 30. 1. 1923 pro pět rodin (čp. 40, 23, 28, 22, 24 — celkem 10 měřic v polích a 2 měřice u domů). Soudní žaloba administrátora Chládka proti Hugu Beierovi z čp. 24 pro svévolné rozkopání cesty u hřbitovní parcely č. 162 (oprávněné vlastnictví římskokatolické církve, omylem předané obci ke správě r. 1879).",
+      "key_facts": [
+        "Opraveno čtení sn. 177 a 179: přesná čp. pěti kupců jsou Gustav Heuseli čp. 40, Emilie a Karl Wagner čp. 23, Marie Procházka čp. 28, Marie Scholz čp. 22 a Marie Beier (manželka Huga Beiera) čp. 24 (nikoli čp. 37!).",
+        "Poznámka ke sn. 180: zápis 'im Jahre 1879' o správě hřbitova pochází z 19. století (chybný přepis století v OCR opraven přímou kontrolou snímku)."
+      ],
+      "linked_cps": ["22", "23", "24", "25", "28", "40"]
+    },
+    {
+      "id": "fk_ch_36_clergy_1924_1945",
+      "source_book": "farni-kronika",
+      "title_orig": "Fortsetzung der Reihenfolge der Pfarrer (1924–1945) & Übersichtstabelle (1778–1945)",
+      "title_cs": "Duchovní správci v letech 1924–1945 a souhrnná tabulka (1778–1945)",
+      "era": "1778–1945",
+      "scan_start": 182,
+      "scan_end": 188,
+      "book_pages": "326–330, 341–342",
+      "epistemic": "doc",
+      "summary_cs": "Biografie a působení kněží Franze Morávka a Josefa Kluga (1924–1925), 8. faráře Josefa Wanky (1925–1932), bartošovického faráře Johanna Urnera (1932–1936), Johanna Pachla (1936–1938), Franze Demutha (1938–1939) a 9. faráře Rudolfa Klugeho (od 1. 11. 1939 / 1. 11. 1940 do konce války 1945, včetně jeho vlastního životopisu do r. 1939). Tabulka 1.–22. duchovního správce (1778–1945). (Poválečné zápisy na sn. 186 a 188 vyčleněny do neveřejného korpusu.)",
+      "key_facts": [
+        "1.–22. duchovní správce pokrývají nepřerušeně období ca 1778–1945.",
+        "Na sn. 183 zápis R. Klugeho ze září 1945; na sn. 186 jeho vlastní životopis (nar. 22. 8. 1903 Český Krumlov)."
+      ],
+      "linked_cps": ["25"]
+    },
+    {
+      "id": "fk_ch_37_index_and_protokoll_1857",
+      "source_book": "farni-kronika",
+      "title_orig": "VII. Abtheilung: Alphabetischer Index, Anhang 1805 & Protokoll 30. 10. 1857",
+      "title_cs": "Abecední rejstřík, přídavek k roku 1805, protokol o vydržovacím koni (1857) a vizitace (1874–1944)",
+      "era": "1805–1944",
+      "scan_start": 189,
+      "scan_end": 221,
+      "book_pages": "343–389 + přídeští",
+      "epistemic": "ocr-draft",
+      "summary_cs": "Abecední rejstřík A–Z (sn. 189–201, 205, 210–220), vložený německý opis paměti na neúrodu 1805–1806 (sn. 202–204) a úřední protokol z 30. 10. 1857 o příspěvku na vydržování koně k zaopatřování nemocných v zimních vánicích i pro přilehlou Orličku, Jedlinu a pruské Rothflössel (sn. 206–209). Na zadním přídeští (sn. 221 [doc]) kanonické vizitace 1874–1944 (poslední válečná vizitace 13. 10. 1944; novodobý podpis vyčleněn do neveřejného korpusu).",
+      "key_facts": [
+        "30. 10. 1857: farnost vykazovala v průměru 24 narození, 30 úmrtí a 7 sňatků ročně (z toho Čihák 4 narození a úmrtí), farář konal ~60 cest k těžce nemocným ročně.",
+        "13. 10. 1944 (sn. 221 [doc]): poslední historická vizitační doložka před koncem 2. světové války."
+      ],
+      "linked_cps": []
+    }
+  ],
+  "house_events": [
+    {
+      "cp": "13",
+      "year": 1852,
+      "date_raw": "1852-12-10",
+      "category": "municipal",
+      "title": "Obecní delegát při jednání o výkupu naturálií",
+      "description": "Sedlák Emanuel Schroller z čp. 13 vystupoval jako volený obecní výbor (Ausschußmann) při vyjednávání o výkupu naturálních dávek a dovozu deputátního dřeva v Kyšperku dne 10. 12. 1852.",
+      "source_scan": 71,
+      "book_page": "118",
+      "epistemic": "doc",
+      "person_names": ["Emanuel Schroller"]
+    },
+    {
+      "cp": "22",
+      "year": 1923,
+      "date_raw": "1923-01-30",
+      "category": "property",
+      "title": "Odkup farních pozemků podle zákona z r. 1919",
+      "description": "Marie Scholzová z čp. 22 odkoupila dlouhodobě pachtované farní pozemky (27 a 15 m² na Kp. 943/2 a 15 a 83 m² u domu) na základě kupní smlouvy z 30. 1. 1923 (nárok vznesla již r. 1919 jako Marie Partsch / Scholz).",
+      "source_scan": 177,
+      "book_page": "321–322",
+      "epistemic": "doc",
+      "person_names": ["Marie Scholz"]
+    },
+    {
+      "cp": "23",
+      "year": 1821,
+      "date_raw": "1821",
+      "category": "sacral",
+      "title": "Fundátor Adamsovy kaple",
+      "description": "Domkář Anton Beyer z čp. 23 nechal z vděčnosti za uzdravení postavit dřevěnou Adamsovu kapli na pozemku sedláka Josepha Schrollera (čp. 122) a složil mu 60 zl. W.W. na její budoucí údržbu.",
+      "source_scan": 115,
+      "book_page": "171",
+      "epistemic": "doc",
+      "person_names": ["Anton Beyer"]
+    },
+    {
+      "cp": "23",
+      "year": 1923,
+      "date_raw": "1923-01-30",
+      "category": "property",
+      "title": "Odkup farních pozemků manželi Wagnerovými",
+      "description": "Emilie a Karl Wagnerovi z čp. 23 odkoupili dne 30. 1. 1923 farní pole Kp. 943/5 (15 a 03 m²), louku Kp. 945/1 (3 a 01 m²) a pozemek u domu (4 a 42 m²).",
+      "source_scan": 177,
+      "book_page": "321–322",
+      "epistemic": "doc",
+      "person_names": ["Emilie Wagner", "Karl Wagner"]
+    },
+    {
+      "cp": "24",
+      "year": 1923,
+      "date_raw": "1922–1924",
+      "category": "dispute_property",
+      "title": "Odkup farních pozemků a soudní spor o hřbitovní cestu",
+      "description": "Marie Beierová (manželka Huga Beiera) z čp. 24 odkoupila 30. 1. 1923 celkem 52 a 08 m² farních pozemků (Kp. 932/2, 937/2, 934) a 11 a 48 m² u domu. Hugo Beier z čp. 24 následně rozkopal cestu u hřbitovní parcely č. 162, za což byl na základě žaloby administrátora Chládka odsouzen za rušení držby.",
+      "source_scan": 179,
+      "book_page": "321–324",
+      "epistemic": "doc",
+      "person_names": ["Hugo Beier", "Marie Beier"]
+    },
+    {
+      "cp": "25",
+      "year": 1778,
+      "date_raw": "1778",
+      "category": "parish_building",
+      "title": "Výstavba dřevěné lokálie (fary)",
+      "description": "Obec České Petrovice vystavěla ze dřeva budovu lokálie (29 kroků západně od kostela) a složila 1 000 zl. fundace pro prvního v obci sídlícího kněze Johanna Thomase.",
+      "source_scan": 33,
+      "book_page": "41, 55",
+      "epistemic": "doc",
+      "person_names": ["Johann Thomas"]
+    },
+    {
+      "cp": "25",
+      "year": 1807,
+      "date_raw": "1807",
+      "category": "parish_building",
+      "title": "Zvýšení a omítnutí budovy lokálie",
+      "description": "Původně příliš nízká dřevěná budova byla v roce 1807 zvednuta, opatřena většími okny, uvnitř omítnuta maltou a celkově opravena.",
+      "source_scan": 33,
+      "book_page": "55",
+      "epistemic": "doc",
+      "person_names": []
+    },
+    {
+      "cp": "25",
+      "year": 1843,
+      "date_raw": "1843-08-19",
+      "category": "accident",
+      "title": "Zřícení staré brány farní zahrady",
+      "description": "Při nástupu lokalisty Keprty se zřítila zchátralá zděná brána farní zahrady naproti chalupě Götschlichově; dcera kramáře Antona Beiera jdoucí pro vodu unikla zasypání jen o okamžik.",
+      "source_scan": 51,
+      "book_page": "75",
+      "epistemic": "doc",
+      "person_names": ["Franz Keprta", "Anton Beier"]
+    },
+    {
+      "cp": "25",
+      "year": 1844,
+      "date_raw": "1844–1845",
+      "category": "parish_building",
+      "title": "Generální oprava interiéru a střechy lokálie",
+      "description": "Na náklad patronky Terezie z Nimptsche byla r. 1844 zbourána obří pec, položeny prkenné podlahy místo rozlámaných pískovcových desek, opraveny shnilé roubené stěny a r. 1845 přepokryta severní část střechy.",
+      "source_scan": 36,
+      "book_page": "58–59",
+      "epistemic": "ocr-draft",
+      "person_names": ["Franz Keprta", "Franz Tomann"]
+    },
+    {
+      "cp": "25",
+      "year": 1874,
+      "date_raw": "1874–1881",
+      "category": "parish_building",
+      "title": "Kamenná a cihelná přestavba vlhkých pokojů fary",
+      "description": "Po dlouhodobých problémech s dřevomorkou byly r. 1874 dva pokoje postaveny z kamene (za faráře Šabaty) a r. 1881 dva malé pokoje z cihel (za faráře Víša).",
+      "source_scan": 38,
+      "book_page": "60–62",
+      "epistemic": "ocr-draft",
+      "person_names": ["Wenzel Šabata", "Anton Víšo"]
+    },
+    {
+      "cp": "25",
+      "year": 1926,
+      "date_raw": "1926–1927",
+      "category": "parish_building",
+      "title": "Elektrifikace fary a nový zahradní plot",
+      "description": "V prosinci 1926 bylo zavedeno elektrické světlo do pokoje a předsíně fary, na jaře 1927 do kuchyně; téhož roku patronát obnovil plot farní zahrady.",
+      "source_scan": 46,
+      "book_page": "68, 77",
+      "epistemic": "doc",
+      "person_names": ["Josef Wanka"]
+    },
+    {
+      "cp": "25",
+      "year": 1945,
+      "date_raw": "1945-08-13",
+      "category": "parish_building",
+      "title": "Úřední protokol o dezolátním stavu fary",
+      "description": "Komise ve složení správní komisař Josef Voksa, farář Rudolf Kluge a biskupský komisař Josef Jakubec konstatovala 13. 8. 1945, že farní budova je neobyvatelná (propadlé podlahy, popraskané zdivo, rozbitá okna), a duchovní správa byla přenesena do Klášterce.",
+      "source_scan": 46,
+      "book_page": "68",
+      "epistemic": "doc",
+      "person_names": ["Josef Voksa", "Rudolf Kluge", "Josef Jakubec"]
+    },
+    {
+      "cp": "27",
+      "year": 1732,
+      "date_raw": "1732",
+      "category": "school",
+      "title": "Stavba dřevěné školní budovy",
+      "description": "Po předchozím učiteli Katzerovi, jenž učil ve své chalupě, byla r. 1732 postavena nová školní budova a prvním učitelem v ní se stal místní rodák Joseph Wagner.",
+      "source_scan": 130,
+      "book_page": "209",
+      "epistemic": "doc",
+      "person_names": ["Joseph Wagner", "Katzer"]
+    },
+    {
+      "cp": "27",
+      "year": 1831,
+      "date_raw": "1830–1831",
+      "category": "school",
+      "title": "Stavba nové kamenné jednopatrové školy",
+      "description": "Na náklad kyšperské vrchnosti a přiškolených obcí byla v letech 1830–1831 vystavěna kamenná škola před kostelem (základní kámen 17. 5. 1830, vysvěcena 23. 6. 1831).",
+      "source_scan": 125,
+      "book_page": "201–202",
+      "epistemic": "doc",
+      "person_names": ["Anna Maria Marcolini", "Joseph Ullrich"]
+    },
+    {
+      "cp": "27",
+      "year": 1920,
+      "date_raw": "1920–1921",
+      "category": "school",
+      "title": "Zřízení české menšinové třídy",
+      "description": "Ve školním roce 1920/21 vznikla vedle dvou německých tříd česká menšinová třída (17 dětí, z toho 7 ze Zadního Dolu); řídícím německé školy byl Josef Matiasko.",
+      "source_scan": 84,
+      "book_page": "131",
+      "epistemic": "doc",
+      "person_names": ["Josef Matiasko", "Bruno Wallisch"]
+    },
+    {
+      "cp": "28",
+      "year": 1857,
+      "date_raw": "1857–1859",
+      "category": "church_support",
+      "title": "Úschova kostelních varhan a údržba Umlaufova kříže",
+      "description": "Domkář Leopold Oppel z čp. 28 poskytl na téměř dva roky (1857–1859) půdu svého domu k uschování rozebraných kostelních varhan; rovněž převzal údržbu Umlaufova kříže z r. 1799 stojícího na jeho pozemku.",
+      "source_scan": 100,
+      "book_page": "147, 179",
+      "epistemic": "doc",
+      "person_names": ["Leopold Oppel"]
+    },
+    {
+      "cp": "28",
+      "year": 1923,
+      "date_raw": "1923-01-30",
+      "category": "property",
+      "title": "Odkup farních pozemků Marií Procházkovou",
+      "description": "Marie Procházková z čp. 28 odkoupila 30. 1. 1923 dlouhodobě pachtované farní pole Kp. 943/3 (42 a 11 m²) a pozemek u domu (6 a 87 m²).",
+      "source_scan": 177,
+      "book_page": "321–322",
+      "epistemic": "doc",
+      "person_names": ["Marie Procházka"]
+    },
+    {
+      "cp": "40",
+      "year": 1923,
+      "date_raw": "1923-01-30",
+      "category": "property",
+      "title": "Odkup farních pozemků kostelníkem Gustavem Heuselim",
+      "description": "Kostelník Gustav Heuseli z čp. 40 odkoupil 30. 1. 1923 farní pole Kp. 943/4 (50 a 79 m²) a louku Kp. 945/2 (95 m²).",
+      "source_scan": 177,
+      "book_page": "321–322",
+      "epistemic": "doc",
+      "person_names": ["Gustav Heuseli"]
+    },
+    {
+      "cp": "44",
+      "year": 1836,
+      "date_raw": "1836",
+      "category": "sacral",
+      "title": "Zřízení Morawkovy mariánské sochy a poloha sochy sv. Anny",
+      "description": "Sedlák Joseph Morawetz z čp. 44 nechal r. 1836 z vděčnosti postavit kamennou sochu modlící se Panny Marie (2 sáhy 1 střevíc vysoký podstavec, zlacená socha 4 střevíce); na jeho pozemku u cesty do Rothflösselu stála též socha sv. Anny z r. 1745.",
+      "source_scan": 114,
+      "book_page": "155, 169",
+      "epistemic": "doc",
+      "person_names": ["Joseph Morawetz"]
+    },
+    {
+      "cp": "47",
+      "year": 1745,
+      "date_raw": "1745",
+      "category": "sacral",
+      "title": "Zřízení kamenné sochy sv. Anny",
+      "description": "Sedlák Joseph Lux z čp. 47 nechal r. 1745 vztyčit kamennou sochu sv. Anny (s chronogramem 'IesV MarIa sanCt Anna eVre HIlf LeIstet VnD Von HVnger Pest VnD KrIeg befreIet Vns').",
+      "source_scan": 107,
+      "book_page": "155",
+      "epistemic": "doc",
+      "person_names": ["Joseph Lux"]
+    },
+    {
+      "cp": "57",
+      "year": 1801,
+      "date_raw": "1801",
+      "category": "sacral",
+      "title": "Bílý kamenný kříž na polní cestě",
+      "description": "Na pozemku sedláka Josepha Swobody z čp. 57 stál 2 sáhy vysoký kamenný kříž s nápisem 'J. H. M. 1801', podle tradice postavený sedlákem Josephem Herrmannem.",
+      "source_scan": 111,
+      "book_page": "163",
+      "epistemic": "doc",
+      "person_names": ["Joseph Swoboda", "Joseph Herrmann"]
+    },
+    {
+      "cp": "69",
+      "year": 1774,
+      "date_raw": "1774",
+      "category": "sacral",
+      "title": "Adlerův dřevěný kříž u domu čp. 69",
+      "description": "Peter Adler z čp. 69 vztyčil r. 1774 dřevěný kříž s plechovým obrazem Spasitele a iniciálami 'P. A. anno 1774'; k r. 1838 stál na pozemku Damiana Adlera čp. 69.",
+      "source_scan": 108,
+      "book_page": "157",
+      "epistemic": "doc",
+      "person_names": ["Peter Adler", "Damian Adler"]
+    },
+    {
+      "cp": "74",
+      "year": 1922,
+      "date_raw": "1922-05-07",
+      "category": "church_support",
+      "title": "Kmotrovství nových kostelních zvonů",
+      "description": "Manželé Karl a Anna Luxovi z čp. 74 byli kmotry dvou nových zvonů (sv. Anna 42 kg a sv. Maria 24 kg) vysvěcených 7. 5. 1922 a věnovali na ně dar 1 000 K.",
+      "source_scan": 102,
+      "book_page": "149",
+      "epistemic": "doc",
+      "person_names": ["Karl Lux", "Anna Lux"]
+    },
+    {
+      "cp": "76",
+      "year": 1923,
+      "date_raw": "1923",
+      "category": "church_support",
+      "title": "Dar kostelní alby",
+      "description": "Selka Anna Luxová z čp. 76 darovala kostelu na Velikonoce 1923 kratší lněnou albu.",
+      "source_scan": 103,
+      "book_page": "150",
+      "epistemic": "doc",
+      "person_names": ["Anna Lux"]
+    },
+    {
+      "cp": "84",
+      "year": 1723,
+      "date_raw": "1723",
+      "category": "sacral",
+      "title": "Socha sv. Jana Nepomuckého na hranici",
+      "description": "Kamenná socha sv. Jana Nepomuckého v životní velikosti z r. 1723 stála v poli u hraničního potoka s Pruským Slezskem na pozemku půlláníka Franze Herrmanna z čp. 84 (nákladně opravena r. 1857 za 48 zl. 13 kr.).",
+      "source_scan": 112,
+      "book_page": "165",
+      "epistemic": "doc",
+      "person_names": ["Franz Herrmann"]
+    },
+    {
+      "cp": "94",
+      "year": 1918,
+      "date_raw": "1918",
+      "category": "church_support",
+      "title": "Dar kostelního vela",
+      "description": "Rosa Swobodová z čp. 94 věnovala r. 1918 kostelu nové velum v ceně 140 K od olomoucké firmy A. Stadnik.",
+      "source_scan": 101,
+      "book_page": "148",
+      "epistemic": "doc",
+      "person_names": ["Rosa Swoboda"]
+    },
+    {
+      "cp": "99",
+      "year": 1838,
+      "date_raw": "ca 1838",
+      "category": "sacral",
+      "title": "Bittnerův dřevěný kříž",
+      "description": "Na pozemku sedláka Antona Bittnera z čp. 99 stál 4 sáhy vysoký dřevěný kříž s obrazem Spasitele na železném plechu (v OCR mylně čteno jako 'Kitterrs Kreuz').",
+      "source_scan": 113,
+      "book_page": "167",
+      "epistemic": "doc",
+      "person_names": ["Anton Bittner"]
+    },
+    {
+      "cp": "100",
+      "year": 1852,
+      "date_raw": "1852-12-10",
+      "category": "municipal",
+      "title": "Starosta Josef Küllner při výkupu naturálií",
+      "description": "Starosta a majitel domu čp. 100 Josef Küllner vedl obecní delegaci při vyjednávání o výkupu naturálních dávek v kyšperské vrchnostenské kanceláři dne 10. 12. 1852.",
+      "source_scan": 71,
+      "book_page": "118",
+      "epistemic": "doc",
+      "person_names": ["Josef Küllner"]
+    },
+    {
+      "cp": "104",
+      "year": 1774,
+      "date_raw": "1774",
+      "category": "sacral",
+      "title": "Socha Nejsvětější Trojice u cesty",
+      "description": "Půlláník Anton Scholz zřídil r. 1774 barevně štafírovanou kamennou sochu sv. Rodiny a Nejsvětější Trojice; k r. 1838 stála na pozemku půlláníka Franze Scholze čp. 104, na jehož hospodářství byla pojištěna i její údržba.",
+      "source_scan": 110,
+      "book_page": "161",
+      "epistemic": "doc",
+      "person_names": ["Anton Scholz", "Franz Scholz"]
+    },
+    {
+      "cp": "122",
+      "year": 1821,
+      "date_raw": "1821",
+      "category": "sacral",
+      "title": "Adamsova kaple na pozemku čp. 122 (obnovena 1912)",
+      "description": "Na horském svahu patřícím sedláku Josephu Schrollerovi z čp. 122 postavil r. 1821 Anton Beyer (čp. 23) dřevěnou Adamsovu kapli. V roce 1912 byla kaple nově opravena zejména přispěním tehdejšího majitele pozemku sedláka Antona Dolečka.",
+      "source_scan": 115,
+      "book_page": "171",
+      "epistemic": "doc",
+      "person_names": ["Joseph Schroller", "Anton Beyer", "Anton Doleček"]
+    },
+    {
+      "cp": "130",
+      "year": 1850,
+      "date_raw": "1850-06-04",
+      "category": "parish_life",
+      "title": "Úspěch Anny Luxové při biskupské vizitaci",
+      "description": "Dne 4. 6. 1850 při katechizaci před královéhradeckým biskupem Karlem Bor. Hanlem ve Mladkově mimořádně vynikla Anna Luxová, dcera zesnulého hostinského a obchodníka plátnem Floriana Luxe z čp. 130.",
+      "source_scan": 168,
+      "book_page": "299",
+      "epistemic": "doc",
+      "person_names": ["Anna Lux", "Florian Lux"]
+    },
+    {
+      "cp": "132",
+      "year": 1787,
+      "date_raw": "1787",
+      "category": "sacral",
+      "title": "Páchův kamenný kříž u domu čp. 132",
+      "description": "Sedlák Joseph Pacha z čp. 132 vztyčil r. 1787 kamenný kříž s Pannou Marií a sv. Janem; později jej horlivě udržoval Benedikt Pacha z čp. 132.",
+      "source_scan": 116,
+      "book_page": "173",
+      "epistemic": "doc",
+      "person_names": ["Joseph Pacha", "Benedikt Pacha"]
+    },
+    {
+      "cp": "145",
+      "year": 1852,
+      "date_raw": "1852-12-10",
+      "category": "municipal",
+      "title": "Obecní delegát Johann Pesenberger",
+      "description": "Sedlák Johann Pesenberger z čp. 145 (v OCR mylně čteno jako 175) zastupoval obec jako volený výbor při výkupním jednání v Kyšperku 10. 12. 1852.",
+      "source_scan": 71,
+      "book_page": "118",
+      "epistemic": "doc",
+      "person_names": ["Johann Pesenberger"]
+    },
+    {
+      "cp": "149",
+      "year": 1800,
+      "date_raw": "1800–1923",
+      "category": "sacral",
+      "title": "Památky rodu Beyerových/Beierových a delegát r. 1852",
+      "description": "Půlláník Michael Beyer z čp. 149 zřídil r. 1800 kamennou sochu Loučení Krista s Matkou (na pozemku Josepha Wagnera) a r. 1803 sochu sv. Jana Nepomuckého u vlastního domu (údržbu převzal Emanuel Beyer čp. 149, jenž byl r. 1852 náhradníkem obecní delegace). O Velikonocích 1923 darovala Rosa Beierová z čp. 149 kostelu bohatě háčkovanou sváteční albu.",
+      "source_scan": 109,
+      "book_page": "118, 150, 159, 177",
+      "epistemic": "doc",
+      "person_names": ["Michael Beyer", "Emanuel Beyer", "Rosa Beier"]
+    },
+    {
+      "cp": "150",
+      "year": 1799,
+      "date_raw": "1799",
+      "category": "sacral",
+      "title": "Umlaufův kříž zřízený domkářem z čp. 150",
+      "description": "Domkář Michael Beyer z čp. 150 vztyčil r. 1799 kamenný kříž s latinským nápisem ('Michaelis Beyer casarii Petersdorfensis'); stál na pozemku Leopolda Oppela (čp. 28) u cesty do Klášterce.",
+      "source_scan": 119,
+      "book_page": "179",
+      "epistemic": "doc",
+      "person_names": ["Michael Beyer"]
+    },
+    {
+      "cp": "152",
+      "year": 1838,
+      "date_raw": "ca 1838",
+      "category": "sacral",
+      "title": "Glaserova mariánská socha u mlýna čp. 152",
+      "description": "Mlynář a sklářský mistr Anton Scholz v čp. 152 zřídil téměř 2 sáhy vysokou dřevěnou sochu Panny Marie na svém pozemku u obecní cesty.",
+      "source_scan": 117,
+      "book_page": "175",
+      "epistemic": "doc",
+      "person_names": ["Anton Scholz"]
+    },
+    {
+      "cp": "162",
+      "year": 1925,
+      "date_raw": "1925",
+      "category": "state_building",
+      "title": "Výstavba kasáren finanční stráže",
+      "description": "V roce 1925 byla v Českých Petrovicích postavena nová budova kasáren finanční stráže (čp. 162) s uváděným stavebním nákladem 350 000 Kč.",
+      "source_scan": 174,
+      "book_page": "305",
+      "epistemic": "doc",
+      "person_names": []
+    }
+  ],
+  "clergy_and_teachers": {
+    "clergy": [
+      {
+        "seq": 1,
+        "name": "Johann Thomas",
+        "years": "ca 1778–1783",
+        "role": "exjezuita a biskupský misionář",
+        "origin_or_next": "přeložen do špitálu v Kyšperku jako fundatista",
+        "source_scans": [20, 76, 187],
+        "epistemic": "doc"
+      },
+      {
+        "seq": 2,
+        "name": "Joseph Hanus",
+        "years": "1787–1801",
+        "role": "1. samostatný lokalista (od října 1787)",
+        "origin_or_next": "dříve kaplan v Nekoři; † 20. 4. 1801 (tabulka str. 341 uvádí † 20. 11. 1801) v Č. Petrovicích",
+        "source_scans": [21, 76, 187],
+        "epistemic": "doc"
+      },
+      {
+        "seq": 3,
+        "name": "Casimir Špalek",
+        "years": "1801 (3 měsíce)",
+        "role": "administrátor lokálie",
+        "origin_or_next": "světský kněz",
+        "source_scans": [76, 187],
+        "epistemic": "doc"
+      },
+      {
+        "seq": 4,
+        "name": "Joseph Ullrich",
+        "years": "1801–1807",
+        "role": "2. lokalista (od srpna 1801)",
+        "origin_or_next": "dříve kaplan v Nekoři, pak farář v Nekoři a vikář",
+        "source_scans": [76, 187],
+        "epistemic": "doc"
+      },
+      {
+        "seq": 5,
+        "name": "Joseph Gežek (Ježek)",
+        "years": "1807–1813",
+        "role": "administrátor, pak 3. lokalista",
+        "origin_or_next": "dříve kaplan v Kyšperku, pak farář v Kyšperku",
+        "source_scans": [76, 187],
+        "epistemic": "doc"
+      },
+      {
+        "seq": 6,
+        "name": "Franz Woržischek (Voříšek)",
+        "years": "1813–1833",
+        "role": "3 měsíce administrátor, pak 4. lokalista",
+        "origin_or_next": "dříve kaplan v Kyšperku, pak farář v Nekoři",
+        "source_scans": [76, 77, 187],
+        "epistemic": "doc"
+      },
+      {
+        "seq": 7,
+        "name": "Franz Prokopetz",
+        "years": "1833–1843",
+        "role": "5. lokalista",
+        "origin_or_next": "dříve fundatista v Kyšperku, pak farář v Nekoři",
+        "source_scans": [77, 187],
+        "epistemic": "doc"
+      },
+      {
+        "seq": 8,
+        "name": "Franz Keprta",
+        "years": "1843–1866",
+        "role": "6. lokalista (od 19. 8. 1843), personální farář (31. 12. 1850), 1. skutečný farář / Proto-Parochus (24. 10. 1855)",
+        "origin_or_next": "nar. 12. 7. 1803 v Líšnici čp. 138; † 27. 5. 1866 v Č. Petrovicích (1876 exhumován a převezen do Líšnice)",
+        "source_scans": [73, 77, 78, 187],
+        "epistemic": "doc"
+      },
+      {
+        "seq": 9,
+        "name": "Franz Štěpánek",
+        "years": "1866 (2 měsíce)",
+        "role": "prozatímní duchovní správce",
+        "origin_or_next": "kooperátor v Klášterci nad Orlicí",
+        "source_scans": [79, 187],
+        "epistemic": "doc"
+      },
+      {
+        "seq": 10,
+        "name": "Wenzel Šabata",
+        "years": "1866–1876",
+        "role": "administrátor (od 6. 6. 1866), 2. farář (od 19. 12. 1866)",
+        "origin_or_next": "dříve kaplan v Kyšperku; † 6. 5. 1876 v Č. Petrovicích, zde pohřben",
+        "source_scans": [79, 187],
+        "epistemic": "doc"
+      },
+      {
+        "seq": 11,
+        "name": "Franz Krčmář",
+        "years": "1876 (7 měsíců)",
+        "role": "administrátor realis",
+        "origin_or_next": "dříve II. kaplan a poté fundatista v Kyšperku",
+        "source_scans": [79, 187],
+        "epistemic": "doc"
+      },
+      {
+        "seq": 12,
+        "name": "Franz Jiroud",
+        "years": "1876–1879",
+        "role": "3. farář (nastoupil 22. 11. 1876, instalován 9. 7. 1877)",
+        "origin_or_next": "13. 11. 1879 nemocný do Kyšperka, † 31. 12. 1879 tamtéž",
+        "source_scans": [79, 80, 187],
+        "epistemic": "doc"
+      },
+      {
+        "seq": 13,
+        "name": "Anton Víšo",
+        "years": "1879–1882",
+        "role": "administrátor (1879–1880), 4. farář (13. 7. 1880–1882)",
+        "origin_or_next": "odešel za faráře do Těchonína (Linsdorf), † 1904 v Mladkově",
+        "source_scans": [80, 81, 187],
+        "epistemic": "doc"
+      },
+      {
+        "seq": 14,
+        "name": "Josef Buben",
+        "years": "1882–1883",
+        "role": "administrátor realis",
+        "origin_or_next": "rodák z Helkovic, odešel za vojenského duchovního († 1920 v Železnici)",
+        "source_scans": [81, 187],
+        "epistemic": "doc"
+      },
+      {
+        "seq": 15,
+        "name": "Johann Hermann",
+        "years": "1883–1905",
+        "role": "5. farář",
+        "origin_or_next": "dříve v Žamberku/Kyšperku/Kněžnopolí; † 21. 2. 1905 v Č. Petrovicích, zde pohřben",
+        "source_scans": [81, 187],
+        "epistemic": "doc"
+      },
+      {
+        "seq": 16,
+        "name": "Josef Smíšek",
+        "years": "1905–1916",
+        "role": "6. farář",
+        "origin_or_next": "nar. 15. 7. 1877 ve Vejvanovicích (Chrudim), vysvěcen 1901, pak farář v Mříčné",
+        "source_scans": [82, 187],
+        "epistemic": "doc"
+      },
+      {
+        "seq": 17,
+        "name": "Johann Medek",
+        "years": "1916–1920",
+        "role": "7. farář (od 1. 8. 1916 do 1. 10. 1920)",
+        "origin_or_next": "nar. 1883 v Semechnicích u Opočna, pak farář v Říčkách",
+        "source_scans": [82, 83, 187],
+        "epistemic": "doc"
+      },
+      {
+        "seq": 18,
+        "name": "Franz Chládek",
+        "years": "1920–1924",
+        "role": "administrátor realis (říjen 1920 – 7. 12. 1924)",
+        "origin_or_next": "nar. 1864 v Rychnově n. Kn., 1896–1913 katecheta ve Vídni, pak farář v Hüttendorfu",
+        "source_scans": [86, 182, 188],
+        "epistemic": "doc"
+      },
+      {
+        "seq": 19,
+        "name": "Franz Morávek & Josef Klug",
+        "years": "1924–1925",
+        "role": "excurrendo administrátor (penz. farář z Klášterce) a koadjutor (kaplan z Králík, od Velikonoc 1925)",
+        "origin_or_next": "výpomoc při nedostatku kněží do listopadu 1925",
+        "source_scans": [182, 188],
+        "epistemic": "doc"
+      },
+      {
+        "seq": 20,
+        "name": "Josef Wanka",
+        "years": "1925–1932",
+        "role": "administrátor realis (od 1. 11. 1925), 8. farář (od 1. 10. 1927)",
+        "origin_or_next": "nar. 18. 3. 1895 v Mostku (Mastig) u Dvora Králové, pak farář v Dolní Olešnici (Niederöls)",
+        "source_scans": [183, 188],
+        "epistemic": "doc"
+      },
+      {
+        "seq": 21,
+        "name": "Johann Urner",
+        "years": "1932–1936",
+        "role": "excurrendo administrátor realis (od 1. 9. 1932)",
+        "origin_or_next": "nar. 9. 11. 1893 v Mladkově, farář v Bartošovicích, později vikář v Králíkách a od 1940 farář v Třebovici",
+        "source_scans": [183, 184, 188],
+        "epistemic": "doc"
+      },
+      {
+        "seq": 22,
+        "name": "Johann Pachl",
+        "years": "1936–1938",
+        "role": "excurrendo administrátor realis (od 1. 8. 1936)",
+        "origin_or_next": "nar. 26. 3. 1902 v Altwaldeku u Svitav, administrátor v Mladkově, od 1. 9. 1938 v Čenkovicích",
+        "source_scans": [184, 185, 188],
+        "epistemic": "doc"
+      },
+      {
+        "seq": 23,
+        "name": "Franz Demuth",
+        "years": "1938–1939",
+        "role": "excurrendo administrátor realis (od 1. 9. 1938)",
+        "origin_or_next": "nar. 31. 12. 1904 v Javorníku (Mohren) u Hostinného, farář v Mladkově",
+        "source_scans": [185, 188],
+        "epistemic": "doc"
+      },
+      {
+        "seq": 24,
+        "name": "Rudolf Kluge",
+        "years": "1939–1945",
+        "role": "administrátor realis (od 1. 11. 1939), 9. farář (od 1. 11. 1940)",
+        "origin_or_next": "nar. 22. 8. 1903 v Českém Krumlově, dříve Deštné a Ostrov u Lanškrouna; podepsán ještě na protokolu 13. 8. 1945 a poznámce ze září 1945",
+        "source_scans": [46, 183, 185, 186, 188],
+        "epistemic": "doc"
+      }
+    ],
+    "teachers": [
+      {
+        "seq": 1,
+        "name": "Katzer",
+        "years": "ca 1706",
+        "role": "první učitel v obci",
+        "notes": "učil ve vlastním stavení; pro dluhy uprchl do Pruska",
+        "source_scans": [130],
+        "epistemic": "doc"
+      },
+      {
+        "seq": 2,
+        "name": "Joseph Wagner",
+        "years": "1732–1786",
+        "role": "učitel v nové školní budově",
+        "notes": "místní rodák, nastoupil do nové dřevěné školy postavené r. 1732",
+        "source_scans": [130],
+        "epistemic": "doc"
+      },
+      {
+        "seq": 3,
+        "name": "Anton Wagner",
+        "years": "1786–1807",
+        "role": "učitel (syn Josepha Wagnera)",
+        "notes": "r. 1789 byla škola systemizována komisařem Rößlerem",
+        "source_scans": [130],
+        "epistemic": "doc"
+      },
+      {
+        "seq": 4,
+        "name": "Anton Wiesner",
+        "years": "1807–1827",
+        "role": "učitel",
+        "notes": "rodák z Heroltic (Herautz) na panství Ruda nad Moravou; † 9. 10. 1827 ve věku 50 let (zanechal vdovu a 7 dětí)",
+        "source_scans": [130, 131],
+        "epistemic": "doc"
+      },
+      {
+        "seq": 5,
+        "name": "Andreas Faltus",
+        "years": "1827–1871",
+        "role": "učitel a varhaník (Chorregent)",
+        "notes": "od 1. 11. 1827 (dekret 1. 5. 1828), dříve podučitel v Nekoři; v obci sloužil 44 let, 1871 odešel do penze do Mladkova",
+        "source_scans": [131],
+        "epistemic": "doc"
+      },
+      {
+        "seq": 6,
+        "name": "Albin Schreiber",
+        "years": "1871–1873",
+        "role": "prozatímní učitel",
+        "notes": "přešel na samostatnou školu do Vlčkovic (Wöllsdorf)",
+        "source_scans": [131],
+        "epistemic": "doc"
+      },
+      {
+        "seq": 7,
+        "name": "Florian Effenberger",
+        "years": "1873–1877",
+        "role": "učitel (od 4. 9. 1873)",
+        "notes": "rodák z Těchonína, dříve v Helkovicích; 1877 přešel za nadučitele do Říček",
+        "source_scans": [132],
+        "epistemic": "doc"
+      },
+      {
+        "seq": 8,
+        "name": "Ferdinand Kleker",
+        "years": "1877–1879",
+        "role": "zastupující nadučitel (suppl. Oberlehrer)",
+        "notes": "krátkodobý správce školy",
+        "source_scans": [132],
+        "epistemic": "doc"
+      },
+      {
+        "seq": 9,
+        "name": "Ignatz Faltus",
+        "years": "1879–1892",
+        "role": "nadučitel",
+        "notes": "s podučitelem Augustinem Simonem (ze Sobkovic)",
+        "source_scans": [132],
+        "epistemic": "doc"
+      },
+      {
+        "seq": 10,
+        "name": "Fridolin Schiel",
+        "years": "1892–1920",
+        "role": "nadučitel",
+        "notes": "působil v obci 28 let; 1. 9. 1920 odešel do penze do Lichkova",
+        "source_scans": [83, 132],
+        "epistemic": "doc"
+      },
+      {
+        "seq": 11,
+        "name": "Josef Matiasko",
+        "years": "1920–1922",
+        "role": "prozatímní nadučitel",
+        "notes": "učitelé Bruno Wallisch (1920/21) a Hötzel z Mladkova (1921/22); varhaník Walzer z Rotflösselu; 1922 odešel do Horní Orlice",
+        "source_scans": [84, 85, 132],
+        "epistemic": "doc"
+      },
+      {
+        "seq": 12,
+        "name": "Adolf Schlesinger",
+        "years": "1922–1927",
+        "role": "nadučitel (dříve v Bartošovicích)",
+        "notes": "třídní učitelé Julius Springer (1922–1925), Hans Lorenz (1926), Josef Schmidt (1926/27); pro nemoc Schlesingera od června 1927 provizorní správce Josef Appelt; 1. 8. 1927 Schlesinger odešel do Ostružné (Spornhau)",
+        "source_scans": [85, 132],
+        "epistemic": "doc"
+      },
+      {
+        "seq": 13,
+        "name": "Josef Bittner",
+        "years": "1928–1936+",
+        "role": "nadučitel (od září 1928)",
+        "notes": "rodák z Českých Petrovic, přišel z Bartošovic; 2. učitelé: Prause, Chotek (1930), Priesel (1932), Helene Hübner (1932/33), Martha Rauch (1933/34), Herbert Stich (1934/35), Alfred Walter a Hilda Drechsel (1935/36); v zimní škole na Čiháku učili slečna Šimonová (1931/32), Friedelinde Straková / Tschamler (1932/33), Ahndorf (1933/34)",
+        "source_scans": [133],
+        "epistemic": "doc"
+      },
+      {
+        "seq": 14,
+        "name": "Josef Gruber, Kosnovec, Josef Čejka",
+        "years": "1920–1925",
+        "role": "učitelé české menšinové třídy",
+        "notes": "Josef Gruber (1920–1923), Kosnovec (1923/24), Josef Čejka (1924/25, 20 žáků)",
+        "source_scans": [84, 85],
+        "epistemic": "doc"
+      }
+    ]
+  }
+}

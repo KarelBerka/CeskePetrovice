@@ -414,6 +414,15 @@ function main() {
   const domy = JSON.parse(fs.readFileSync(path.join(__dirname, 'data/domy_1771_1921.json'), 'utf-8'));
   const matriky = JSON.parse(fs.readFileSync(path.join(__dirname, 'data/matriky_1591_1784.json'), 'utf-8'));
 
+  const validHouseIds = new Set((houses || []).map(h => h.id));
+  const matrikyNoveDir = path.join(__dirname, 'data/matriky');
+  const matrikyNoveFiles = fs.existsSync(matrikyNoveDir)
+    ? fs.readdirSync(matrikyNoveDir).filter(f => f.endsWith('.json')).sort()
+    : [];
+  const matrikyNoveData = matrikyNoveFiles.map(f =>
+    JSON.parse(fs.readFileSync(path.join(matrikyNoveDir, f), 'utf-8'))
+  );
+
   const ARON_23_1 = 'https://aron.vychodoceskearchivy.cz/apu/89941bc0-5008-4be2-8789-bb98a944a912';
   const aronUrlsBySign = { '23-1': ARON_23_1 };
   const volBySign = new Map();
@@ -421,13 +430,19 @@ function main() {
     volBySign.set(v.sign, v);
     if (v.permalink) aronUrlsBySign[v.sign] = v.permalink;
   }
+  for (const mnd of matrikyNoveData) {
+    const v = mnd.volume || {};
+    if (v.sign && !volBySign.has(v.sign)) volBySign.set(v.sign, v);
+    if (v.sign && v.permalink && !aronUrlsBySign[v.sign]) aronUrlsBySign[v.sign] = v.permalink;
+  }
 
   const records = [];
   const recById = new Map();
 
-  // 1. Záznamy ze sčítání lidu (1869 vzorek & 1921 komplet)
+  // 1. Záznamy ze sčítání lidu (1869, 1880, 1890, 1900, 1921) — přísně pouze [doc]!
   for (const r of registry) {
-    const isPlaceholder = /^(hlava domu|další členové|služebná|pasák|i\.\s*strana|ii\.\s*strana|unbewohnt|bewohner)/i.test(r.fullName);
+    if (r.epistemic && r.epistemic !== 'doc') continue;
+    const isPlaceholder = /^(\[…\]|řádky zakryty|zakryto|hlava domu|další členové|služebná|pasák|i\.\s*strana|ii\.\s*strana|unbewohnt|bewohner)/i.test(r.fullName || '');
     if (isPlaceholder) continue;
     const tk = extractNameTokens(r.fullName);
     const rec = {
@@ -626,6 +641,135 @@ function main() {
     recById.set(rec.id, rec);
   }
 
+  // 3b. Nově vytěžené matriky (matriky-nove: 83-3, 109-8..15, 23-2..23-8990) — přísně pouze [doc] & České Petrovice!
+  for (const mnd of matrikyNoveData) {
+    for (const e of mnd.entries || []) {
+      if (e.epistemic !== 'doc') continue;
+      if (e.locality && e.locality !== 'České Petrovice') continue;
+      if (recById.has(e.id)) continue;
+      const vol = volBySign.get(e.sign) || mnd.volume || {};
+      const yr = Number(e.year) || 1800;
+      const rt = e.record_type || 'N';
+      const aronUrl = e.aron_url || vol.permalink || '';
+      const scanFile = e.scan_file || '';
+
+      let rawCp = '';
+      if (e.house_number_era === 'alte') {
+        rawCp = String(e.neue_cp_mapped || '').trim();
+      } else {
+        rawCp = String(e.house_number || '').trim();
+      }
+      const normCp = /^\d+[a-z]?$/i.test(rawCp) && validHouseIds.has(`cp${rawCp.toLowerCase()}`)
+        ? rawCp.toLowerCase()
+        : '';
+      const houseId = normCp ? `cp${normCp}` : null;
+      const houseNumber = normCp || '';
+
+      let cGiven = '';
+      let cSurname = '';
+      let mg = '';
+      let eventType = rt;
+      let occ = '';
+      let fullName = '';
+      let childName = '';
+      let relation = '';
+
+      if (rt === 'N') {
+        const parsed = extractFatherGivenSurname(e.father, e.surname_norm);
+        cGiven = parsed.given;
+        cSurname = parsed.surname;
+        mg = extractMotherGiven(e.mother);
+        occ = extractOccQualifier(e.father || '');
+        childName = e.subject || '';
+        const fDisp = e.father || e.surname_norm || '?';
+        fullName = `${fDisp}${e.mother ? ` & ${e.mother}` : ''} (křest: ${childName || '-'})`;
+        relation = `Rodiče křtěného (${e.sign}${houseNumber ? `, čp. ${houseNumber}` : ''})`;
+      } else if (rt === 'O') {
+        const subj = String(e.subject || '');
+        let parsed = extractFatherGivenSurname(e.father, e.surname_norm);
+        mg = extractMotherGiven(e.mother);
+        if (subj.includes('×') || subj.includes('&')) {
+          const parts = subj.split(/[×&]/);
+          const gPart = parts[0].trim();
+          const bPart = parts.slice(1).join(' ').trim();
+          const p2 = extractFatherGivenSurname(gPart, e.surname_norm);
+          const mg2 = extractMotherGiven(bPart);
+          if (p2.given && p2.surname) parsed = p2;
+          if (mg2) mg = mg2;
+        }
+        cGiven = parsed.given;
+        cSurname = parsed.surname;
+        occ = extractOccQualifier(e.father || '');
+        fullName = `${subj || e.father || '?'} (sňatek)`;
+        relation = `Snoubenci (${e.sign}${houseNumber ? `, čp. ${houseNumber}` : ''})`;
+      } else if (rt === 'Z') {
+        const fRaw = String(e.father || '').trim();
+        const subj = String(e.subject || '');
+        if (fRaw) {
+          eventType = 'Z_rel';
+          const parsed = extractFatherGivenSurname(fRaw, e.surname_norm);
+          cGiven = parsed.given;
+          cSurname = parsed.surname;
+          occ = extractOccQualifier(fRaw);
+          if (/manželka|žena|uxor|vdova/i.test(subj)) {
+            mg = extractMotherGiven(subj.split(',')[0]);
+          }
+          fullName = `${fRaw} – úmrtí: ${subj}`;
+          relation = `Pohřeb v rodině (${e.sign}${houseNumber ? `, čp. ${houseNumber}` : ''})`;
+        } else {
+          eventType = 'Z_self';
+          const headSubj = subj.split(',')[0].trim();
+          const parsed = extractFatherGivenSurname(headSubj, e.surname_norm);
+          cGiven = parsed.given;
+          cSurname = parsed.surname;
+          occ = extractOccQualifier(subj);
+          fullName = `${subj || e.surname_norm || '?'} (úmrtí)`;
+          relation = `Pohřeb (${e.sign}${houseNumber ? `, čp. ${houseNumber}` : ''})`;
+        }
+      }
+
+      const typeTitle = rt === 'N' ? 'křest' : (rt === 'O' ? 'sňatek' : 'pohřeb');
+      const occLabelMap = {
+        teloniarius: 'celník (Teloniarius)', pistor: 'pekař (Pistor)',
+        molitor: 'mlynář (Molitor)', cantor: 'kantor / rektor', judex: 'rychtář / šoltys'
+      };
+      const isGrunt = /judex|molitor|teloniar/i.test(occ) || /rust|bauer|sedlák/i.test(e.transcription || '');
+
+      const rec = {
+        id: e.id,
+        recordKind: 'parish',
+        sourceTypeLabel: `Matrika ${rt} ${e.sign}`,
+        year: yr,
+        fullName,
+        canonicalSurname: cSurname,
+        canonicalGiven: cGiven,
+        motherGiven: mg,
+        childName,
+        occQualifier: occ,
+        parishSign: e.sign,
+        scan: e.scan || null,
+        eventType,
+        aronUrl,
+        birthDate: e.date_iso || e.date_raw || String(yr),
+        birthYear: null,
+        birthPlace: '',
+        houseId,
+        houseNumber,
+        relation,
+        occupation: occLabelMap[occ] || `${typeTitle} (${e.parish || e.sign})`,
+        employer: '',
+        nationality: '',
+        scanFile,
+        scanTitle: `${e.sign} sn. ${e.scan || '-'} (${e.date_raw || yr})`,
+        categoryKey: isGrunt ? 'grunt' : (rt === 'O' || rt === 'Z' ? rt : 'N'),
+        categoryLabel: `Matrika ${e.sign} (${typeTitle})`,
+        categoryIcon: rt === 'O' ? '💍' : (rt === 'Z' ? '🕯️' : '📜')
+      };
+      records.push(rec);
+      recById.set(rec.id, rec);
+    }
+  }
+
   // 4. Union-Find sjednocování identit [doc]
   const parent = new Map(records.map(r => [r.id, r.id]));
   function find(x) {
@@ -652,7 +796,7 @@ function main() {
     }
   }
 
-  // 4b) Přes-roční sčítání (1869 <-> 1921): jen odlišné roky, shodné čp. a věk ±2 r.
+  // 4b) Přes-roční sčítání (1869–1921): jen odlišné roky, shodné čp., věk ±2 r. a realistický rozsah <= 95 let
   const censusRecsAll = records.filter(r => r.recordKind === 'census');
   for (let i = 0; i < censusRecsAll.length; i++) {
     const a = censusRecsAll[i];
@@ -660,6 +804,7 @@ function main() {
     for (let j = i + 1; j < censusRecsAll.length; j++) {
       const b = censusRecsAll[j];
       if (a.year === b.year) continue;
+      if (Math.abs(a.year - b.year) > 95) continue;
       if (a.houseId !== b.houseId) continue;
       if (a.canonicalSurname !== b.canonicalSurname || a.canonicalGiven !== b.canonicalGiven) continue;
       if (!b.birthYear || Math.abs(a.birthYear - b.birthYear) > 2) continue;
@@ -719,8 +864,11 @@ function main() {
       const minY = Math.min(...cl.recs.map(x => x.year));
       const maxY = Math.max(...cl.recs.map(x => x.year));
       if (z.year < minY - 2 || z.year > maxY + 10) return false;
+      if (Math.max(maxY, z.year) - Math.min(minY, z.year) > 36) return false;
       const occs = new Set(cl.recs.map(x => x.occQualifier).filter(Boolean));
       if (z.occQualifier && occs.size && !occs.has(z.occQualifier)) return false;
+      const cps = new Set(cl.recs.map(x => x.houseNumber).filter(Boolean));
+      if (z.houseNumber && cps.size && !cps.has(z.houseNumber)) return false;
       return true;
     });
     if (cands.length === 1) {
@@ -1005,24 +1153,47 @@ function main() {
   }
   const occConflictClusters = fullClusters.filter(c => c.occQualifiers.length > 1).length;
   const multiCpParishClusters = fullClusters.filter(c => c.housesVisited.length > 1 && c.censusCount === 0).length;
-  const longSpanNonVerified = fullClusters.filter(c => c.spanYears > 36 && !c.isVerifiedProfile).length;
+  const longSpanParishOnly = fullClusters.filter(c => c.censusCount === 0 && !c.isVerifiedProfile && c.spanYears > 36).length;
+  const longSpanCensusLinked = fullClusters.filter(c => c.censusCount > 0 && !c.isVerifiedProfile && c.spanYears > 90).length;
   const verifiedProfilesCount = fullClusters.filter(c => c.isVerifiedProfile).length;
 
-  if (sameYearCensusPairs !== 0 || occConflictClusters !== 0 || multiCpParishClusters !== 0 || longSpanNonVerified !== 0 || verifiedProfilesCount !== 11) {
+  if (
+    sameYearCensusPairs !== 0 ||
+    occConflictClusters !== 0 ||
+    multiCpParishClusters !== 0 ||
+    longSpanParishOnly !== 0 ||
+    longSpanCensusLinked !== 0 ||
+    verifiedProfilesCount !== 11
+  ) {
     throw new Error(
-      `Audit selhal: sameYearCensus=${sameYearCensusPairs}, occConflict=${occConflictClusters}, multiCpParish=${multiCpParishClusters}, longSpan=${longSpanNonVerified}, verified=${verifiedProfilesCount}`
+      `Audit selhal: sameYearCensus=${sameYearCensusPairs}, occConflict=${occConflictClusters}, ` +
+      `multiCpParish=${multiCpParishClusters}, longSpanParishOnly=${longSpanParishOnly}, ` +
+      `longSpanCensusLinked=${longSpanCensusLinked}, verified=${verifiedProfilesCount}`
     );
   }
 
-  // 7. Graf vzájemných závislostí (kompaktní uzly a hrany)
-  const hhByHouse = new Map();
+  // 7. Graf vzájemných závislostí (kompaktní uzly a hrany pro multi-záznamy, ověřené profily a sčítání 1921)
+  const CENSUS_YEARS = [1869, 1880, 1890, 1900, 1921];
+  const clusterByRecId = new Map();
   for (const cl of fullClusters) {
-    const r = recById.get(cl.recordIds[cl.recordIds.length - 1]);
-    if (r && (r.year === 1921 || r.year === 1869) && r.houseId) {
-      if (!hhByHouse.has(r.houseId)) hhByHouse.set(r.houseId, []);
-      hhByHouse.get(r.houseId).push({ cl, rec: r });
+    for (const rid of cl.recordIds) clusterByRecId.set(rid, cl);
+  }
+  const hhByHouse = new Map();
+  for (const r of censusRecsAll) {
+    if (CENSUS_YEARS.includes(r.year) && r.houseId) {
+      const cl = clusterByRecId.get(r.id);
+      if (!cl) continue;
+      const key = `${r.houseId}|${r.year}`;
+      if (!hhByHouse.has(key)) hhByHouse.set(key, []);
+      hhByHouse.get(key).push({ cl, rec: r });
     }
   }
+
+  const graphClusterIds = new Set(
+    fullClusters
+      .filter(cl => cl.isVerifiedProfile || cl.recordCount >= 2 || cl.sourcesUsed.includes('1921'))
+      .map(cl => cl.id)
+  );
 
   const graphNodes = [];
   const graphEdges = [];
@@ -1038,7 +1209,7 @@ function main() {
     const k = `${source}|${target}|${edgeType}`;
     if (seenEdges.has(k)) return;
     seenEdges.add(k);
-    graphEdges.push({ source, target, edgeType, label });
+    graphEdges.push(cleanObj({ source, target, edgeType, label }));
   }
 
   for (const h of houses) {
@@ -1052,15 +1223,15 @@ function main() {
 
   const clanMap = new Map();
   for (const cl of fullClusters) {
+    if (!graphClusterIds.has(cl.id)) continue;
     addGraphNode({
       id: cl.id,
       nodeType: 'person',
-      label: cl.canonicalName,
-      subtitle: `${cl.lifeSpan} • ${cl.role || cl.categoryLabel}`
+      label: cl.canonicalName
     });
 
     if (cl.primaryHouseId) {
-      addGraphEdge(cl.id, `house_${cl.primaryHouseId}`, 'RESIDES_AT', `bydlí čp. ${cl.primaryHouseNumber} (${cl.minYear}–${cl.maxYear})`);
+      addGraphEdge(cl.id, `house_${cl.primaryHouseId}`, 'RESIDES_AT', `čp. ${cl.primaryHouseNumber} (${cl.minYear}–${cl.maxYear})`);
     }
 
     if (cl.canonicalSurname && cl.canonicalSurname.length >= 3) {
@@ -1074,7 +1245,7 @@ function main() {
           subtitle: 'Místní rodová větev'
         });
       }
-      addGraphEdge(cl.id, clanId, 'BELONGS_TO_CLAN', 'rodová větev');
+      addGraphEdge(cl.id, clanId, 'BELONGS_TO_CLAN', '');
     }
 
     const lastRec = recById.get(cl.recordIds[cl.recordIds.length - 1]);
@@ -1104,23 +1275,35 @@ function main() {
       if (/manžel/.test(rl)) etype = 'SPOUSE_OF';
       else if (/syn|dcera|matka|otec|vnuč|vnuk/.test(rl)) etype = 'PARENT_OF';
       else if (/bratr|sestra/.test(rl)) etype = 'SIBLING_OF';
-      addGraphEdge(head.cl.id, m.cl.id, etype, m.rec.relation || etype);
+      if (graphClusterIds.has(head.cl.id) && graphClusterIds.has(m.cl.id)) {
+        addGraphEdge(head.cl.id, m.cl.id, etype, m.rec.relation || etype);
+      }
       kinshipEdges.push({ source: head.cl.id, target: m.cl.id, edgeType: etype, label: m.rec.relation || etype });
     }
   }
 
-  // Migrační toky
+  // Migrační toky (1869, 1880, 1890, 1900, 1921)
   const migrationFlows = [];
   const originMap = new Map();
   for (const r of records) {
-    if (r.year === 1921 && r.birthPlace) {
+    if (r.recordKind === 'census' && CENSUS_YEARS.includes(r.year) && r.birthPlace) {
       const pl = cleanPlace(r.birthPlace);
       if (pl && !/^č\.?s\.?\s*petrovice|^čes\.\s*petrovice|^české petrovice|^petersdorf|^"$/i.test(pl)) {
         const key = `${pl} -> ${r.houseId}`;
         if (!originMap.has(key)) {
-          originMap.set(key, { fromLabel: pl, toLabel: `České Petrovice čp. ${r.houseNumber}`, toHouseId: r.houseId, fromYear: 1850, toYear: 1921, count: 0 });
+          originMap.set(key, {
+            fromLabel: pl,
+            toLabel: `České Petrovice čp. ${r.houseNumber}`,
+            toHouseId: r.houseId,
+            fromYear: r.birthYear || (r.year - 30),
+            toYear: r.year,
+            count: 0
+          });
         }
-        originMap.get(key).count += 1;
+        const entry = originMap.get(key);
+        if (r.birthYear && r.birthYear < entry.fromYear) entry.fromYear = r.birthYear;
+        if (r.year > entry.toYear) entry.toYear = r.year;
+        entry.count += 1;
       }
     }
   }
@@ -1148,34 +1331,65 @@ function main() {
     });
   });
 
-  const compactClusters = fullClusters.map(c => cleanObj({
-    id: c.id,
-    isVerifiedProfile: c.isVerifiedProfile,
-    isCrossVolumeBridge: c.isCrossVolumeBridge,
-    canonicalName: c.canonicalName,
-    canonicalSurname: c.canonicalSurname,
-    variantNames: c.recordCount >= 2 && c.variantNames.length > 1 ? c.variantNames : undefined,
-    spouseGiven: c.spouseGiven,
-    childrenNames: c.childrenNames,
-    marriageYear: c.marriageYear,
-    primaryHouseId: c.primaryHouseId,
-    primaryHouseNumber: c.primaryHouseNumber,
-    housesVisited: c.housesVisited.length > 1 ? c.housesVisited : undefined,
-    birthYear: c.birthYear,
-    lifeSpan: c.lifeSpan,
-    minYear: c.minYear,
-    maxYear: c.maxYear,
-    recordIds: c.recordIds,
-    censusCount: c.censusCount || undefined,
-    parishCount: c.parishCount || undefined,
-    categoryKey: c.categoryKey,
-    categoryLabel: c.categoryLabel,
-    categoryIcon: c.categoryIcon,
-    archetypeKey: c.archetypeKey,
-    role: c.role === '-' ? '' : c.role,
-    sourcesUsed: c.sourcesUsed,
-    matchReasons: c.matchReasons
-  }));
+  const compactClusters = fullClusters.map(c => {
+    const isSingle = c.recordCount === 1 && !c.isVerifiedProfile;
+    if (isSingle) {
+      return cleanObj({
+        id: c.id,
+        recordIds: c.recordIds,
+        archetypeKey: c.archetypeKey,
+        categoryKey: c.categoryKey
+      });
+    }
+    if (!c.isVerifiedProfile) {
+      return cleanObj({
+        id: c.id,
+        isCrossVolumeBridge: c.isCrossVolumeBridge,
+        canonicalName: c.canonicalName,
+        variantNames: c.variantNames.length > 1 ? c.variantNames.slice(0, 3) : undefined,
+        spouseGiven: c.spouseGiven,
+        childrenNames: c.childrenNames,
+        marriageYear: c.marriageYear,
+        primaryHouseId: c.primaryHouseId,
+        primaryHouseNumber: c.primaryHouseNumber,
+        housesVisited: c.housesVisited.length > 1 ? c.housesVisited : undefined,
+        birthYear: c.birthYear,
+        lifeSpan: c.lifeSpan,
+        recordIds: c.recordIds,
+        categoryKey: c.categoryKey,
+        archetypeKey: c.archetypeKey,
+        role: c.role === '-' ? '' : c.role,
+        matchReasons: c.matchReasons
+      });
+    }
+    return cleanObj({
+      id: c.id,
+      isVerifiedProfile: c.isVerifiedProfile,
+      isCrossVolumeBridge: c.isCrossVolumeBridge,
+      canonicalName: c.canonicalName,
+      variantNames: c.variantNames.length > 1 ? c.variantNames.slice(0, 4) : undefined,
+      spouseGiven: c.spouseGiven,
+      childrenNames: c.childrenNames,
+      marriageYear: c.marriageYear,
+      primaryHouseId: c.primaryHouseId,
+      primaryHouseNumber: c.primaryHouseNumber,
+      housesVisited: c.housesVisited.length > 1 ? c.housesVisited : undefined,
+      birthYear: c.birthYear,
+      lifeSpan: c.lifeSpan,
+      minYear: c.minYear,
+      maxYear: c.maxYear,
+      recordIds: c.recordIds,
+      censusCount: c.censusCount || undefined,
+      parishCount: c.parishCount || undefined,
+      categoryKey: c.categoryKey,
+      categoryLabel: c.categoryLabel,
+      categoryIcon: c.categoryIcon,
+      archetypeKey: c.archetypeKey,
+      role: c.role === '-' ? '' : c.role,
+      sourcesUsed: c.sourcesUsed,
+      matchReasons: c.matchReasons
+    });
+  });
 
   const multiClusters = fullClusters.filter(c => c.recordCount >= 2);
   const crossVolumeBridges = multiClusters.filter(c => c.isCrossVolumeBridge);
@@ -1207,7 +1421,7 @@ function main() {
       graphEdgesCount: graphEdges.length,
       kinshipAndHouseholdEdgesCount: kinshipEdges.length
     },
-    records: compactRecords,
+    records: [],
     identityClusters: compactClusters,
     candidatePairs,
     migrationFlows,
@@ -1291,12 +1505,19 @@ function main() {
   };
 
   const cdPath = path.join(__dirname, 'data/cluster_dataset.js');
+  const cdExtPath = path.join(__dirname, 'data/cluster_records_ext.js');
   const clPath = path.join(__dirname, 'data/census_links.js');
 
   fs.writeFileSync(
     cdPath,
     '// Automaticky generováno skriptem build_clusters.js – Laboratoř propojování osob České Petrovice (1591–1921)\n' +
     `const clusterDataset = ${JSON.stringify(clusterDataset)};\n`,
+    'utf-8'
+  );
+  fs.writeFileSync(
+    cdExtPath,
+    '// Automaticky generováno skriptem build_clusters.js – Záznamy pro cluster_dataset.js (odděleno pro limit < 4 MB)\n' +
+    `const clusterRecordsExt = ${JSON.stringify(compactRecords)};\n`,
     'utf-8'
   );
   fs.writeFileSync(
@@ -1307,9 +1528,10 @@ function main() {
   );
 
   const cdMB = fs.statSync(cdPath).size / 1024 / 1024;
+  const cdExtMB = fs.statSync(cdExtPath).size / 1024 / 1024;
   const clKB = fs.statSync(clPath).size / 1024;
   console.log(
-    `Generated cluster_dataset.js (${cdMB.toFixed(2)} MB) & census_links.js (${clKB.toFixed(1)} KB): ` +
+    `Generated cluster_dataset.js (${cdMB.toFixed(2)} MB), cluster_records_ext.js (${cdExtMB.toFixed(2)} MB) & census_links.js (${clKB.toFixed(1)} KB): ` +
     `${records.length} records (parish=${clusterDataset.stats.parishRecordsCount}, census=${clusterDataset.stats.censusRecordsCount}), ` +
     `${fullClusters.length} clusters (${multiClusters.length} multi-record, ` +
     `${crossVolumeBridges.length} cross-volume bridges, ${houseBridges23_1.length} house 23-1 bridges, ${marriageToBaptism.length} O->N chains), ` +

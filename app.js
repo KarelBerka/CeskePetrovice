@@ -76,6 +76,25 @@ function normSearch(str) {
     .trim();
 }
 
+function renderEpistemicBadge(ep) {
+  if (ep === "doc") {
+    return `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold border bg-emerald-50 text-emerald-900 border-emerald-300">[doc]</span>`;
+  }
+  if (ep === "doc_disputed") {
+    return `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold border bg-rose-100 text-rose-950 border-rose-300">sporné [doc]</span>`;
+  }
+  if (ep === "ocr-draft") {
+    return `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold border bg-amber-100 text-amber-950 border-amber-300">[ocr-draft / TužkaOCR]</span>`;
+  }
+  if (ep === "ed") {
+    return `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold border bg-indigo-100 text-indigo-950 border-indigo-300">[ed]</span>`;
+  }
+  if (ep === "inv") {
+    return `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold border bg-slate-100 text-slate-800 border-slate-300">[inv]</span>`;
+  }
+  return `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold border bg-slate-100 text-slate-800 border-slate-300">[${escHtml(ep || "neznámé")}]</span>`;
+}
+
 function toggleMobileNavMenu() {
   const menu = document.getElementById("mobile-nav-drawer");
   if (!menu) return;
@@ -903,8 +922,9 @@ function renderHouseDetailCard(h) {
   const container = document.getElementById("house-detail-card");
   if (!container) return;
 
-  const c69 = (h.census || []).find(c => c.year === 1869);
-  const c21 = (h.census || []).find(c => c.year === 1921);
+  const censusList = [...(h.census || [])].sort((a, b) => (b.year || 0) - (a.year || 0));
+  const totalCensusInhab = censusList.reduce((acc, c) => acc + ((c.inhabitants || []).length), 0);
+  const censusYearsShort = censusList.length ? censusList.map(c => c.year).join(", ") : "1869–1921";
   const c10 = h.census1910Meta;
   const e71 = h.earliest1771 || {};
 
@@ -917,12 +937,12 @@ function renderHouseDetailCard(h) {
   const renderInhabRows = (c) => {
     if (!c) return `<p class="text-xs text-slate-500 italic">Pro toto sčítání není k tomuto stavení přiřazen arch.</p>`;
     if (!c.inhabitants || !c.inhabitants.length) {
-      return `<p class="text-xs text-amber-900 bg-amber-50 p-3 rounded-xl border border-amber-200">${escHtml(c.note || "Arch dochován jako neobydlené stavení.")}</p>`;
+      return `<p class="text-xs text-amber-900 bg-amber-50 p-3 rounded-xl border border-amber-200">${c.epistemic ? `${renderEpistemicBadge(c.epistemic)} ` : ""}${escHtml(c.note || "Arch dochován jako neobydlené stavení.")}</p>`;
     }
     return `
       <div class="space-y-2">
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs bg-amber-50/90 p-2.5 rounded-xl border border-amber-200">
-          <span><strong>Majitel / arch:</strong> ${escHtml(c.houseOwner || "-")} • <strong>Počet osob:</strong> ${c.inhabitants.length}</span>
+          <span class="flex flex-wrap items-center gap-1.5">${c.epistemic ? renderEpistemicBadge(c.epistemic) : ""} <strong>Majitel / arch:</strong> ${escHtml(c.houseOwner || "-")} • <strong>Počet osob:</strong> ${c.inhabitants.length}</span>
           ${c.scanFile ? `<button type="button" onclick="openArchiveViewer('${escHtml(c.scanFile)}', '${escHtml(c.scanTitle || h.localName)}', '${escHtml(c.source)}', '', '${escHtml(c.originalUrl || "")}')" class="px-2.5 py-1 rounded-lg bg-amber-800 hover:bg-amber-900 text-white font-bold cursor-pointer">📜 Originální scan</button>` : ""}
         </div>
         <div class="overflow-x-auto">
@@ -939,7 +959,7 @@ function renderHouseDetailCard(h) {
             <tbody>
               ${c.inhabitants.map(inh => `
                 <tr class="border-b border-amber-100 hover:bg-amber-50/40">
-                  <td class="p-2 font-bold text-slate-900">${escHtml(inh.name)}</td>
+                  <td class="p-2 font-bold text-slate-900">${escHtml(inh.name)}${inh.epistemic && inh.epistemic !== c.epistemic ? ` ${renderEpistemicBadge(inh.epistemic)}` : ""}</td>
                   <td class="p-2 text-slate-700">${escHtml(inh.relation || "-")}</td>
                   <td class="p-2 text-slate-600">${escHtml(inh.birthDate || inh.birthYear || "-")}${inh.birthPlace ? ` (${escHtml(inh.birthPlace)})` : ""}</td>
                   <td class="p-2 text-slate-600">${escHtml(inh.nationality || "-")}</td>
@@ -975,7 +995,7 @@ function renderHouseDetailCard(h) {
 
       <div class="flex flex-wrap gap-1.5 border-b border-amber-200 pb-2">
         <button type="button" data-house-tab-btn="overview" onclick="switchHouseDetailTab('overview')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-800 text-white cursor-pointer">📜 Přehled &amp; 1771–1806</button>
-        <button type="button" data-house-tab-btn="census" onclick="switchHouseDetailTab('census')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-950 cursor-pointer">📋 Sčítání 1869 &amp; 1921 (${(c21?.inhabitants?.length || 0)})</button>
+        <button type="button" data-house-tab-btn="census" onclick="switchHouseDetailTab('census')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-950 cursor-pointer">📋 Sčítání ${escHtml(censusYearsShort)} (${totalCensusInhab})</button>
         <button type="button" data-house-tab-btn="econ1910" onclick="switchHouseDetailTab('econ1910')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-950 cursor-pointer">🐄 Hospodářství 1910 (PO/PZ)</button>
         <button type="button" data-house-tab-btn="docs" onclick="switchHouseDetailTab('docs')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-950 cursor-pointer">🖼️ Dokumenty &amp; Chronologie</button>
       </div>
@@ -999,16 +1019,15 @@ function renderHouseDetailCard(h) {
       </div>
 
       <div data-house-tab-panel="census" class="hidden space-y-4">
-        <div>
-          <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-950 mb-2">🇨🇿 Sčítání lidu 15. února 1921 (100% přepis)</h4>
-          ${renderInhabRows(c21)}
-        </div>
-        ${c69 ? `
-          <div class="pt-3 border-t border-amber-200">
-            <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-950 mb-2">🦅 Výběrový vzorek sčítání 1869</h4>
-            ${renderInhabRows(c69)}
+        ${censusList.length ? censusList.map((c, idx) => `
+          <div class="${idx > 0 ? "pt-3 border-t border-amber-200" : ""}">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-950 mb-2 flex flex-wrap items-center gap-2">
+              <span>${c.year === 1921 ? "🇨🇿 Sčítání lidu 15. února 1921 (100% přepis)" : `🦅 Sčítání lidu ${escHtml(c.year)}${c.date ? ` (${escHtml(c.date)})` : ""}`}</span>
+              ${c.epistemic ? renderEpistemicBadge(c.epistemic) : ""}
+            </h4>
+            ${renderInhabRows(c)}
           </div>
-        ` : ""}
+        `).join("") : `<p class="text-xs text-slate-500 italic">Pro toto stavení nejsou v databázi přiřazeny sčítací archy.</p>`}
       </div>
 
       <div data-house-tab-panel="econ1910" class="hidden space-y-3">
@@ -1042,7 +1061,10 @@ function renderHouseDetailCard(h) {
         ${(h.documents || []).map(d => `
           <div class="p-3 bg-amber-50/70 rounded-xl border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <span class="px-2 py-0.5 rounded bg-amber-200 text-amber-950 text-[10px] font-bold">${escHtml(d.type)} • ${escHtml(d.year)}</span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded bg-amber-200 text-amber-950 text-[10px] font-bold">${escHtml(d.type)} • ${escHtml(d.year)}</span>
+                ${renderEpistemicBadge(d.epistemic)}
+              </div>
               <h5 class="text-xs font-extrabold text-slate-900 mt-1">${escHtml(d.title)}</h5>
               <p class="text-xs text-slate-700">${escHtml(d.description)}</p>
             </div>
@@ -1052,8 +1074,11 @@ function renderHouseDetailCard(h) {
         ${(h.timeline || []).map(ev => `
           <div class="p-3 bg-white rounded-xl border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
             <div>
-              <span class="px-2 py-0.5 rounded bg-stone-800 text-amber-100 font-mono font-bold text-[10px]">${escHtml(ev.year)}</span>
-              <strong class="ml-1.5 text-slate-900">${escHtml(ev.owner)}</strong>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded bg-stone-800 text-amber-100 font-mono font-bold text-[10px]">${escHtml(ev.year)}</span>
+                ${renderEpistemicBadge(ev.epistemic)}
+                <strong class="text-slate-900">${escHtml(ev.owner)}</strong>
+              </div>
               <p class="text-slate-700 mt-1">${escHtml(ev.event)}</p>
             </div>
             ${ev.scanFile ? `<button type="button" onclick="openArchiveViewer('${escHtml(ev.scanFile)}', '${escHtml(h.localName + " – " + ev.year)}', '${escHtml(ev.source)}', '', '${escHtml(ev.archiveUrl || "")}')" class="px-2.5 py-1.5 rounded-lg bg-amber-800 hover:bg-amber-900 text-white text-xs font-bold shrink-0 cursor-pointer">📜 Scan</button>` : ""}
@@ -1326,7 +1351,7 @@ function renderRegistryTable() {
         </button>
         <div class="mt-0.5"><span class="px-1.5 py-0.5 rounded text-[10px] font-bold border ${r.categoryBadgeClass}">${r.categoryIcon} ${escHtml(r.categoryLabel)}</span></div>
       </td>
-      <td data-label="Sčítání" class="p-2.5 font-mono font-bold text-slate-700">${r.censusYear}${r.isSample ? " (vzorek)" : ""}</td>
+      <td data-label="Sčítání" class="p-2.5 font-mono font-bold text-slate-700">${r.censusYear}${r.isSample ? " (vzorek)" : ""}${r.epistemic ? ` <div class="mt-0.5">${renderEpistemicBadge(r.epistemic)}</div>` : ""}</td>
       <td data-label="Dům" class="p-2.5"><a href="mapa.html#house=${escHtml(r.houseId)}" class="px-2 py-0.5 rounded bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold border border-amber-300">čp. ${escHtml(r.houseNumber)}</a></td>
       <td data-label="Postavení" class="p-2.5 text-slate-700">${escHtml(r.relation)}</td>
       <td data-label="Narození & Místo" class="p-2.5 text-slate-700">${escHtml(r.birthDate)}${r.birthPlace && r.birthPlace !== "-" ? `<br><span class="text-[11px] text-slate-500">${escHtml(r.birthPlace)}</span>` : ""}</td>
@@ -1348,7 +1373,7 @@ function renderLinkedPeopleSection() {
   if (summaryEl) {
     summaryEl.innerHTML = `
       <span>
-        <strong>Propojení napříč lety 1591–1921:</strong>
+        <strong>Propojení napříč lety 1591–1942:</strong>
         Celkem <strong>${st.linkedPeopleCount ?? (censusLinksData.linkedPeople || []).length}</strong> sjednocených identit a rodů
         (<strong>${st.linkedRecordsCount || 0}</strong> propojených záznamů,
         <strong>${st.crossVolumeBridgesCount || 0}</strong> meziknižních mostů,
@@ -1432,17 +1457,45 @@ function renderPeopleProfiles() {
   `).join("");
 }
 
+function getAllParishVolumes() {
+  const seen = new Set();
+  const out = [];
+  const baseVols = (typeof parishRegistersData !== "undefined" && Array.isArray(parishRegistersData.volumes))
+    ? parishRegistersData.volumes
+    : [];
+  const noveVols = (typeof parishRegistersNoveData !== "undefined" && Array.isArray(parishRegistersNoveData.volumes))
+    ? parishRegistersNoveData.volumes
+    : [];
+  for (const v of baseVols.concat(noveVols)) {
+    if (!v || !v.sign || seen.has(v.sign)) continue;
+    seen.add(v.sign);
+    out.push(v);
+  }
+  return out;
+}
+
+function getAllParishEntries() {
+  const baseEntries = (typeof parishRegistersData !== "undefined" && Array.isArray(parishRegistersData.entries))
+    ? parishRegistersData.entries
+    : [];
+  const noveEntries = (typeof parishRegistersNoveData !== "undefined" && Array.isArray(parishRegistersNoveData.entries))
+    ? parishRegistersNoveData.entries
+    : [];
+  return noveEntries.length ? baseEntries.concat(noveEntries) : baseEntries;
+}
+
 function getFilteredParishRegisters() {
-  if (typeof parishRegistersData === "undefined" || !Array.isArray(parishRegistersData.entries)) return [];
+  const entries = getAllParishEntries();
+  if (!entries.length) return [];
   const q = normSearch(currentParishSearch);
-  return parishRegistersData.entries.filter(e => {
+  return entries.filter(e => {
     if (currentParishVol !== "all" && String(e.sign) !== String(currentParishVol)) return false;
     if (currentParishType !== "all" && String(e.record_type) !== String(currentParishType)) return false;
     if (!showDisputedParish && e.epistemic === "doc_disputed") return false;
     if (!q) return true;
     const blob = normSearch([
-      e.sign, e.parish, e.record_type, e.year, e.date_raw, e.village_tag,
-      e.subject, e.father, e.mother, e.surname_norm, e.house_number,
+      e.sign, e.parish, e.locality, e.record_type, e.year, e.date_raw, e.village_tag,
+      e.subject, e.father, e.mother, e.surname_norm, e.house_number, e.neue_cp_mapped,
       e.godparents_or_witnesses, e.transcription, e.notes
     ].join(" "));
     return blob.includes(q);
@@ -1451,8 +1504,9 @@ function getFilteredParishRegisters() {
 
 function renderParishVolumesSummary() {
   const box = document.getElementById("parish-volumes-summary");
-  if (!box || typeof parishRegistersData === "undefined") return;
-  const vols = parishRegistersData.volumes || [];
+  if (!box) return;
+  const vols = getAllParishVolumes();
+  if (!vols.length) return;
   const statusMap = {
     completed: { label: "100 % vytěženo", cls: "bg-emerald-100 text-emerald-950 border-emerald-300" },
     in_progress: { label: "Rozpracováno", cls: "bg-amber-100 text-amber-950 border-amber-300" },
@@ -1461,6 +1515,7 @@ function renderParishVolumesSummary() {
   };
   box.innerHTML = vols.map(v => {
     const st = statusMap[v.status] || statusMap.t0_mapping;
+    const ocrNote = v.ocr_draft_only_count ? ` (+${v.ocr_draft_only_count} ocr-draft)` : "";
     return `
       <div class="parchment-card p-3.5 rounded-xl border border-amber-200 flex flex-col justify-between gap-2 text-xs">
         <div>
@@ -1470,11 +1525,11 @@ function renderParishVolumesSummary() {
           </div>
           <div class="font-bold text-slate-900 mt-1">${escHtml(v.parish_short)} (${escHtml(v.dates)})</div>
           <div class="text-[11px] text-slate-600 mt-0.5">${v.total_scans} skenů • ${(v.types || []).join("/")}</div>
-          <div class="text-[11px] font-bold text-emerald-900 mt-1">${v.verified_count || 0} ověřených zápisů${v.disputed_count ? ` (+${v.disputed_count} sporných)` : ""}</div>
+          <div class="text-[11px] font-bold text-emerald-900 mt-1">${v.verified_count || 0} ověřených [doc]${v.disputed_count ? ` (+${v.disputed_count} sporných)` : ""}${ocrNote}</div>
         </div>
         <div class="pt-2 border-t border-amber-100 flex items-center justify-between gap-1.5 text-[11px]">
           ${v.proof_scan ? `<button type="button" onclick="openArchiveViewer('${escHtml(v.proof_scan)}', 'Matrika ${escHtml(v.sign)} (${escHtml(v.parish_short)})', '${escHtml(v.proof_caption || v.notes)}', '', '${escHtml(v.permalink || "")}')" class="px-2 py-1 rounded bg-amber-800 hover:bg-amber-900 text-white font-bold cursor-pointer">📜 Ukázka</button>` : `<span class="text-slate-400">Bez náhledu</span>`}
-          <a href="${escHtml(v.permalink)}" target="_blank" rel="noopener noreferrer" class="underline font-bold text-amber-900 hover:text-amber-700">ARON ↗</a>
+          ${v.permalink ? `<a href="${escHtml(v.permalink)}" target="_blank" rel="noopener noreferrer" class="underline font-bold text-amber-900 hover:text-amber-700">ARON ↗</a>` : `<span class="text-slate-400">SOA HK</span>`}
         </div>
       </div>
     `;
@@ -1496,7 +1551,7 @@ function renderParishPaginationBar(total) {
   const bar = document.getElementById("parish-pagination-bar");
   if (!bar) return;
   if (total === 0) {
-    bar.innerHTML = `<div class="p-3 bg-amber-50/80 rounded-xl border border-amber-200 text-xs text-slate-600">Žádné předfarní záznamy neodpovídají zvolenému filtru.</div>`;
+    bar.innerHTML = `<div class="p-3 bg-amber-50/80 rounded-xl border border-amber-200 text-xs text-slate-600">Žádné matriční záznamy neodpovídají zvolenému filtru.</div>`;
     return;
   }
   const eff = parishPageSize > 0 ? parishPageSize : total;
@@ -1563,14 +1618,14 @@ function renderParishRegistersTable() {
     const isDisputed = e.epistemic === "doc_disputed";
     const parents = [e.father, e.mother].filter(Boolean).join(" & ");
     const witnesses = e.godparents_or_witnesses ? `<div class="text-[11px] text-slate-500 mt-0.5">Kmotři/svědci: ${escHtml(e.godparents_or_witnesses)}</div>` : "";
-    const houseBadge = e.house_number ? `<span class="ml-1 px-1.5 py-0.5 rounded bg-amber-100 text-amber-950 font-mono text-[10px] border border-amber-300">${escHtml(e.house_number)}</span>` : "";
+    const houseBadge = e.house_number ? `<span class="ml-1 px-1.5 py-0.5 rounded bg-amber-100 text-amber-950 font-mono text-[10px] border border-amber-300">${escHtml(e.house_number)}${e.neue_cp_mapped && e.neue_cp_mapped !== e.house_number ? ` → ${escHtml(e.neue_cp_mapped)}` : ""}</span>` : "";
     return `
       <tr class="border-b border-amber-100 hover:bg-amber-50/50 transition-colors text-xs ${isDisputed ? "bg-rose-50/40" : ""}">
         <td data-label="Datum & Typ" class="p-2.5 align-top">
           <div class="font-bold text-slate-900">${escHtml(e.date_raw || String(e.year || ""))}</div>
           <div class="mt-1 flex flex-wrap gap-1">
             <span class="px-1.5 py-0.5 rounded text-[10px] font-bold border ${tb.cls}">${escHtml(tb.label)}</span>
-            <span class="px-1.5 py-0.5 rounded text-[10px] font-bold border ${isDisputed ? "bg-rose-100 text-rose-950 border-rose-300" : "bg-sky-50 text-sky-900 border-sky-200"}">${isDisputed ? "sporné [doc]" : "[doc]"}</span>
+            ${renderEpistemicBadge(e.epistemic)}
           </div>
         </td>
         <td data-label="Osoba / Rod" class="p-2.5 align-top">
@@ -1599,6 +1654,36 @@ function renderParishRegistersTable() {
   }).join("");
 }
 
+function populateInhabitantsFilters() {
+  const regBadge = document.getElementById("registry-total-badge");
+  const regYearSel = document.getElementById("reg-year-select");
+  if (typeof censusRegistryData !== "undefined" && Array.isArray(censusRegistryData)) {
+    if (regBadge) regBadge.textContent = `(${censusRegistryData.length})`;
+    if (regYearSel) {
+      const counts = new Map();
+      censusRegistryData.forEach(r => {
+        const y = r.censusYear;
+        if (y) counts.set(y, (counts.get(y) || 0) + 1);
+      });
+      const years = [...counts.keys()].sort((a, b) => b - a);
+      regYearSel.innerHTML = `<option value="all">Všechny ročníky (${censusRegistryData.length})</option>` +
+        years.map(y => `<option value="${y}">Sčítání ${y} (${counts.get(y)} osob)</option>`).join("");
+      regYearSel.value = currentRegYear;
+    }
+  }
+
+  const parBadge = document.getElementById("parish-total-badge");
+  const parVolSel = document.getElementById("parish-vol-select");
+  const vols = getAllParishVolumes();
+  const entries = getAllParishEntries();
+  if (parBadge) parBadge.textContent = `(${entries.length})`;
+  if (parVolSel && vols.length) {
+    parVolSel.innerHTML = `<option value="all">Všechny svazky (${vols.length} matrik)</option>` +
+      vols.map(v => `<option value="${escHtml(v.sign)}">${escHtml(v.parish_short)} ${escHtml(v.sign)} (${escHtml(v.dates)})</option>`).join("");
+    parVolSel.value = currentParishVol;
+  }
+}
+
 function initInhabitantsPage() {
   const params = new URLSearchParams(window.location.search);
   const hq = params.get("house");
@@ -1616,6 +1701,9 @@ function initInhabitantsPage() {
   const pvol = params.get("pvol");
   if (pvol) {
     currentParishVol = pvol;
+  }
+  populateInhabitantsFilters();
+  if (pvol) {
     const pSel = document.getElementById("parish-vol-select");
     if (pSel) pSel.value = pvol;
   }

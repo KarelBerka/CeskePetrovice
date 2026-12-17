@@ -113,6 +113,46 @@ const referencesData = {
             "title": "Badatelský průvodce & seznam nedigitalizovaných fondů",
             "url": "docs/badatelsky_pruvodce_ceske_petrovice.md",
             "note": "Přímé ARON odkazy, glosář a pojistka proti homonymům"
+          },
+          {
+            "title": "Inventář nových archivních zdrojů 2026 & TužkaOCR předzpracování",
+            "url": "docs/inventar_zdroju_2026_tuzkaocr.md",
+            "note": "Přehled 6 045 souborů (12,3 GB) a metodika práce s [ocr-draft]"
+          },
+          {
+            "title": "Sonda: Soupis poddaných podle víry 1651 (212 poddaných)",
+            "url": "docs/sonda_soupis_1651.md",
+            "note": "86 domácností, věk 11–75 let a kontinuita 45 příjmení"
+          },
+          {
+            "title": "Výtah: Německá obecní kronika (164 str.) a Farní kronika (≤ 1945)",
+            "url": "docs/vytah_kroniky_nemecka_a_farni.md",
+            "note": "Padlí 1914–1918, duchovní do r. 1945, učitelé i adresář domů r. 1931"
+          },
+          {
+            "title": "Sonda: Pozemkové knihy SOA Zámrsk (1589–1847, 509 str.)",
+            "url": "docs/sonda_pozemkove_knihy_zamrsk_1589_1739.md",
+            "note": "Grunty od r. 1589/1594 (Jíra Wopnar, Pögl, Ruth, Šroller, Adler)"
+          },
+          {
+            "title": "Sonda: Desky zemské (1357–1601) a Kutná Hora (1513)",
+            "url": "docs/sonda_desky_zemske_a_kutna_hora_1357_1601.md",
+            "note": "Spor mincmistra Jana z Potštejna a prodej Kyšperka r. 1601"
+          },
+          {
+            "title": "Sonda: Německé recepty, dobové snímky a Dolečkovy mapy",
+            "url": "docs/sonda_recepty_a_vsedni_den.md",
+            "note": "108 str. receptáře, hasiči 1914, říjen 1938 a plán čp. 1–162"
+          },
+          {
+            "title": "Sonda: Sčítání lidu 1869, 1880, 1890 a 1900 (1 645 snímků)",
+            "url": "docs/sonda_scitani_1869_1900_tuzkaocr.md",
+            "note": "TužkaOCR index 1,9 mil. znaků, vývoj tkalcovství a vizuální ověření"
+          },
+          {
+            "title": "Průvodce & sonda: Velkostatek Kyšperk NAD 352 (1568–1946, 1 279 str.)",
+            "url": "docs/sonda_velkostatek_kysperk_nad352.md",
+            "note": "Inv. č. gruntovnic 1606–1883, svatebních smluv, kostela a kordonu 1831"
           }
         ]
       },
@@ -122,7 +162,7 @@ const referencesData = {
           {
             "title": "Katalog archivních pramenů a demografických řad",
             "url": "data/archival_sources.json",
-            "note": "18 matrik + 8 sčítání + 20 nedigi fondů"
+            "note": "20 matrik + 8 sčítání + 20 nedigi fondů"
           },
           {
             "title": "Konsolidovaná databáze domů čp. 1–160 (1771–1921)",
@@ -138,6 +178,26 @@ const referencesData = {
             "title": "Nálezy ze soudních pří 16. století (MZA ARON)",
             "url": "Soudni pre/data/mza_nalezy.json",
             "note": "50 ověřených archivních záznamů"
+          },
+          {
+            "title": "Soupis poddaných podle víry 1651 – Petrovice český",
+            "url": "data/soupis_1651.json",
+            "note": "212 osob v 86 domácnostech s normalizací příjmení [ed]"
+          },
+          {
+            "title": "Adresní soupis domů čp. 1–162 ke 30. 9. 1931 (Německá kronika)",
+            "url": "data/adresni_soupis_1931.json",
+            "note": "162 domů, přesně 454 obyvatel [doc] z N.kr. 105–107"
+          },
+          {
+            "title": "Německá obecní pamětní kniha Českých Petrovic (strukturovaný korpus)",
+            "url": "data/kroniky/nemecka_kronika.json",
+            "note": "23 kapitol, 595 událostí ke 162 čp., 91 duchovních/učitelů"
+          },
+          {
+            "title": "Farní pamětní kniha Českých Petrovic – historická část (≤ 1945)",
+            "url": "data/kroniky/farni_kronika_public.json",
+            "note": "37 historických kapitol a 37 záznamů domů (poválečné odděleno mimo Git)"
           }
         ]
       }
@@ -198,9 +258,9 @@ const referencesData = {
       "institutionEn": "State District Archives Ústí nad Orlicí (District Office Žamberk)",
       "institutionDe": "Staatliches Bezirksarchiv Ústí nad Orlicí (Bezirksamt Senftenberg)",
       "signature": "8 digitalizovaných svazků v ARON: 1869 (2 sv., 437 sn.: 139 + 298), 1880 (424 sn.), 1890 (431 sn.), 1900 (353 sn.), 1910 PO (11 sn.) & PZ (8 sn.), 1921 (286 sn., 143 archů, 467 přít. osob)",
-      "description": "Kompletně přepsáno sčítání 1910 PO/PZ (148 domů, 531 přítomných, 3 vrstvy inkoustu, 272 skotu) a 1921 (všech 143 domovních archů, 467 osob); u r. 1869 pořízen 17domovní vzorek.",
-      "descriptionEn": "100% transcribed 1910 PO/PZ (531 present, 3 ink layers) and 1921 census (143 sheets, 467 residents), plus 17-house 1869 sample.",
-      "descriptionDe": "Vollständig transkribiert: Zählungen 1910 (531 Einw.) und 1921 (143 Bögen, 467 Einw.) sowie 1869-Stichprobe.",
+      "description": "Kompletně přepsána jmenná sčítání 1869 (1 021 záp.), 1880 (1 115 záp.), 1890 (918 záp.), 1900 (714 záp.), 1910 PO/PZ (148 domů, 531 přítomných, 272 skotu) a 1921 (všech 143 domovních archů, 467 osob).",
+      "descriptionEn": "Transcribed nominal censuses 1869 (1,021), 1880 (1,115), 1890 (918), 1900 (714), 1910 PO/PZ (531 present), and 1921 (143 sheets, 467 residents).",
+      "descriptionDe": "Transkribierte Zählungen 1869 (1.021), 1880 (1.115), 1890 (918), 1900 (714), 1910 (531 Einw.) und 1921 (143 Bögen, 467 Einw.).",
       "url": "https://aron.vychodoceskearchivy.cz/apu/f60944b0-189c-4af2-a4c9-705055a84f4e",
       "citationIso690": "STÁTNÍ OKRESNÍ ARCHIV ÚSTÍ NAD ORLICÍ. Fond Okresní úřad Žamberk: Sčítání lidu obce České Petrovice 1869, 1880, 1890, 1900, 1910 (PO inv. č. 529, PZ inv. č. 607) a 1921 (inv. č. 970) [online]. ARON SOA HK."
     },
@@ -321,7 +381,7 @@ const referencesData = {
       "description": "Doložený životní příběh obchodního příručího a vojína v záloze p. p. 5 narozeného ve Valašských Kloboukách čp. 476: pobyty Vrchlabí–Mladkov (1936)–Dobrošov–Zlín (1937), pobyt v Českých Petrovicích (1938–1939, vztah s Marthou Kothovou z čp. 7), zatčení v Braunschweigu 25. 3. 1940 (Heimtückegesetz), KZ Dachau a Neuengamme a smrt 3. 5. 1945 na vězeňské lodi Thielbek.",
       "descriptionEn": "Documented biography of commercial clerk and Army Reserve private František Bařinka (*1911 Valašské Klobouky): 1938–1939 stay in České Petrovice (relationship with Martha Kothová of No. 7), 1940 Gestapo arrest in Braunschweig, Dachau/Neuengamme, and death aboard SS Thielbek on 3 May 1945.",
       "descriptionDe": "Belegte Biographie des Handlungsgehilfen František Bařinka (*1911 Valašské Klobouky): 1938–1939 in Böhmisch Petersdorf (Beziehung mit Martha Koth Nr. 7), Verhaftung 1940, KZ Dachau/Neuengamme, Tod am 3. 5. 1945 auf der Thielbek.",
-      "url": "Barinka/pribeh_frantiska_barinky.md",
+      "url": "obyvatele.html#person=p_frantisek_barinka_1911",
       "citationIso690": "BERKA, Karel a kol. Biografická rekonstrukce Františka Bařinky (1911–1945) dle SOkA Zlín (inv. č. 63, spis M 2/45), KZ Dachau/Neuengamme a rodinné dokumentace (NomadBarinka.pdf) [online]. 2026."
     },
     {
@@ -343,13 +403,134 @@ const referencesData = {
       "descriptionDe": "Forschungsagenda für Grundbücher der Herrschaft Geiersberg/Kyšperk, Stabiles Kataster 1840 und Nachkriegschroniken.",
       "url": "docs/archivni_dotazy.md",
       "citationIso690": "CESKE PETROVICE ARCHIVE PROJECT. Přehled archivních dotazů k nedigitalizovaným fondům (docs/archivni_dotazy.md) [online]. 2026."
+    },
+    {
+      "id": "ref_soupis_1651",
+      "category": "archivy",
+      "typeLabel": "Berní & církevní soupis",
+      "typeLabelEn": "1651 Religious Census",
+      "typeLabelDe": "Untertanenverzeichnis 1651",
+      "year": "1651",
+      "title": "Soupis poddaných podle víry z roku 1651 – Hradecko-Bydžovsko (PETROVICE ČESKÝ, str. 538–542)",
+      "titleEn": "Register of Subjects According to Religion 1651 – Hradec & Bydžov Regions (PETROVICE ČESKÝ)",
+      "titleDe": "Verzeichnis der Untertanen nach dem Glauben 1651 – Königgrätzer Kreis (Böhmisch Petersdorf)",
+      "institution": "Národní archiv Praha (Státní ústřední archiv, edice SÚA)",
+      "institutionEn": "National Archives Prague (SÚA Edition)",
+      "institutionDe": "Nationalarchiv Prag (SÚA-Edition)",
+      "signature": "SÚA Praha: Soupis poddaných podle víry z r. 1651 – Hradecko-Bydžovsko, díl II, str. 538–542 (21v–26r), č. 79–212 (86 domácností, 212 poddaných)",
+      "description": "Kompletní seznam 212 poddaných Českých Petrovic nad cca 11 let (100 % katolíci) s věkem, stavem a provázáním 45 příjmení na předfarní matriky 1591–1784.",
+      "descriptionEn": "Complete register of 212 subjects (all Catholics, aged 11–75) in 86 households linked to the 1591–1784 parish registers.",
+      "descriptionDe": "Vollständiges Verzeichnis von 212 Untertanen (100 % katholisch, 11–75 Jahre) in 86 Haushalten, verknüpft mit den Matriken 1591–1784.",
+      "url": "docs/sonda_soupis_1651.md",
+      "citationIso690": "ZAHRADNÍKOVÁ, Marie; ŠTREJNOVÁ, Eva (ed.). Soupis poddaných podle víry z roku 1651. Hradecko-Bydžovsko. Praha: Státní ústřední archiv, 2000, s. 538–542."
+    },
+    {
+      "id": "ref_desky_zemske_kutna_hora",
+      "category": "archivy",
+      "typeLabel": "Zemské desky & královské listiny",
+      "typeLabelEn": "Bohemian Land Tablets & Royal Charters",
+      "typeLabelDe": "Böhmische Landtafel & Königliche Urkunden",
+      "year": "1357–1601",
+      "title": "Desky zemské větší (1357–1601), hraniční pře AČ 30 (1557) & mincmistrovské akty Kutné Hory (1513)",
+      "titleEn": "Bohemian Land Tablets (1357–1601), 1557 Boundary Suit & Kutná Hora Mintmaster File (1513)",
+      "titleDe": "Böhmische Landtafel (1357–1601), Grenzstreit 1557 & Kuttenberger Münzmeister-Akten (1513)",
+      "institution": "Národní archiv Praha & SOkA Kutná Hora",
+      "institutionEn": "National Archives Prague & District Archives Kutná Hora",
+      "institutionDe": "Nationalarchiv Prag & Bezirksarchiv Kuttenberg",
+      "signature": "DZV 2, 3, 6, 19, 42, 43, 45, 47, 62, 84, 130 (G31: „wes Petrowicze czeske“ 1601), 176; AČ 30 (1557); Kutná Hora (listiny 1513, 1536)",
+      "description": "Raně novověké převody panství Žampach a Kyšperk od pánů z Potštejna přes Valdštejny ke Stubenbergům a nejstarší výslovná zmínka vsi v Deskách zemských r. 1601.",
+      "descriptionEn": "Early modern Land Tablet entries tracing Žampach and Kyšperk estates from the Potštejn/Žampach lords to Waldstein and Stubenberg (1601 sale naming 'wes Petrowicze czeske').",
+      "descriptionDe": "Landtafeleinträge zu den Herrschaften Žampach und Geiersberg inkl. des Verkaufs von 1601 mit expliziter Nennung von ‚wes Petrowicze czeske‘.",
+      "url": "docs/sonda_desky_zemske_a_kutna_hora_1357_1601.md",
+      "citationIso690": "NÁRODNÍ ARCHIV PRAHA; SOkA KUTNÁ HORA. Fond Desky zemské větší (DZV 2–176) & Archiv města Kutná Hora (listiny 1513–1536) [rukopis/kopie]."
+    },
+    {
+      "id": "ref_zamrsk_pozemkove_knihy",
+      "category": "archivy",
+      "typeLabel": "Pozemkové knihy",
+      "typeLabelEn": "Manorial Land Books",
+      "typeLabelDe": "Grundbücher (Herrschaft Geiersberg)",
+      "year": "1589–1847",
+      "title": "Pozemkové knihy pro České Petrovice (SOA v Hradci Králové – pracoviště Zámrsk, 509 skenů)",
+      "titleEn": "Land Ownership Registers for České Petrovice (Zámrsk Archives, 1589–1847, 509 scans)",
+      "titleDe": "Grundbücher für Böhmisch Petersdorf (Archiv Zámrsk, 1589–1847, 509 Aufnahmen)",
+      "institution": "SOA v Hradci Králové / pracoviště Zámrsk",
+      "institutionEn": "State Regional Archives Zámrsk",
+      "institutionDe": "Staatliches Gebietsarchiv Zámrsk",
+      "signature": "Zámrsk archív / Pozemkové knihy (509 skenů; 277 folií, 577 transakcí převážně česky vedených gruntovních zápisů 1589–1739)",
+      "description": "Knihy kupních smluv a splátek selských gruntů, mlýnů a chalup ve vsi Petrovice České (od r. 1589/1594: Wopnar, Pögl, Wagner, Adler, Schroller, Rapuda).",
+      "descriptionEn": "Farmstead, mill and cottage purchase ledgers (277 folios, 577 transactions predominantly in Czech, 1589–1739) indexed with TužkaOCR and visually verified.",
+      "descriptionDe": "Überwiegend tschechisch geführte Grundbücher (277 Folien, 577 Transaktionen, 1589–1739) über Käufe von Bauerngütern, Mühlen und Chaluppen.",
+      "url": "docs/sonda_pozemkove_knihy_zamrsk_1589_1739.md",
+      "citationIso690": "STÁTNÍ OBLASTNÍ ARCHIV V ZÁMRSKU. Velkostatek Kyšperk – Pozemkové knihy pro ves Petrovice České (1589–1847) [rukopis, 509 skenů]."
+    },
+    {
+      "id": "ref_kroniky_a_recepty_petrovice",
+      "category": "archivy",
+      "typeLabel": "Kroniky, receptář & mapy",
+      "typeLabelEn": "Municipal & Parish Chronicles, Recipes, Maps",
+      "typeLabelDe": "Gemeinde- & Pfarrchronik, Rezeptbuch & Pläne",
+      "year": "1706–1945",
+      "title": "Německá obecní pamětní kniha (164 str.), historická část Farní kroniky (≤ 1945), Německé recepty (108 str.) & Dolečkova mapa 1930/1945",
+      "titleEn": "German Municipal Chronicle (164 pp.), Parish Chronicle (≤ 1945 section), Recipe Book (108 pp.) & Doleček House Plans 1930/1945",
+      "titleDe": "Gemeindegedenkbuch (164 S.), Pfarrgedenkbuch (bis 1945), Rezeptbuch (108 S.) & Häuserpläne W. Doleček 1930/1945",
+      "institution": "SOkA Ústí nad Orlicí, Farní úřad České Petrovice & soukromé archivní předlohy",
+      "institutionEn": "District Archives Ústí nad Orlicí, Local Parish & Private Archival Copies",
+      "institutionDe": "Bezirksarchiv Ústí nad Orlicí, Pfarramt & Privatsammlungen",
+      "signature": "N.kr. 001–164 (kronikář J. Schubert 1929–1932); Petr.far.kron. (historická část do r. 1945); REC. německy 001–108; Mapa W. E. Doleček 1930/1945",
+      "description": "Kronikářská svědectví o historii obce, pomníku padlých v 1. sv. válce (32 jmen), duchovních (1778–1945), učitelích (1706–1936), adresáři 1931 (454 obyv.) i lidové kultuře.",
+      "descriptionEn": "Primary village chronicles recording the WWI memorial (32 names), parish priests (1778–1945), teachers (1706–1936), 1931 house directory (454 residents) and local cuisine.",
+      "descriptionDe": "Primärchroniken zu den Gefallenen des 1. Weltkriegs (32 Namen), Seelsorgern (1778–1945), Lehrern (1706–1936), Häuserverzeichnis 1931 (454 Ew.) und Alltagskultur.",
+      "url": "docs/vytah_kroniky_nemecka_a_farni.md",
+      "citationIso690": "OBECNÍ ÚŘAD & FARNÍ ÚŘAD ČESKÉ PETROVICE. Německá obecní pamětní kniha (1929–1932) a Pamětní kniha lokálie/fary Böhmisch Petersdorf (historická část 1838–1945) [rukopis]."
+    },
+    {
+      "id": "ref_tistena_bohemika_kysperk",
+      "category": "literatura",
+      "typeLabel": "Edice, schematismy & tisk",
+      "typeLabelEn": "Historical Topography, Schematisms & Press",
+      "typeLabelDe": "Topographien, Schematismen & Schulpresse",
+      "year": "1848–1946",
+      "title": "F. Palacký (Popis Král. českého 1848), Příruční kniha 1850, Schematismus velkostatků 1893 & Freie Schul-Zeitung",
+      "titleEn": "Palacký Topography 1848, Judicial Guide 1850, Estate Schematism 1893 & Freie Schul-Zeitung",
+      "titleDe": "Palacký Topographie 1848, Gerichtshandbuch 1850, Großgrundbesitz-Schematismus 1893 & Freie Schul-Zeitung",
+      "institution": "Národní digitální knihovna (NDK)",
+      "institutionEn": "Czech National Digital Library (NDK)",
+      "institutionDe": "Tschechische Digitale Nationalbibliothek (NDK)",
+      "signature": "Palacký 1848 (s. 155: 154 domů / 910 obyv.); Příruční kniha 1850 (okr. Králíky); Schematismus 1893 (s. 719–720); Freie Schul-Zeitung (str. 17)",
+      "description": "Tištěné statistické, správní a vlastivědné opory k panství Kyšperk a dvojtřídní německé škole v Českých Petrovicích.",
+      "descriptionEn": "Printed 19th-century statistical, judicial, estate and educational references for the Kyšperk domain and České Petrovice.",
+      "descriptionDe": "Gedruckte Quellen des 19. Jahrhunderts zur Herrschaft Geiersberg und zur zweiklassigen Volksschule in Böhmisch Petersdorf.",
+      "url": "docs/inventar_zdroju_2026_tuzkaocr.md",
+      "citationIso690": "PALACKÝ, František. Popis Králowstwí Českého. Praha: J. G. Kalve, 1848, s. 155; TITTL, Hynek. Schematismus velkostatků v království Českém. Praha, 1894, s. 719–720."
+    },
+    {
+      "id": "ref_velkostatek_kysperk_nad352",
+      "category": "archivy",
+      "typeLabel": "Archivní pomůcka & fond",
+      "typeLabelEn": "Estate Inventory & Domain Fonds",
+      "typeLabelDe": "Herrschaftsinventar & Archivbestand",
+      "year": "1568–1946",
+      "title": "Velkostatek Kyšperk (Letohrad) 1568–1946 – inventář AP 531 (NAD 352, 4 sv., 1 279 str.)",
+      "titleEn": "Kyšperk (Geiersberg) Estate 1568–1946 – Archival Inventory No. 531 (NAD 352, 4 vols., 1,279 pp.)",
+      "titleDe": "Großgrundbesitz Geiersberg 1568–1946 – Archivinventar Nr. 531 (NAD 352, 4 Bde., 1.279 S.)",
+      "institution": "SOA v Hradci Králové / pracoviště Zámrsk",
+      "institutionEn": "State Regional Archives Zámrsk",
+      "institutionDe": "Staatliches Gebietsarchiv Zámrsk",
+      "signature": "NAD 352, AP 531 (sv. I–IV); mj. inv. č. 15133 (1606–1685), 15146 (1686–1738), 1711–1712 (AI 970–971, 1738–1883), 1727 (svatební smlouvy 1818–1846), 14270–14272 (kostelní účty 1728–1920), 5673 (hraniční kordon 1831)",
+      "description": "Kompletně indexovaný 4svazkový inventář panství Kyšperk odhalující návazné gruntovní knihy po r. 1738, robotní rejstříky, účty farního kostela a kartonové spisy Českých Petrovic i Čiháku.",
+      "descriptionEn": "Full 4-volume estate inventory OCR-indexed and visually checked for České Petrovice and Čihák, bridging pre-1739 land books to 1883 and cataloging parish, tax, border cordon (1831) and court files.",
+      "descriptionDe": "Vollständig indexiertes 4-bändiges Herrschaftsinventar für Böhmisch Petersdorf und Čihák: Anschluss-Grundbücher 1738–1883, Eheverträge, Kirchenrechnungen, Grenzkordon 1831 und Amtsakten.",
+      "url": "docs/sonda_velkostatek_kysperk_nad352.md",
+      "citationIso690": "STÁTNÍ OBLASTNÍ ARCHIV V ZÁMRSKU. Velkostatek Kyšperk (Letohrad) 1568–1946, NAD 352, archivní pomůcka č. 531, sv. I–IV (inventář, 1966)."
     }
   ],
   "summaryCounts": {
-    "parishRegisters": 18,
+    "parishRegisters": 20,
     "civilRegisters": 2,
     "censuses": 8,
     "otherArchivalUnits": 20,
+    "tuzkaOcrCollections2026": 8,
     "krameriusMzk": 4,
     "krameriusSvkHk": 7
   }

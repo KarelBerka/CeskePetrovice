@@ -27,6 +27,7 @@ const clState = {
   activeTab: 'identity',
   searchQuery: '',
   filterMode: 'all',
+  sourceFilter: 'all',
   typologyPoints: [],
   networkRenderNodes: []
 };
@@ -78,10 +79,14 @@ function initClusterApp() {
   const archMap = meta.archetypes || {};
   const badgeMap = meta.badgeByKey || {};
 
-  clState.recordsById = new Map((clusterDataset.records || []).map(r => {
+  const rawRecords = (typeof clusterRecordsExt !== 'undefined' && Array.isArray(clusterRecordsExt) ? clusterRecordsExt : [])
+    .concat(clusterDataset.records || []);
+
+  clState.recordsById = new Map(rawRecords.map(r => {
+    const isCen = (r.recordKind ? r.recordKind === 'census' : String(r.id || '').startsWith('cen_'));
     const hydrated = {
       ...r,
-      recordKind: r.recordKind || 'parish',
+      recordKind: r.recordKind || (isCen ? 'census' : 'parish'),
       houseNumber: r.houseNumber || '',
       relation: r.relation || '-',
       occupation: r.occupation || '-',
@@ -95,25 +100,118 @@ function initClusterApp() {
 
   clState.clusters = (clusterDataset.identityClusters || []).map(c => {
     const recIds = [...(c.recordIds || [])];
+    const recs = recIds.map(id => clState.recordsById.get(id)).filter(Boolean);
+    const firstRec = recs[0] || null;
+    const isCensusFirst = Boolean(firstRec && firstRec.recordKind === 'census');
     const arch = archMap[c.archetypeKey] || {};
-    const sourcesUsed = c.sourcesUsed || [];
+
+    let censusCount = c.censusCount;
+    let parishCount = c.parishCount;
+    if (censusCount === undefined) {
+      censusCount = recs.filter(r => r.recordKind === 'census').length;
+    } else {
+      censusCount = censusCount || 0;
+    }
+    if (parishCount === undefined) {
+      parishCount = recs.length - censusCount;
+    } else {
+      parishCount = parishCount || 0;
+    }
+
+    const recYears = recs.map(r => Number(r.year)).filter(y => Number.isFinite(y) && y > 0);
+    const minYear = c.minYear || (recYears.length ? Math.min(...recYears) : 0);
+    const maxYear = c.maxYear || (recYears.length ? Math.max(...recYears) : 0);
+
+    const canonicalName = c.canonicalName || (firstRec ? firstRec.fullName : c.id);
+    const housesFromRecs = [...new Set(recs.map(r => r.houseNumber).filter(Boolean).map(hn =>
+      String(hn).startsWith('ev') ? 'cev' + String(hn).replace(/\D+/g, '') : 'cp' + String(hn)
+    ))];
+    const firstHouseNum = recs.map(r => r.houseNumber).find(Boolean) || '';
+    const primaryHouseNumber = c.primaryHouseNumber !== undefined
+      ? c.primaryHouseNumber
+      : firstHouseNum;
+    const primaryHouseId = c.primaryHouseId !== undefined
+      ? c.primaryHouseId
+      : (primaryHouseNumber
+        ? (String(primaryHouseNumber).startsWith('ev')
+          ? 'cev' + String(primaryHouseNumber).replace(/\D+/g, '')
+          : 'cp' + String(primaryHouseNumber))
+        : (housesFromRecs[0] || ''));
+
+    const derivedSources = [...new Set(recs.map(r => r.parishSign || (r.year ? String(r.year) : '')).filter(Boolean))];
+    const sourcesUsed = (c.sourcesUsed && c.sourcesUsed.length) ? c.sourcesUsed : derivedSources;
+    const isCrossVolumeBridge = Boolean(c.isCrossVolumeBridge ?? (sourcesUsed.length >= 2));
+
+    let lifeSpan = c.lifeSpan;
+    if (!lifeSpan) {
+      if (recs.length > 1 && minYear && maxYear) {
+        lifeSpan = minYear === maxYear ? String(minYear) : `${minYear}–${maxYear}`;
+      } else if (firstRec) {
+        if (isCensusFirst) {
+          lifeSpan = firstRec.birthDate && firstRec.birthDate !== '-'
+            ? `*${firstRec.birthDate} (${firstRec.year})`
+            : `Sčítání ${firstRec.year}`;
+        } else {
+          lifeSpan = String(firstRec.birthDate && firstRec.birthDate !== '-' ? firstRec.birthDate : (firstRec.year || '-'));
+        }
+      } else {
+        lifeSpan = '-';
+      }
+    }
+
+    const derivedRels = [...new Set(recs.map(r => r.relation).filter(x => x && x !== '-'))];
+    const derivedOccs = [...new Set(recs.map(r => r.occupation).filter(x => x && x !== '-'))];
+    const role = c.role || (recs.length > 1
+      ? ([derivedRels.slice(0, 2).join(', '), derivedOccs.slice(0, 2).join(', ')].filter(Boolean).join(' • ') || `Sjednocená identita (${recs.length} záznamů)`)
+      : (firstRec
+        ? ([firstRec.relation !== '-' ? firstRec.relation : '', firstRec.occupation !== '-' ? firstRec.occupation : ''].filter(Boolean).join(' • ') || firstRec.sourceTypeLabel || '-')
+        : '-'));
+
+    const catFallbackLabel = (isCrossVolumeBridge && sourcesUsed.length >= 2)
+      ? (sourcesUsed.length >= 5 ? `Most přes ${sourcesUsed.length} pramenů` : `Most přes ${sourcesUsed.length} prameny`)
+      : (recs.length > 1 && censusCount > 0 && parishCount > 0 ? 'Sčítání + Matrika'
+        : (censusCount >= 2 ? 'Více sčítání'
+          : (recs.length > 1 ? 'Více matričních zápisů'
+            : (c.categoryKey === 'N' ? 'Křest (N)'
+              : (c.categoryKey === 'O' ? 'Sňatek (O)'
+                : (c.categoryKey === 'Z' ? 'Úmrtí (Z)'
+                  : (firstRec && firstRec.sourceTypeLabel ? firstRec.sourceTypeLabel : 'Obyvatel obce')))))));
+    const catFallbackIcon = isCrossVolumeBridge ? '🌉'
+      : (recs.length > 1 && censusCount > 0 ? '🧬'
+        : (recs.length > 1 ? '📜'
+          : (isCensusFirst ? '👤'
+            : (c.categoryKey === 'N' ? '👶'
+              : (c.categoryKey === 'O' ? '💍'
+                : (c.categoryKey === 'Z' ? '✝️' : '📜'))))));
+
     return {
       ...c,
+      canonicalName,
+      primaryHouseNumber,
+      primaryHouseId,
+      lifeSpan,
+      role,
       recordIds: recIds,
       recordCount: c.recordCount ?? recIds.length,
-      censusCount: c.censusCount || 0,
-      parishCount: c.parishCount || 0,
-      minYear: c.minYear || 0,
-      maxYear: c.maxYear || 0,
-      spanYears: c.spanYears ?? ((c.maxYear || 0) - (c.minYear || 0)),
+      censusCount,
+      parishCount,
+      minYear,
+      maxYear,
+      spanYears: c.spanYears ?? (maxYear - minYear),
       sourcesUsed,
       volumesCount: c.volumesCount ?? sourcesUsed.length,
       isVerifiedProfile: Boolean(c.isVerifiedProfile),
-      isCrossVolumeBridge: Boolean(c.isCrossVolumeBridge),
-      housesVisited: c.housesVisited || (c.primaryHouseId ? [c.primaryHouseId] : []),
-      variantNames: c.variantNames || [c.canonicalName],
+      isCrossVolumeBridge,
+      housesVisited: (c.housesVisited && c.housesVisited.length)
+        ? c.housesVisited
+        : (housesFromRecs.length ? housesFromRecs : (primaryHouseId ? [primaryHouseId] : [])),
+      variantNames: (c.variantNames && c.variantNames.length)
+        ? c.variantNames
+        : [...new Set([canonicalName].concat(recs.map(r => r.fullName).filter(Boolean)))].slice(0, 4),
       childrenNames: c.childrenNames || [],
       matchReasons: c.matchReasons || [],
+      categoryLabel: c.categoryLabel || catFallbackLabel,
+      categoryIcon: c.categoryIcon || catFallbackIcon,
       archetypeLabel: c.archetypeLabel || arch.label || 'Obyvatel obce',
       archetypeColor: c.archetypeColor || arch.color || '#78350f',
       categoryBadgeClass: c.categoryBadgeClass || badgeMap[c.categoryKey] || badgeMap.ostatni || 'bg-amber-100 text-amber-950 border-amber-300'
@@ -132,10 +230,33 @@ function initClusterApp() {
     clState.selectedClusterId = multi ? multi.id : clState.clusters[0].id;
   }
 
+  populateClusterSourceFilter();
   updateClusterKpis();
   renderIdentityTab();
   renderReviewTab();
   handleHashNavigation();
+}
+
+function populateClusterSourceFilter() {
+  const sel = document.getElementById('cluster-source-filter');
+  if (!sel) return;
+  const counts = new Map();
+  for (const c of clState.clusters) {
+    for (const s of (c.sourcesUsed || [])) {
+      counts.set(s, (counts.get(s) || 0) + 1);
+    }
+  }
+  const censusYears = ['1921', '1900', '1890', '1880', '1869'].filter(y => counts.has(y));
+  const parishSigns = [...counts.keys()].filter(s => !/^(1869|1880|1890|1900|1921)$/.test(s)).sort();
+  sel.innerHTML = `<option value="all">Všechny prameny (${clState.clusters.length} identit)</option>` +
+    censusYears.map(y => `<option value="${esc(y)}">Sčítání ${esc(y)} (${counts.get(y)})</option>`).join('') +
+    parishSigns.map(s => `<option value="${esc(s)}">Matrika ${esc(s)} (${counts.get(s)})</option>`).join('');
+  sel.value = clState.sourceFilter || 'all';
+}
+
+function setClusterSourceFilter(src) {
+  clState.sourceFilter = src || 'all';
+  renderIdentityTab();
 }
 
 function updateClusterKpis() {
@@ -172,7 +293,8 @@ function switchMainTab(tab) {
 }
 
 function handleHashNavigation() {
-  const raw = window.location.hash.replace(/^#/, '');
+  if (typeof window === 'undefined' || !window.location) return;
+  const raw = (window.location.hash || '').replace(/^#/, '');
   if (!raw) return;
   const params = new URLSearchParams(raw.includes('=') ? raw : '');
   const tab = params.get('tab');
@@ -224,11 +346,13 @@ function renderIdentityTab() {
   if (!listEl || !inspEl) return;
 
   const q = normStr(clState.searchQuery);
+  const srcFilt = clState.sourceFilter || 'all';
   const filtered = clState.clusters.filter(c => {
     if (clState.filterMode === 'verified' && !c.isVerifiedProfile) return false;
     if (clState.filterMode === 'multi' && c.recordCount < 2) return false;
     if (clState.filterMode === 'bridges' && !c.isCrossVolumeBridge) return false;
     if (clState.filterMode === 'parish' && c.parishCount < 1) return false;
+    if (srcFilt !== 'all' && !(c.sourcesUsed || []).includes(srcFilt)) return false;
     if (!q) return true;
     return normStr(`${c.canonicalName} ${c.primaryHouseNumber} ${c.role} ${(c.sourcesUsed || []).join(' ')} ${(c.childrenNames || []).join(' ')} ${(c.variantNames || []).join(' ')}`).includes(q);
   });
@@ -395,13 +519,13 @@ function drawTypologyCanvas() {
 
   ctx.fillStyle = '#57534e';
   ctx.font = 'bold 12px Plus Jakarta Sans, sans-serif';
-  ctx.fillText('Historická éra prvního zachycení (1591 → 1921)', W / 2 - 145, H - 18);
+  ctx.fillText('Historická éra prvního zachycení (1591 → 1942)', W / 2 - 145, H - 18);
   ctx.fillText('Počet záznamů / životní rozpětí', 16, 24);
 
   const legendMap = new Map();
   clState.typologyPoints = [];
   clState.clusters.forEach((c, idx) => {
-    const xRatio = Math.max(0, Math.min(1, (c.minYear - 1590) / 335));
+    const xRatio = Math.max(0, Math.min(1, (c.minYear - 1590) / 355));
     const jitterX = ((idx * 37) % 19 - 9) * 1.4;
     const jitterY = ((idx * 53) % 23 - 11) * 2.1;
     const x = 70 + xRatio * (W - 140) + jitterX;
@@ -589,7 +713,7 @@ function drawTimelineCanvas() {
   ctx.fillStyle = '#fdfbf7';
   ctx.fillRect(0, 0, W, H);
 
-  const years = [1775, 1806, 1869, 1910, 1921];
+  const years = [1775, 1806, 1869, 1880, 1890, 1900, 1910, 1921];
   const xOf = y => 140 + ((y - 1770) / 160) * (W - 200);
   years.forEach(y => {
     const x = xOf(y);
@@ -622,10 +746,12 @@ function drawTimelineCanvas() {
       ctx.fillStyle = '#92400e';
       ctx.beginPath(); ctx.arc(xOf(1775), y, 6, 0, Math.PI * 2); ctx.fill();
     }
-    if ((h.census || []).some(c => c.year === 1869)) {
-      ctx.fillStyle = '#0f766e';
-      ctx.beginPath(); ctx.arc(xOf(1869), y, 6, 0, Math.PI * 2); ctx.fill();
-    }
+    [1869, 1880, 1890, 1900].forEach(cy => {
+      if ((h.census || []).some(c => c.year === cy)) {
+        ctx.fillStyle = '#0f766e';
+        ctx.beginPath(); ctx.arc(xOf(cy), y, 5.5, 0, Math.PI * 2); ctx.fill();
+      }
+    });
     if (h.census1910Meta) {
       ctx.fillStyle = '#4338ca';
       ctx.beginPath(); ctx.arc(xOf(1910), y, 6, 0, Math.PI * 2); ctx.fill();
@@ -652,5 +778,9 @@ function exportClustersJson(kind = 'clusters') {
   a.click();
 }
 
-document.addEventListener('DOMContentLoaded', initClusterApp);
-window.addEventListener('hashchange', handleHashNavigation);
+if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+  document.addEventListener('DOMContentLoaded', initClusterApp);
+}
+if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+  window.addEventListener('hashchange', handleHashNavigation);
+}
