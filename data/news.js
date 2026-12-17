@@ -11,6 +11,25 @@ const newsCategories = [
 
 const newsData = [
   {
+    id: "news_2026_12_17_komiksova_kronika",
+    date: "2026-12-17",
+    category: "feature",
+    badge: "Komiksová kronika (CZ / EN / DE)",
+    badgeEn: "Comic Chronicle (CZ / EN / DE)",
+    badgeDe: "Comic-Chronik (CZ / EN / DE)",
+    title: "Komiksová kronika Českých Petrovic: 6 stran a 18 obrazů ve stylu ligne claire (1511–2026)",
+    titleEn: "Comic Chronicle of České Petrovice: 6 Pages & 18 Ligne Claire Panels (1511–2026)",
+    titleDe: "Comic-Chronik von Böhmisch Petersdorf: 6 Seiten & 18 Ligne-Claire-Bilder (1511–2026)",
+    summary: "Sekce Příběh i Demografie získaly plně trojjazyčný hybridní komiks (CZ / EN / DE) podle projektu Dlouhomilov: 18 ilustrací bez vypáleného textu s ostrými HTML/CSS bublinami, tiskovou A4 brožurou a prokliky přímo na archivní skeny, mapu stavení a rejstříky. Zahrnuje trojmezí, nejstarší matriky 2-8336 & 83-1/83-2, tři Josefy Šolce (1734), sčítání 1869–1921 (kozy vs. koně, tři vrstvy inkoustu 1910), Kašparovu chatu i poválečný vývoj.",
+    summaryEn: "The Story and Demography pages now feature a fully trilingual (CZ / EN / DE) hybrid comic inspired by the Dlouhomilov chronicle: 18 text-free ligne claire illustrations paired with crisp HTML/CSS speech bubbles, A4 PDF booklet print mode, and direct links to archival scans, house map, and person registries—covering the 16th-century tripoint, early registers, the three Josef Scholtzes, 1869–1921 censuses, Kašparova Chalet, and post-war memory.",
+    summaryDe: "Die Bereiche Geschichte und Demografie bieten nun eine vollständig dreisprachige (CZ / EN / DE) Hybrid-Comic-Chronik nach Vorbild von Dlouhomilov: 18 textfreie Ligne-Claire-Illustrationen mit gestochen scharfen HTML/CSS-Sprechblasen, A4-Druckmodus und Direktlinks zu Archivscans, Häuserkarte und Einwohnerverzeichnis.",
+    links: [
+      { label: "🎨 Komiksová kronika (18)", labelEn: "🎨 Comic Chronicle (18)", labelDe: "🎨 Comic-Chronik (18)", href: "pribeh.html#comic" },
+      { label: "👷 Obživa ve sčítáních (III.–IV.)", labelEn: "👷 Census Livelihoods (III.–IV.)", labelDe: "👷 Erwerb in Zählungen (III.–IV.)", href: "pribeh.html?page=census#comic" },
+      { label: "📊 Demografie: Komiks 1869–1921", labelEn: "📊 Demography: 1869–1921 Comic", labelDe: "📊 Demografie: Comic 1869–1921", href: "demografie.html#komiks" }
+    ]
+  },
+  {
     id: "news_2026_11_25_sjednoceni_osob_1591_1921",
     date: "2026-11-25",
     category: "feature",

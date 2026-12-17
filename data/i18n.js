@@ -17,7 +17,19 @@ const SITE_I18N = {
     navReferences: "Reference",
     navCluster: "Clustery",
     searchPlaceholder: "Hledat čp., příjmení nebo místo narození...",
-    btnClose: "Zavřít"
+    btnClose: "Zavřít",
+    heroComicBtn: "🎨 Komiksová kronika (18)",
+    storyEpistemicPill: "📖 Kronika a dějiny obce na pramenném základě [doc] / [ed] / [lit]",
+    storyPageTitle: "Příběh Českých Petrovic (1511–2026)",
+    storyPageSub: "Deset historických kapitol sledujících proměnu pohraničního údolí od sporů na česko-moravsko-kladském trojmezí po současnost.",
+    storyTabChapters: "Kapitoly příběhu (10)",
+    storyTabFacts: "Zajímavosti (18)",
+    storyTabComic: "Komiksová kronika (18)",
+    storyTabProbes: "Sondy (3)",
+    storyTabAll: "Vše",
+    storyFactsHeading: "💡 Archivní zajímavosti & detektivní objevy z pramenů",
+    storyProbesHeading: "🔬 Tematické hloubkové sondy & zdrojové studie",
+    demoTabComic: "🎨 Obživa v komiksu (1869–1921)"
   },
   en: {
     siteTitle: "České Petrovice",
@@ -30,7 +42,19 @@ const SITE_I18N = {
     navReferences: "References",
     navCluster: "Cluster Lab",
     searchPlaceholder: "Search house No., surname or birthplace...",
-    btnClose: "Close"
+    btnClose: "Close",
+    heroComicBtn: "🎨 Comic Chronicle (18)",
+    storyEpistemicPill: "📖 Village Chronicle Grounded in Primary Sources [doc] / [ed] / [lit]",
+    storyPageTitle: "Story of České Petrovice (1511–2026)",
+    storyPageSub: "Ten historical chapters tracing the border mountain valley from Bohemia–Moravia–Glatz frontier disputes to the present day.",
+    storyTabChapters: "Story Chapters (10)",
+    storyTabFacts: "Archival Facts (18)",
+    storyTabComic: "Comic Chronicle (18)",
+    storyTabProbes: "Deep Dives (3)",
+    storyTabAll: "All",
+    storyFactsHeading: "💡 Archival Highlights & Source Discoveries",
+    storyProbesHeading: "🔬 Thematic Deep Dives & Source Studies",
+    demoTabComic: "🎨 Livelihoods in Comic (1869–1921)"
   },
   de: {
     siteTitle: "Böhmisch Petersdorf",
@@ -43,7 +67,19 @@ const SITE_I18N = {
     navReferences: "Quellen",
     navCluster: "Cluster-Labor",
     searchPlaceholder: "Hausnummer, Nachname oder Geburtsort suchen...",
-    btnClose: "Schließen"
+    btnClose: "Schließen",
+    heroComicBtn: "🎨 Comic-Chronik (18)",
+    storyEpistemicPill: "📖 Ortschronik auf Basis von Primärquellen [doc] / [ed] / [lit]",
+    storyPageTitle: "Geschichte von Böhmisch Petersdorf (1511–2026)",
+    storyPageSub: "Zehn historische Kapitel über den Wandel des Gebirgstals am Dreiländereck Böhmen–Mähren–Glatz bis in die Gegenwart.",
+    storyTabChapters: "Chronik-Kapitel (10)",
+    storyTabFacts: "Archiv-Funde (18)",
+    storyTabComic: "Comic-Chronik (18)",
+    storyTabProbes: "Studien (3)",
+    storyTabAll: "Alle",
+    storyFactsHeading: "💡 Archiv-Besonderheiten & Entdeckungen",
+    storyProbesHeading: "🔬 Thematische Tiefensonden & Quellstudien",
+    demoTabComic: "🎨 Erwerb im Comic (1869–1921)"
   }
 };
 
@@ -82,6 +118,12 @@ function applyLanguageToPage() {
   }
   if (typeof renderDemographySection === "function" && document.getElementById("demography-kpi-grid")) {
     renderDemographySection();
+  }
+  if (typeof renderComicSection === "function" && document.getElementById("story-comic-container")) {
+    renderComicSection();
+  }
+  if (typeof renderDemographyLivelihoodComic === "function" && document.getElementById("demography-livelihood-comic-card")) {
+    renderDemographyLivelihoodComic();
   }
   if (typeof renderRegistryPaginationBar === "function" && typeof lastRegistryRecords !== "undefined" && document.getElementById("registry-pagination-bar")) {
     renderRegistryPaginationBar((lastRegistryRecords || []).length);

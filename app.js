@@ -24,6 +24,9 @@ let currentAtlasCategory = "all";
 
 let currentStoryChapterIndex = 0;
 let showAllStoryChapters = false;
+let currentComicPageFilter = 1;
+let currentStoryTabMode = "chapters";
+let currentDemoComicYear = 1921;
 
 let currentInhabTab = "registry";
 let currentRegistryPage = 1;
@@ -74,6 +77,14 @@ function normSearch(str) {
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .trim();
+}
+
+function pickLang(obj, base) {
+  if (!obj) return "";
+  const lang = window.currentLang || "cs";
+  if (lang === "en" && obj[base + "En"] !== undefined && obj[base + "En"] !== "") return obj[base + "En"];
+  if (lang === "de" && obj[base + "De"] !== undefined && obj[base + "De"] !== "") return obj[base + "De"];
+  return obj[base] !== undefined ? obj[base] : "";
 }
 
 function toggleMobileNavMenu() {
@@ -541,6 +552,291 @@ function renderStorySection() {
       </div>
     `).join("");
   }
+}
+
+// --------------------------------------------------------------------------
+// 5b. KOMIKSOVÁ KRONIKA ČESKÝCH PETROVIC (CZ / EN / DE)
+// --------------------------------------------------------------------------
+const COMIC_UI_TEXT = {
+  cs: {
+    meta: "6 stran • 18 ilustrovaných obrazů • Trojmezí, farnost, tkalci, sčítání 1869–1921 & současnost",
+    pageLabel: "Strana",
+    censusFilter: "👷 Obživa & Sčítání (III.–IV.)",
+    allFilter: "Vše (I.–VI.)",
+    printBtn: "Tisk / PDF",
+    printTitle: "Vytisknout komiks nebo uložit jako PDF brožuru (6 stran A4)",
+    sheetHeader: "STRANA",
+    eraPrefix: "Období",
+    chronicleRight: "Kronika Českých Petrovic • List",
+    zoomHint: "🔍 Zvětšit obraz",
+    sourceLabel: "Pramen:",
+    prevPage: "← Předchozí strana",
+    showAll: "📖 Zobrazit všechny strany (I.–VI.)",
+    nextPage: "Další strana komiksu",
+    panelPrefix: "Obraz"
+  },
+  en: {
+    meta: "6 pages • 18 illustrated panels • Borderland, parish, weavers, 1869–1921 censuses & present day",
+    pageLabel: "Page",
+    censusFilter: "👷 Livelihoods & Censuses (III.–IV.)",
+    allFilter: "All (I.–VI.)",
+    printBtn: "Print / PDF",
+    printTitle: "Print comic or save as a 6-page A4 PDF booklet",
+    sheetHeader: "PAGE",
+    eraPrefix: "Era",
+    chronicleRight: "České Petrovice Chronicle • Sheet",
+    zoomHint: "🔍 Enlarge artwork",
+    sourceLabel: "Source:",
+    prevPage: "← Previous page",
+    showAll: "📖 Show all pages (I.–VI.)",
+    nextPage: "Next comic page",
+    panelPrefix: "Panel"
+  },
+  de: {
+    meta: "6 Seiten • 18 illustrierte Bilder • Dreiländereck, Pfarre, Weber, Zählungen 1869–1921 & Gegenwart",
+    pageLabel: "Seite",
+    censusFilter: "👷 Erwerb & Zählungen (III.–IV.)",
+    allFilter: "Alle (I.–VI.)",
+    printBtn: "Drucken / PDF",
+    printTitle: "Comic drucken oder als 6-seitige A4-PDF-Broschüre speichern",
+    sheetHeader: "SEITE",
+    eraPrefix: "Epoche",
+    chronicleRight: "Chronik Böhmisch Petersdorf • Blatt",
+    zoomHint: "🔍 Bild vergrößern",
+    sourceLabel: "Quelle:",
+    prevPage: "← Vorherige Seite",
+    showAll: "📖 Alle Seiten anzeigen (I.–VI.)",
+    nextPage: "Nächste Comic-Seite",
+    panelPrefix: "Bild"
+  }
+};
+
+function renderComicBanner() {
+  const banner = document.getElementById("story-comic-banner");
+  if (!banner || typeof comicData === "undefined") return;
+  const lang = window.currentLang || "cs";
+  const ui = COMIC_UI_TEXT[lang] || COMIC_UI_TEXT.cs;
+  const btnCls = active => active
+    ? "comic-page-btn px-2.5 py-1 text-xs font-extrabold rounded-lg bg-amber-800 text-white transition-all cursor-pointer"
+    : "comic-page-btn px-2.5 py-1 text-xs font-bold rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-950 transition-all cursor-pointer";
+
+  banner.innerHTML = `
+    <div class="space-y-1">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider bg-amber-900 text-amber-50 rounded-full">
+          ${escHtml(pickLang(comicData, "badge"))}
+        </span>
+        <span class="text-xs font-bold text-amber-900">${escHtml(ui.meta)}</span>
+      </div>
+      <h3 class="text-lg sm:text-xl font-extrabold text-amber-950 font-heading">${escHtml(pickLang(comicData, "title"))}</h3>
+      <p class="text-xs sm:text-sm text-slate-700 max-w-3xl leading-relaxed">${escHtml(pickLang(comicData, "subtitle"))}</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-2 shrink-0 comic-no-print">
+      <div id="comic-page-filter-btns" class="flex flex-wrap items-center gap-1.5 bg-white p-1.5 rounded-xl border border-amber-300 shadow-2xs">
+        ${comicData.pages.map(p => `
+          <button type="button" onclick="filterComicPage(${p.pageNumber})" data-comic-page="${p.pageNumber}" class="${btnCls(String(currentComicPageFilter) === String(p.pageNumber))}">
+            ${escHtml(ui.pageLabel)} ${escHtml(p.roman)}
+          </button>
+        `).join("")}
+        <button type="button" onclick="filterComicPage('census')" data-comic-page="census" class="${btnCls(currentComicPageFilter === "census")}">
+          ${escHtml(ui.censusFilter)}
+        </button>
+        <button type="button" onclick="filterComicPage('all')" data-comic-page="all" class="${btnCls(currentComicPageFilter === "all")}">
+          ${escHtml(ui.allFilter)}
+        </button>
+      </div>
+      <button type="button" onclick="printComicBrochure()" class="px-3 py-2 text-xs font-bold rounded-xl bg-amber-900 hover:bg-amber-800 text-amber-50 border border-amber-700 shadow-xs transition-all flex items-center gap-1.5 cursor-pointer" title="${escHtml(ui.printTitle)}">
+        <span>🖨️</span> <span>${escHtml(ui.printBtn)}</span>
+      </button>
+    </div>
+  `;
+}
+
+function renderComicSection(pageFilter = currentComicPageFilter) {
+  if (typeof comicData === "undefined" || !Array.isArray(comicData.pages)) return;
+  currentComicPageFilter = pageFilter;
+  renderComicBanner();
+  const container = document.getElementById("story-comic-container");
+  if (!container) return;
+
+  const lang = window.currentLang || "cs";
+  const ui = COMIC_UI_TEXT[lang] || COMIC_UI_TEXT.cs;
+
+  const pagesToRender = pageFilter === "all"
+    ? comicData.pages
+    : pageFilter === "census"
+      ? comicData.pages.filter(p => p.category === "census")
+      : comicData.pages.filter(p => String(p.pageNumber) === String(pageFilter));
+
+  container.innerHTML = pagesToRender.map(page => `
+    <div class="comic-page-sheet space-y-5" id="comic-page-${page.pageNumber}">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-2 border-amber-900/30 pb-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 text-xs font-extrabold font-heading bg-amber-950 text-amber-100 rounded-md">
+              ${escHtml(ui.sheetHeader)} ${escHtml(page.roman)}
+            </span>
+            <span class="px-2.5 py-0.5 text-xs font-mono font-bold bg-amber-200/80 text-amber-950 rounded-md border border-amber-400">
+              ${escHtml(ui.eraPrefix)} ${escHtml(pickLang(page, "era"))}
+            </span>
+          </div>
+          <h4 class="text-lg sm:text-xl font-extrabold font-heading text-amber-950 mt-1">
+            ${escHtml(pickLang(page, "title"))}
+          </h4>
+          <p class="text-xs text-slate-700 font-serif-body italic">
+            ${escHtml(pickLang(page, "subtitle"))}
+          </p>
+        </div>
+        <div class="text-right hidden sm:block shrink-0">
+          <span class="text-[11px] font-mono uppercase tracking-widest text-amber-900/70 font-bold">
+            ${escHtml(ui.chronicleRight)} ${page.pageNumber}/${comicData.pages.length}
+          </span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        ${page.panels.map(panel => {
+          const pTitle = pickLang(panel, "title");
+          const pYear = pickLang(panel, "year");
+          const pLoc = pickLang(panel, "location");
+          const pNarrator = pickLang(panel, "narrator");
+          const pSource = pickLang(panel, "sourceNote");
+          const safeTitleAttr = escHtml(pTitle);
+          const safeViewerTitle = escHtml(`${ui.panelPrefix} ${panel.number}: ${pTitle} (${pYear})`).replace(/'/g, "\\'");
+          const safeViewerDesc = escHtml(pNarrator).replace(/'/g, "\\'");
+          const bubbleCountClass = Array.isArray(panel.bubbles) && panel.bubbles.length > 1 ? "two-bubbles" : "";
+
+          return `
+            <article class="comic-panel-card" id="${escHtml(panel.id)}">
+              <div>
+                <div class="bg-stone-900 text-amber-50 px-3.5 py-2 flex items-center justify-between gap-2 border-b-2 border-stone-950">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="w-6 h-6 rounded-full bg-amber-500 text-stone-950 font-extrabold text-xs flex items-center justify-center shrink-0 shadow-xs">
+                      ${panel.number}
+                    </span>
+                    <h5 class="text-xs sm:text-sm font-extrabold font-heading truncate text-amber-100" title="${safeTitleAttr}">
+                      ${escHtml(pTitle)}
+                    </h5>
+                  </div>
+                  <span class="px-2 py-0.5 text-[11px] font-mono font-extrabold bg-amber-800 text-amber-100 rounded border border-amber-600 shrink-0">
+                    ${escHtml(pYear)}
+                  </span>
+                </div>
+
+                <div class="comic-narrator-box">
+                  <div class="text-[10px] font-mono uppercase tracking-wider font-extrabold text-amber-900 mb-0.5 flex items-center gap-1">
+                    <span>📍</span> <span>${escHtml(pLoc)}</span>
+                  </div>
+                  <p>${escHtml(pNarrator)}</p>
+                </div>
+
+                <div class="comic-artwork-stage group cursor-pointer"
+                     onclick="openArchiveViewer('${escHtml(panel.image)}', '${safeViewerTitle}', '${safeViewerDesc}')">
+                  <img src="${escHtml(panel.image)}" alt="${safeTitleAttr}" loading="lazy">
+                  <div class="absolute top-2.5 right-2.5 px-2 py-1 rounded-md bg-stone-950/75 text-amber-100 text-[10px] font-bold opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none comic-no-print">
+                    ${escHtml(ui.zoomHint)}
+                  </div>
+                </div>
+
+                ${Array.isArray(panel.bubbles) && panel.bubbles.length > 0 ? `
+                  <div class="comic-bubbles-layer ${bubbleCountClass}">
+                    ${panel.bubbles.map((b, bIdx) => `
+                      <div class="comic-speech-bubble ${bIdx % 2 === 1 ? "bubble-right" : "bubble-left"}">
+                        <span class="comic-speaker-tag">💬 ${escHtml(pickLang(b, "speaker"))}</span>
+                        <p class="font-medium italic">„${escHtml(pickLang(b, "text"))}“</p>
+                      </div>
+                    `).join("")}
+                  </div>
+                ` : ""}
+              </div>
+
+              <div class="p-3 bg-stone-100 border-t-2 border-stone-800 space-y-2">
+                <div class="text-[10px] text-stone-600 leading-snug">
+                  📜 <strong>${escHtml(ui.sourceLabel)}</strong> ${escHtml(pSource)}
+                </div>
+                ${Array.isArray(panel.actions) && panel.actions.length > 0 ? `
+                  <div class="flex flex-wrap items-center gap-1.5 pt-1 comic-no-print">
+                    ${panel.actions.map(act => `
+                      <button type="button" onclick="${escHtml(act.onclick)}" class="px-2.5 py-1 text-[11px] font-bold bg-amber-100 hover:bg-amber-300 text-amber-950 rounded-lg border border-amber-400 transition-colors cursor-pointer shadow-2xs">
+                        ${escHtml(pickLang(act, "label"))}
+                      </button>
+                    `).join("")}
+                  </div>
+                ` : ""}
+              </div>
+            </article>
+          `;
+        }).join("")}
+      </div>
+
+      ${pageFilter !== "all" ? `
+        <div class="pt-4 border-t border-amber-300/80 flex flex-wrap items-center justify-between gap-3 comic-no-print">
+          <div>
+            ${page.pageNumber > 1 ? `
+              <button type="button" onclick="filterComicPage(${page.pageNumber - 1})" class="px-4 py-2 text-xs sm:text-sm font-bold bg-white hover:bg-amber-100 text-amber-950 rounded-xl border border-amber-300 shadow-2xs cursor-pointer">
+                ${escHtml(ui.prevPage)} (${page.pageNumber - 1}/${comicData.pages.length})
+              </button>
+            ` : `<span></span>`}
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="filterComicPage('all')" class="px-3 py-2 text-xs font-semibold text-amber-900 hover:bg-amber-100 rounded-xl border border-amber-300 cursor-pointer">
+              ${escHtml(ui.showAll)}
+            </button>
+            ${page.pageNumber < comicData.pages.length ? `
+              <button type="button" onclick="filterComicPage(${page.pageNumber + 1})" class="px-4 py-2 text-xs sm:text-sm font-extrabold bg-amber-800 hover:bg-amber-900 text-white rounded-xl shadow-xs cursor-pointer">
+                ${escHtml(ui.nextPage)} (${page.pageNumber + 1}/${comicData.pages.length}) →
+              </button>
+            ` : ``}
+          </div>
+        </div>
+      ` : ""}
+    </div>
+  `).join("");
+}
+
+function filterComicPage(pageFilter) {
+  renderComicSection(pageFilter);
+  const wrap = document.getElementById("story-comic-wrapper");
+  if (wrap && !wrap.classList.contains("hidden")) {
+    wrap.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
+function printComicBrochure() {
+  filterComicPage("all");
+  switchStoryTab("comic");
+  document.body.classList.add("printing-comic");
+  setTimeout(() => {
+    window.print();
+    setTimeout(() => {
+      document.body.classList.remove("printing-comic");
+    }, 500);
+  }, 200);
+}
+
+function switchStoryTab(mode) {
+  currentStoryTabMode = mode;
+  const comicWrapper = document.getElementById("story-comic-wrapper");
+  const chWrapper = document.getElementById("story-chapters-wrapper");
+  const factsWrapper = document.getElementById("story-facts-wrapper");
+  const probesWrapper = document.getElementById("story-probes-wrapper");
+
+  if (comicWrapper) comicWrapper.classList.toggle("hidden", mode !== "comic" && mode !== "all");
+  if (chWrapper) chWrapper.classList.toggle("hidden", mode !== "chapters" && mode !== "all");
+  if (factsWrapper) factsWrapper.classList.toggle("hidden", mode !== "facts" && mode !== "all");
+  if (probesWrapper) probesWrapper.classList.toggle("hidden", mode !== "probes" && mode !== "all");
+
+  ["chapters", "facts", "comic", "probes", "all"].forEach(t => {
+    const btn = document.getElementById(`story-tab-${t}`);
+    if (!btn) return;
+    if (t === mode) {
+      btn.className = "story-tab-btn px-3.5 py-2 text-xs sm:text-sm font-extrabold rounded-xl bg-amber-500 text-amber-950 shadow-xs transition-all cursor-pointer flex items-center gap-1.5";
+    } else if (t === "all") {
+      btn.className = "story-tab-btn px-2.5 py-2 text-xs font-semibold rounded-xl bg-stone-800 hover:bg-stone-700 text-amber-200 border border-stone-700 transition-all cursor-pointer flex items-center gap-1";
+    } else {
+      btn.className = "story-tab-btn px-3.5 py-2 text-xs sm:text-sm font-bold rounded-xl bg-amber-900/90 hover:bg-amber-800 text-amber-100 border border-amber-700 transition-all cursor-pointer flex items-center gap-1.5";
+    }
+  });
 }
 
 // --------------------------------------------------------------------------
@@ -1829,6 +2125,7 @@ function renderDemographySection() {
 
   renderDemographyLongTermSvg();
   renderDemography1921Breakdown();
+  renderDemographyLivelihoodComic(currentDemoComicYear);
 
   const revBox = document.getElementById("demo-1910-revision-box");
   if (revBox) {
@@ -1896,6 +2193,149 @@ function renderDemographySection() {
   }
 
   renderDemographyCensusProbe();
+}
+
+function renderDemographyLivelihoodComic(year = currentDemoComicYear) {
+  const container = document.getElementById("demography-livelihood-comic-card");
+  if (!container || typeof censusLivelihoodAtlas === "undefined") return;
+  const yrKey = censusLivelihoodAtlas[year] ? year : 1921;
+  currentDemoComicYear = yrKey;
+  const item = censusLivelihoodAtlas[yrKey];
+
+  const lang = window.currentLang || "cs";
+  const ui = {
+    cs: {
+      title: "🎨 Komiksový atlas obživy & hospodářství (1869–1921)",
+      sub: "Přepněte rok sčítání pro pohled do pracovního a hospodářského života Českých Petrovic v obraze i číslech:",
+      openComic: "📖 Otevřít v Komiksové kronice (Str. III.–IV.) →",
+      zoom: "🔍 Zvětšit komiks",
+      recordsLabel: "Zapsané osoby / domácnosti:",
+      censusYearWord: "Sčítání",
+      viewRegistry: "👥 Rejstřík obyvatel →"
+    },
+    en: {
+      title: "🎨 Comic Atlas of Livelihoods & Economy (1869–1921)",
+      sub: "Select a census year to explore the work and social structure of České Petrovice in illustration and data:",
+      openComic: "📖 Open in Comic Chronicle (Pages III.–IV.) →",
+      zoom: "🔍 Enlarge artwork",
+      recordsLabel: "Scope & records:",
+      censusYearWord: "Census",
+      viewRegistry: "👥 Inhabitants Index →"
+    },
+    de: {
+      title: "🎨 Comic-Atlas für Erwerb & Wirtschaft (1869–1921)",
+      sub: "Wählen Sie ein Zählungsjahr für das Arbeits- und Wirtschaftsleben von Böhmisch Petersdorf in Bild und Statistik:",
+      openComic: "📖 In der Comic-Chronik öffnen (Seiten III.–IV.) →",
+      zoom: "🔍 Bild vergrößern",
+      recordsLabel: "Umfang & Einträge:",
+      censusYearWord: "Zählung",
+      viewRegistry: "👥 Einwohner-Index →"
+    }
+  }[lang] || {
+    title: "🎨 Komiksový atlas obživy & hospodářství (1869–1921)",
+    sub: "Přepněte rok sčítání:",
+    openComic: "📖 Otevřít v Komiksové kronice →",
+    zoom: "🔍 Zvětšit komiks",
+    recordsLabel: "Rozsah:",
+    censusYearWord: "Sčítání",
+    viewRegistry: "👥 Rejstřík obyvatel →"
+  };
+
+  let matchingPanel = null;
+  if (typeof comicData !== "undefined" && Array.isArray(comicData.pages)) {
+    comicData.pages.forEach(p => {
+      const found = (p.panels || []).find(pnl => pnl.id === item.panelId);
+      if (found) matchingPanel = found;
+    });
+  }
+
+  const years = [1869, 1910, 1921];
+  const headline = pickLang(item, "headline");
+  const badge = pickLang(item, "badge");
+  const summary = pickLang(item, "summary");
+  const scope = pickLang(item, "estVillagePop");
+  const safeViewerTitle = escHtml(`${ui.censusYearWord} ${yrKey}: ${headline}`).replace(/'/g, "\\'");
+  const safeViewerDesc = escHtml(summary).replace(/'/g, "\\'");
+
+  container.innerHTML = `
+    <div class="parchment-card p-5 rounded-2xl border-2 border-amber-300 space-y-5">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-amber-200">
+        <div>
+          <h3 class="text-lg sm:text-xl font-extrabold font-heading text-amber-950">${escHtml(ui.title)}</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">${escHtml(ui.sub)}</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <div class="flex items-center gap-1 bg-white p-1 rounded-xl border border-amber-300">
+            ${years.map(y => `
+              <button type="button" onclick="renderDemographyLivelihoodComic(${y})"
+                class="px-3 py-1.5 text-xs font-extrabold rounded-lg transition-all cursor-pointer ${y === yrKey ? "bg-amber-800 text-white shadow-xs" : "bg-amber-50 hover:bg-amber-100 text-amber-950"}">
+                ${y}
+              </button>
+            `).join("")}
+          </div>
+          <a href="pribeh.html?page=census#comic" class="px-3 py-2 text-xs font-extrabold rounded-xl bg-stone-900 hover:bg-amber-900 text-white shadow-xs transition-all">
+            ${escHtml(ui.openComic)}
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div class="lg:col-span-6 space-y-3">
+          <div class="comic-panel-card">
+            <div class="bg-stone-900 text-amber-50 px-3.5 py-2 flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-amber-200">${escHtml(badge)}</span>
+              <span class="px-2 py-0.5 text-[11px] font-mono font-extrabold bg-amber-800 text-amber-100 rounded">${yrKey}</span>
+            </div>
+            <div class="comic-artwork-stage group cursor-pointer"
+                 onclick="openArchiveViewer('${escHtml(item.image)}', '${safeViewerTitle}', '${safeViewerDesc}')">
+              <img src="${escHtml(item.image)}" alt="${escHtml(headline)}">
+              <div class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-md bg-stone-950/80 text-amber-100 text-[11px] font-bold opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                ${escHtml(ui.zoom)}
+              </div>
+            </div>
+            ${matchingPanel && Array.isArray(matchingPanel.bubbles) ? `
+              <div class="comic-bubbles-layer ${matchingPanel.bubbles.length > 1 ? "two-bubbles" : ""}">
+                ${matchingPanel.bubbles.map((b, bIdx) => `
+                  <div class="comic-speech-bubble ${bIdx % 2 === 1 ? "bubble-right" : "bubble-left"}">
+                    <span class="comic-speaker-tag">💬 ${escHtml(pickLang(b, "speaker"))}</span>
+                    <p class="font-medium italic">„${escHtml(pickLang(b, "text"))}“</p>
+                  </div>
+                `).join("")}
+              </div>
+            ` : ""}
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-4">
+          <div class="p-4 rounded-xl bg-amber-50/90 border border-amber-200 space-y-1.5">
+            <h4 class="text-base sm:text-lg font-extrabold font-heading text-slate-900">${escHtml(headline)}</h4>
+            <p class="text-[11px] font-mono text-amber-900 font-bold">📌 ${escHtml(ui.recordsLabel)} ${escHtml(scope)}</p>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escHtml(summary)}</p>
+          </div>
+
+          <div class="space-y-2.5">
+            ${(item.sectors || []).map(sec => `
+              <div class="p-3 rounded-xl bg-white border border-amber-200 space-y-1.5">
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <span class="font-bold text-slate-900">${sec.icon} ${escHtml(pickLang(sec, "label"))}</span>
+                  <span class="font-mono font-extrabold text-amber-950 shrink-0">${sec.count} (${sec.pct} %)</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-stone-100 overflow-hidden">
+                  <div class="h-full ${escHtml(sec.color)} rounded-full" style="width: ${Math.min(100, sec.pct)}%"></div>
+                </div>
+                <p class="text-[11px] text-slate-600">${escHtml(pickLang(sec, "examples"))}</p>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-1">
+            <a href="obyvatele.html" class="px-3.5 py-2 rounded-xl bg-amber-800 hover:bg-amber-900 text-white text-xs font-bold">${escHtml(ui.viewRegistry)}</a>
+            <a href="pribeh.html?page=census#comic" class="px-3.5 py-2 rounded-xl bg-white hover:bg-amber-100 text-amber-950 border border-amber-300 text-xs font-bold">${escHtml(ui.openComic)}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
 }
 
 function renderDemographyCensusProbe() {
@@ -2306,6 +2746,25 @@ document.addEventListener("DOMContentLoaded", () => {
     renderNewsSection();
   } else if (page === "story") {
     renderStorySection();
+    renderComicSection(1);
+    const storyParams = new URLSearchParams(window.location.search);
+    const storyHash = (window.location.hash || "").replace(/^#/, "");
+    const pageParam = storyParams.get("page");
+    const tabParam = storyParams.get("tab");
+    if (pageParam && (pageParam === "census" || pageParam === "all" || /^[1-6]$/.test(pageParam))) {
+      filterComicPage(pageParam);
+    }
+    if (storyHash === "comic" || tabParam === "comic" || pageParam) {
+      switchStoryTab("comic");
+    } else if (storyHash === "story-probes-container" || tabParam === "probes") {
+      switchStoryTab("probes");
+    } else if (storyHash === "story-facts-wrapper" || tabParam === "facts") {
+      switchStoryTab("facts");
+    } else if (tabParam === "all") {
+      switchStoryTab("all");
+    } else {
+      switchStoryTab("chapters");
+    }
   } else if (page === "map") {
     initInteractiveMap();
   } else if (page === "inhabitants") {
@@ -2315,7 +2774,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const demoHash = (window.location.hash || "").replace(/^#/, "");
     const demoParam = new URLSearchParams(window.location.search).get("tab");
     const targetDemo = demoParam || demoHash;
-    if (["dlouhodoby", "struktura1921", "jazyk1910", "hospodarstvi", "krize", "sonda"].includes(targetDemo)) {
+    if (["dlouhodoby", "struktura1921", "jazyk1910", "hospodarstvi", "krize", "sonda", "komiks"].includes(targetDemo)) {
       switchDemographyTab(targetDemo);
     }
   } else if (page === "references") {
