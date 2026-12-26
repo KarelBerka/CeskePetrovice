@@ -53,7 +53,7 @@ $py = "C:\Users\krapn\AppData\Local\Python\pythoncore-3.14-64\python.exe"
    & "D:\AppData\Local\deno\node_compat_bin\node.exe" build_registry.js
    & "D:\AppData\Local\deno\node_compat_bin\node.exe" build_clusters.js
    ```
-4. Při uzavření kompletního ročníku doplň trojjazyčnou aktualitu (`CZ / EN / DE`) do `data/news.js` a synchronizuj `ArchivniPamet`:
+4. Při uzavření kompletního ročníku doplň trojjazyčnou aktualitu (`CZ / EN / DE`) do `data/news.js` a synchronizuj `czarch`:
    ```powershell
-   & $py -X utf8 e:\Dropbox\Antigravity\ArchivniPamet\pamet.py sync-all
+   & $py -X utf8 e:\Dropbox\Antigravity\czarch\czarch.py sync-all
    ```

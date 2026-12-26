@@ -46,7 +46,7 @@ Tento skill standardizuje archivní katalogizaci, šetrné stahování skenů, p
 
 ## 2. Šetrné získávání skenů z SOA Hradec Králové (`tools/vca_aron_img.py`)
 
-Před každým otevřením archivu ověř v `archivni-pamet` (`lookup_volume`, `lookup_scan`, `search_archive_memory`).
+Před každým otevřením archivu ověř v `czarch` (`lookup_volume`, `lookup_scan`, `search_archive_memory`).
 SOA HK poskytuje ZIP archivy na `storage.vychodoceskearchivy.cz` s podporou HTTP `Range`:
 
 ```powershell
@@ -87,7 +87,7 @@ $py = "C:\Users\krapn\AppData\Local\Python\pythoncore-3.14-64\python.exe"
      & "D:\AppData\Local\deno\node_compat_bin\node.exe" build_registry.js
      & "D:\AppData\Local\deno\node_compat_bin\node.exe" build_clusters.js
      ```
-   - Po ukončení bádání synchronizuj `ArchivniPamet`:
+   - Po ukončení bádání synchronizuj `czarch`:
      ```powershell
-     & $py -X utf8 e:\Dropbox\Antigravity\ArchivniPamet\pamet.py sync-all
+     & $py -X utf8 e:\Dropbox\Antigravity\czarch\czarch.py sync-all
      ```

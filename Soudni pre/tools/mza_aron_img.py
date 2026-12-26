@@ -13,10 +13,13 @@ Použití:
 from __future__ import annotations
 
 import argparse
+import atexit
 import io
 import json
 import math
 import os
+import shutil
+import subprocess
 import sys
 import time
 import urllib.error
@@ -37,17 +40,92 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE_DIR = os.path.join(ROOT, "pracovni", ".cache_aron")
 VYREZY_DIR = os.path.join(ROOT, "vyrezy")
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
     "Referer": f"{BASE_URL}/",
 }
 
+_NODE_H2_SCRIPT = r"""
+import readline from "node:readline";
+const headers = {
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+  "Referer": "https://www.mza.cz/aron/",
+};
+const rl = readline.createInterface({ input: process.stdin, crlfDelay: Infinity });
+for await (const line of rl) {
+  const url = line.trim();
+  if (!url) continue;
+  try {
+    const r = await fetch(url, { headers });
+    const buf = Buffer.from(await r.arrayBuffer());
+    process.stdout.write(`OK ${r.status} ${buf.length}\n`);
+    process.stdout.write(buf);
+  } catch (e) {
+    const msg = String(e).replace(/\r?\n/g, " ");
+    process.stdout.write(`ERR 0 ${msg}\n`);
+  }
+}
+"""
 
-def http_get(url: str, binary: bool = False, delay: float = 0.12) -> bytes | str:
+_h2_proc: subprocess.Popen[bytes] | None = None
+
+
+def _get_h2_proc() -> subprocess.Popen[bytes]:
+    global _h2_proc
+    if _h2_proc is not None and _h2_proc.poll() is None:
+        return _h2_proc
+    node_bin = r"D:\AppData\Local\deno\node_compat_bin\node.exe"
+    if not os.path.exists(node_bin):
+        node_bin = shutil.which("node") or "node"
+    _h2_proc = subprocess.Popen(
+        [node_bin, "--input-type=module", "-e", _NODE_H2_SCRIPT],
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+    )
+    atexit.register(lambda: _h2_proc and _h2_proc.poll() is None and _h2_proc.terminate())
+    return _h2_proc
+
+
+def _http_get_h2(url: str) -> bytes:
+    proc = _get_h2_proc()
+    assert proc.stdin is not None and proc.stdout is not None
+    proc.stdin.write((url + "\n").encode("utf-8"))
+    proc.stdin.flush()
+    header = proc.stdout.readline().decode("utf-8", errors="replace").strip()
+    if not header:
+        err = proc.stderr.read().decode("utf-8", errors="replace") if proc.stderr else ""
+        raise urllib.error.URLError(f"HTTP/2 helper EOF: {err}")
+    parts = header.split(" ", 2)
+    if parts[0] != "OK":
+        raise urllib.error.URLError(f"HTTP/2 fetch error: {header}")
+    status, length = int(parts[1]), int(parts[2])
+    body = b""
+    while len(body) < length:
+        chunk = proc.stdout.read(length - len(body))
+        if not chunk:
+            break
+        body += chunk
+    if status >= 400:
+        raise urllib.error.HTTPError(url, status, f"HTTP {status}", {}, None)
+    return body
+
+
+def http_get(url: str, binary: bool = False, delay: float = 0.8) -> bytes | str:
     if delay > 0:
         time.sleep(delay)
+    # MZA iipsrv.fcgi vyžaduje HTTP/2 (na HTTP/1.1 vrací 426 Upgrade Required)
+    if "/iipsrv/" in url:
+        data = _http_get_h2(url)
+        return data if binary else data.decode("utf-8", errors="replace")
     req = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=25) as r:
-        data = r.read()
+    try:
+        with urllib.request.urlopen(req, timeout=25) as r:
+            data = r.read()
+    except urllib.error.HTTPError as e:
+        if e.code == 426:
+            data = _http_get_h2(url)
+        else:
+            raise
     return data if binary else data.decode("utf-8", errors="replace")
 
 
@@ -143,13 +221,14 @@ def _fetch_dzi(dzi_url: str, level_offset: int, crop: tuple[float, float, float,
     xml_text = http_get(dzi_url, binary=False, delay=delay)
     assert isinstance(xml_text, str)
     dzi = ET.fromstring(xml_text)
-    ns = {"d": "http://schemas.microsoft.com/deepzoom/2009"}
     ts = int(dzi.attrib["TileSize"])
     ov = int(dzi.attrib.get("Overlap", "0"))
     fmt = dzi.attrib.get("Format", "jpg")
-    size_el = dzi.find("d:Size", ns)
-    if size_el is None:
-        size_el = dzi.find("Size")
+    size_el = None
+    for el in dzi:
+        if el.tag == "Size" or el.tag.endswith("}Size"):
+            size_el = el
+            break
     assert size_el is not None, "DZI neobsahuje element Size"
     W, H = int(size_el.attrib["Width"]), int(size_el.attrib["Height"])
 
@@ -339,7 +418,7 @@ def build_parser() -> argparse.ArgumentParser:
         prog="mza_aron_img.py",
         description="Stahování snímků a příprava výřezů z MZA Brno ARON (Pillow).",
     )
-    p.add_argument("--delay", type=float, default=0.12, help="Prodleva mezi dlaždicemi v s (výchozí 0.12)")
+    p.add_argument("--delay", type=float, default=0.8, help="Prodleva mezi dlaždicemi v s (výchozí 0.8; nižší hodnoty na MZA vyvolávají firewall blokaci)")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     i = sub.add_parser("info", help="Vypíše informace o digitalizátech u daného APU ID")
