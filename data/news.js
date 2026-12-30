@@ -11,6 +11,25 @@ const newsCategories = [
 
 const newsData = [
   {
+    id: "news_2026_12_25_helium_13vol_verification",
+    date: "2026-12-25",
+    category: "analysis",
+    badge: "Nezávislá křížová kontrola (13 matrik)",
+    badgeEn: "Independent Blind Review (13 Registers)",
+    badgeDe: "Unabhängige Zweitlesung (13 Matriken)",
+    title: "Kompletní nezávislé slepé čtení všech 13 matrik (1 392 dvoustran) a oprava 474 záznamů vč. 5 doplněných narození v 23-3 a náhrady duplikátu v 23-8990",
+    titleEn: "Complete Independent Blind Reading of All 13 Parish Registers (1,392 Spreads): 474 Corrected Entries incl. 5 Recovered Births in 23-3 & Replaced Duplicate in 23-8990",
+    titleDe: "Vollständige unabhängige Zweitlesung aller 13 Matrikenbände (1.392 Doppelseiten): 474 korrigierte Einträge inkl. 5 ergänzter Geburten in 23-3 & Duplikat-Korrektur in 23-8990",
+    summary: "Byla dokončena druhá, zcela nezávislá kontrola čtení (Gemini Helium Medium/High + vizuální adjudikace na výřezech ve vysokém rozlišení a křížová kontrola mezi svazky) všech 13 zpracovaných matričních svazků (Lukavice 83-3, Nekoř 109-8/13/14/15 a České Petrovice 23-2, 23-3, 23-4, 23-5, 23-3310, 23-6333, 23-6334 a 23-8990 — celkem 1 392 dvoustran). Všechny zjištěné rozpory byly vizuálně ověřeny proti skenům a opraveno bylo 474 unikátních záznamů (vč. 25 oprav dat, 28 oprav čp., 61 oprav věku a 4 oprav jmen/duplikátu s112_Z_01 Anton Lux v 23-8990 — 311 polí bez varování; 5 znovuobjevených zápisů narození v 23-3 na sn. 26 pag. 43; a opravy 23-4/23-5 v návaznosti na revizi pe-pan/matriky-index). Veškeré údaje mimo zákonnou ochranu osobních údajů (marginálie po r. 1925) zůstávají přísně vyčleněny mimo veřejný web.",
+    summaryEn: "Completed an independent blind second reading (Gemini Helium Medium/High plus high-resolution visual crop adjudication and cross-register verification) across all 13 processed parish registers (Lukavice 83-3, Nekoř 109-8/13/14/15, and České Petrovice 23-2, 23-3, 23-4, 23-5, 23-3310, 23-6333, 23-6334, and 23-8990 — 1,392 spreads total). All discrepancies were visually verified against scans, yielding 474 corrected entries (including 311 field updates across 112 entries in 23-8990 with 0 warnings—fixing the duplicated s112_Z_01 entry to Anton Lux—5 recovered missing births on 23-3 scan 26 pag. 43, and 23-4/23-5 fixes aligned with pe-pan/matriky-index review). All statutory-protected post-1925 marginalia remain strictly excluded from the public site.",
+    summaryDe: "Eine zweite, vollständig unabhängige Blindlesung (Gemini Helium Medium/High inkl. hochauflösender visueller Einzelprüfung und registerübergreifender Gegenprobe) aller 13 bearbeiteten Matrikenbände (1.392 Doppelseiten) ist abgeschlossen. Alle Abweichungen wurden am Scan geprüft und 474 Einträge korrigiert — darunter 311 Feldaktualisierungen in 112 Einträgen von 23-8990 (0 Warnungen, inkl. Korrektur des Duplikats s112_Z_01 zu Anton Lux), 5 wiederhergestellte Geburten in 23-3 (Scan 26, pag. 43) sowie die Korrekturen in 23-4/23-5 nach Prüfung durch pe-pan/matriky-index. Gesetzlich geschützte Nachkriegs-Marginalien (nach 1925) bleiben strikt ausgeschlossen.",
+    links: [
+      { label: "Rejstřík obyvatel & 18 matrik", labelEn: "Resident Registry & 18 Registers", labelDe: "Einwohnerverzeichnis & 18 Matriken", href: "obyvatele.html" },
+      { label: "Laboratoř propojování osob", labelEn: "Identity Linking Lab", labelDe: "Personen-Labor", href: "cluster.html" },
+      { label: "Katalog pramenů", labelEn: "Source Catalogue", labelDe: "Quellenkatalog", href: "reference.html" }
+    ]
+  },
+  {
     id: "news_2026_12_17_tuzkaocr_complete",
     date: "2026-12-17",
     category: "analysis",
